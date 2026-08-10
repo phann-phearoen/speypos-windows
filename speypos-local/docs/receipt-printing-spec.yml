@@ -81,7 +81,11 @@ formatting_logic:
   
   content_details:
     item_metadata:
-      customizations: Rendered as a comma-separated list of values (e.g., "Hot", "Less Sugar").
+      customizations: >
+        Rendered as a comma-separated list of human-readable names (e.g., "Hot",
+        "Less Sugar"). Canonical cup-size snapshots are internal and are not
+        rendered as order customizations. Legacy records without a name may use
+        their value as a display fallback.
       toppings: Rendered with their name and quantity (e.g., "Boba x2", "Whipped Cream").
       combined_display: >
         Details are combined into a single string inside parentheses:

@@ -69,8 +69,8 @@ function ensureFont() {
 
 const translations = { en, km };
 
-function getLocalization() {
-  const lang = storeService.getLanguage() || 'en';
+function getLocalization(language) {
+  const lang = language || storeService.getLanguage() || 'en';
   const loc = translations[lang] || translations.en;
   return loc.receipt;
 }
@@ -88,9 +88,9 @@ function formatOrderId(order) {
   return `#${id.split('-')[0] || id}`;
 }
 
-function formatDate(value) {
+function formatDate(value, language) {
   if (!value) return '—';
-  return new Date(value).toLocaleString(storeService.getLanguage() || 'en');
+  return new Date(value).toLocaleString(language || storeService.getLanguage() || 'en');
 }
 
 function formatVoidReason(reasonKey, l) {
@@ -130,10 +130,12 @@ function groupItemsByName(items) {
  * @param {object} item
  * @returns {string}
  */
-function buildVariantLine(item) {
-  // Customizations: comma-separated list of values
+export function buildVariantLine(item) {
+  // Match order-completion messaging: canonical cup-size snapshots are internal,
+  // while selected customization names remain readable on the receipt.
   const customValues = (item.customizations || [])
-    .map((c) => c.value)
+    .filter((customization) => customization.option_type !== 'cup_size')
+    .map((customization) => customization.name || customization.value)
     .filter(Boolean);
 
   // Toppings: "Name x2" or "Name qty unit"
@@ -264,7 +266,7 @@ function drawHorizontalLine(ctx, y) {
  * @param {object} l - Localization strings.
  * @returns {void}
  */
-function drawReceiptContent(ctx, order, groupedItems, variant, l) {
+function drawReceiptContent(ctx, order, groupedItems, variant, l, language) {
   const isVoided = variant === 'VOID' || order.status === ORDER_STATUS.VOIDED;
 
   let y = PADDING_TOP;
@@ -284,7 +286,7 @@ function drawReceiptContent(ctx, order, groupedItems, variant, l) {
   const dateLabel = isVoided
     ? (l.original_created_label || 'Created at')
     : 'Date';
-  drawText(ctx, `${dateLabel}: ${formatDate(order.created_at)}`, PADDING_X, y, FONT_BODY);
+  drawText(ctx, `${dateLabel}: ${formatDate(order.created_at, language)}`, PADDING_X, y, FONT_BODY);
   y += LINE_HEIGHT + 6;
 
   // ── "Items:" section header ───────────────
@@ -325,7 +327,7 @@ function drawReceiptContent(ctx, order, groupedItems, variant, l) {
     y += LINE_HEIGHT + 6;
     drawText(ctx, `${voidedByLabel}: ${order.voided_by_staff?.name || 'Unknown'}`, PADDING_X, y, FONT_BODY);
     y += LINE_HEIGHT;
-    drawText(ctx, `${voidedAtLabel}: ${formatDate(order.voided_at)}`, PADDING_X, y, FONT_BODY);
+    drawText(ctx, `${voidedAtLabel}: ${formatDate(order.voided_at, language)}`, PADDING_X, y, FONT_BODY);
     y += LINE_HEIGHT;
   } else {
     // Spec: "Product names are left-aligned; final prices are right-aligned."
@@ -444,10 +446,10 @@ function buildEscPosBuffer(rasterData, widthPixels, heightDots) {
  * @param {'INTERNAL'|'VOID'} [variant='INTERNAL']
  * @returns {Buffer} ESC/POS buffer (raster image + cut command).
  */
-export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL') {
+function renderReceiptToCanvas(order, variant, language) {
   ensureFont();
 
-  const l = getLocalization();
+  const l = getLocalization(language);
   const isVoided = variant === 'VOID' || order.status === ORDER_STATUS.VOIDED;
 
   // Step 1 — Group items per spec: formatting_logic.grouping_strategy
@@ -472,7 +474,29 @@ export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL') {
   ctx.fillRect(0, 0, FIXED_WIDTH, height);
 
   // Step 4 — Draw receipt content
-  drawReceiptContent(ctx, order, groupedItems, variant, l);
+  drawReceiptContent(ctx, order, groupedItems, variant, l, language);
+
+  return canvas;
+}
+
+/**
+ * Renders a receipt preview from the production rendering path.
+ * @param {object} order - Fully serialized order (from serializeOrder()).
+ * @param {'INTERNAL'|'VOID'} [variant='INTERNAL']
+ * @param {string} [language] - Optional localization override for visual previews.
+ * @returns {{ buffer: Buffer, width: number, height: number }} PNG output and dimensions.
+ */
+export function renderReceiptToPng(order, variant = 'INTERNAL', language) {
+  const canvas = renderReceiptToCanvas(order, variant, language);
+  return {
+    buffer: canvas.toBuffer('image/png'),
+    width: canvas.width,
+    height: canvas.height,
+  };
+}
+
+export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL') {
+  const canvas = renderReceiptToCanvas(order, variant);
 
   // Step 5 — Rasterize (multi-bit → 1-bit)
   const rasterData = canvasTo1bitRaster(canvas);

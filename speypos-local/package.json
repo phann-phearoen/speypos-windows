@@ -24,9 +24,10 @@
     "dev": "nodemon src/index.js",
     "db:dump": "node data/seed-scripts/dump.js",
     "db:seed": "node data/seed-scripts/seed.js",
-    "test:receipt-canvas": "node scripts/test-canvas-receipt.js",
-    "test:receipt-canvas:void": "node scripts/test-canvas-receipt.js --variant=VOID",
-    "test:receipt-canvas:km": "node scripts/test-canvas-receipt.js --lang=km"
+    "preview:receipt": "node scripts/test-canvas-receipt.js",
+    "preview:receipt:void": "node scripts/test-canvas-receipt.js --variant=VOID",
+    "preview:receipt:km": "node scripts/test-canvas-receipt.js --lang=km",
+    "test:receipt-canvas": "node --test src/tests/canvas-receipt-renderer.test.js"
   },
   "keywords": [],
   "author": "",
