@@ -502,5 +502,5 @@ export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL') {
   const rasterData = canvasTo1bitRaster(canvas);
 
   // Build final ESC/POS buffer
-  return buildEscPosBuffer(rasterData, FIXED_WIDTH, height);
+  return buildEscPosBuffer(rasterData, FIXED_WIDTH, canvas.height);
 }
