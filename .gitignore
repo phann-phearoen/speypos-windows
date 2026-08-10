@@ -5,3 +5,4 @@ package-lock.json
 !/speypos-local/package.json
 !/speypos-pwa/package.json
 .DS_Store
+START_SPEYPOS.bat
