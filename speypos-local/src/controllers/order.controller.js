@@ -308,6 +308,18 @@ export async function voidOrder(req, res) {
       return res.status(409).json({ error: 'Order is already voided.' });
     }
 
+    // Defense-in-depth beyond the UI: only completed orders may be voided (pending
+    // orders should be cancelled instead), regardless of how the request was made.
+    if (order.status !== ORDER_STATUS.COMPLETED) {
+      return res.status(400).json({ error: 'Only completed orders can be voided.' });
+    }
+
+    // A closed shift is finalized and deterministic: no mutation is allowed against its
+    // orders once closed, even by an admin and even if the business day is still open.
+    if (shiftRepo.isShiftClosed(order.shift_id)) {
+      return res.status(409).json({ error: 'Cannot void an order from a closed shift.' });
+    }
+
     // Admins may void directly; staff must spend a one-time grant issued for this exact order.
     let authorized_by = null;
     if (req.headers['x-user-role'] !== 'admin') {

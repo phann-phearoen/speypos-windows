@@ -35,6 +35,17 @@ export function getStaffByNameForAuth(name) {
 }
 
 /**
+ * Retrieves a single staff member by ID, including the password hash for authentication.
+ * @param {string} id - The ID of the staff member.
+ * @returns {object} The full staff member object or undefined if not found.
+ */
+export function getStaffByIdForAuth(id) {
+    const db = getDb();
+    const stmt = db.prepare('SELECT * FROM Staff WHERE id = ?');
+    return stmt.get(id);
+}
+
+/**
  * Creates a new staff member.
  * @param {object} staffData - The data for the new staff member.
  * @returns {object} The newly created staff member (excluding password).

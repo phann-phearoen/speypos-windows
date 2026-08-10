@@ -243,13 +243,14 @@ export const staffApi = {
 
 // TOTP enrollment for admins, and the staff one-time-authorization pathway it powers
 export const totpApi = {
-  enroll: (staffId: string) =>
+  enroll: (staffId: string, password: string) =>
     adminRequest<TotpEnrollment>('/totp/enroll', {
       method: 'POST',
-      body: JSON.stringify({ staff_id: staffId }),
+      body: JSON.stringify({ staff_id: staffId, password }),
     }),
   getStatus: (staffId: string) => adminRequest<TotpStatus>(`/totp/status/${staffId}`),
 };
+
 
 export const authorizationApi = {
   verify: (payload: AuthorizationGrantRequest) =>

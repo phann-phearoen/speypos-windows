@@ -47,6 +47,9 @@ export function StaffManagement() {
   const [isTotpDialogOpen, setIsTotpDialogOpen] = useState(false);
   const [totpEnrollment, setTotpEnrollment] = useState<TotpEnrollment | null>(null);
   const [isEnrolling, setIsEnrolling] = useState(false);
+  const [isTotpPasswordDialogOpen, setIsTotpPasswordDialogOpen] = useState(false);
+  const [totpPassword, setTotpPassword] = useState('');
+  const [totpPasswordError, setTotpPasswordError] = useState('');
 
   const fetchStaff = async () => {
     setIsLoading(true);
@@ -80,20 +83,28 @@ export function StaffManagement() {
     return null;
   }
 
-  const openTotpEnrollment = async () => {
+  const openTotpEnrollment = () => {
+    setTotpPassword('');
+    setTotpPasswordError('');
+    setIsTotpPasswordDialogOpen(true);
+  };
+
+  const confirmTotpEnrollment = async () => {
     if (!loggedInStaff?.id) return;
+    if (!totpPassword) {
+      setTotpPasswordError(t('admin.staff.enterPassword'));
+      return;
+    }
     setIsEnrolling(true);
+    setTotpPasswordError('');
     try {
-      const response = await totpApi.enroll(loggedInStaff.id);
+      const response = await totpApi.enroll(loggedInStaff.id, totpPassword);
       if (response.error || !response.data) throw new Error(response.error || 'Enrollment failed');
       setTotpEnrollment(response.data);
+      setIsTotpPasswordDialogOpen(false);
       setIsTotpDialogOpen(true);
     } catch (error) {
-      toast({
-        title: t('toast.error'),
-        description: error instanceof Error ? error.message : 'Please try again.',
-        variant: 'destructive',
-      });
+      setTotpPasswordError(error instanceof Error ? error.message : 'Please try again.');
     } finally {
       setIsEnrolling(false);
     }
@@ -367,6 +378,34 @@ export function StaffManagement() {
             <Button variant="outline" onClick={() => setIsDeleteOpen(false)}>{t('common.cancel')}</Button>
             <Button variant="destructive" onClick={handleDelete} disabled={isSubmitting}>
               {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : t('common.delete')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* TOTP Password Confirmation Dialog */}
+      <Dialog open={isTotpPasswordDialogOpen} onOpenChange={setIsTotpPasswordDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('admin.staff.totpConfirmPasswordTitle')}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Input
+              type="password"
+              value={totpPassword}
+              onChange={(e) => setTotpPassword(e.target.value)}
+              placeholder={t('admin.staff.enterPassword')}
+              onKeyDown={(e) => e.key === 'Enter' && confirmTotpEnrollment()}
+            />
+            {totpPasswordError && <p className="text-sm text-destructive">{totpPasswordError}</p>}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsTotpPasswordDialogOpen(false)} disabled={isEnrolling}>
+              {t('common.cancel')}
+            </Button>
+            <Button onClick={confirmTotpEnrollment} disabled={isEnrolling}>
+              {isEnrolling && <Loader2 className="mr-2 w-4 h-4 animate-spin" />}
+              {t('common.done')}
             </Button>
           </DialogFooter>
         </DialogContent>

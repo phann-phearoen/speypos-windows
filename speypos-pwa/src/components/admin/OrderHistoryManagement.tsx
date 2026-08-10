@@ -395,6 +395,12 @@ export function OrderHistoryManagement() {
     return staffList.filter((s) => staffIdsInShifts.has(s.id));
   }, [shifts, staffList]);
 
+  // A closed shift is finalized: voiding is disabled for its orders even if the day is still open.
+  const isSelectedShiftClosed = useMemo(
+    () => shifts.find((s) => s.id === selectedShiftId)?.status === 'closed',
+    [shifts, selectedShiftId]
+  );
+
   // Pagination logic
   const totalPages = Math.ceil(orders.length / itemsPerPage);
   const paginatedOrders = useMemo(() => {
@@ -735,7 +741,7 @@ export function OrderHistoryManagement() {
                       >
                         <Eye className="w-4 h-4" />
                       </Button>
-                      {order.status === 'completed' && (
+                      {order.status === 'completed' && !isSelectedShiftClosed && (
                         <Button
                           variant="ghost"
                           size="icon"
@@ -910,7 +916,7 @@ export function OrderHistoryManagement() {
                 </div>
               )}
 
-              {selectedOrder.status === 'completed' && (
+              {selectedOrder.status === 'completed' && !isSelectedShiftClosed && (
                 <div className="border-t pt-4">
                   <Button
                     variant="destructive"
