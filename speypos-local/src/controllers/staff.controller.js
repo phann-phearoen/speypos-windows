@@ -38,7 +38,7 @@ export function getStaffMember(req, res) {
  */
 export function createStaffMember(req, res) {
   try {
-    const { name, role, password, status = 'active' } = req.body;
+    const { name, role, password, status = 'active', image_url = null } = req.body;
     if (!name || !role || !password) {
       return res.status(400).json({ error: 'Missing required fields: name, role, and password' });
     }
@@ -49,6 +49,7 @@ export function createStaffMember(req, res) {
       role,
       password,
       status,
+      image_url,
       created_at: Date.now(),
     };
 

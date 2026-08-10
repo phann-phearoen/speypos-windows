@@ -8,7 +8,9 @@ import { hashPassword } from '../../utils/hash.js';
 export function getAllStaff() {
   const db = getDb();
   // Exclude password hash from general queries
-  const stmt = db.prepare('SELECT id, name, role, status, created_at, updated_at FROM Staff ORDER BY created_at DESC');
+  const stmt = db.prepare(
+    'SELECT id, name, role, status, image_url, created_at, updated_at FROM Staff ORDER BY created_at DESC'
+  );
   return stmt.all();
 }
 
@@ -19,7 +21,9 @@ export function getAllStaff() {
  */
 export function getStaffById(id) {
   const db = getDb();
-  const stmt = db.prepare('SELECT id, name, role, status, created_at, updated_at FROM Staff WHERE id = ?');
+  const stmt = db.prepare(
+    'SELECT id, name, role, status, image_url, created_at, updated_at FROM Staff WHERE id = ?'
+  );
   return stmt.get(id);
 }
 
@@ -52,14 +56,14 @@ export function getStaffByIdForAuth(id) {
  */
 export function createStaff(staffData) {
   const db = getDb();
-  const { id, name, password, role, status, created_at } = staffData;
+  const { id, name, password, role, status, image_url = null, created_at } = staffData;
   
   const hashedPassword = hashPassword(password);
 
   const stmt = db.prepare(
-    'INSERT INTO Staff (id, name, password, role, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+    'INSERT INTO Staff (id, name, password, role, status, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
-  stmt.run(id, name, hashedPassword, role, status, created_at);
+  stmt.run(id, name, hashedPassword, role, status, image_url, created_at);
   return getStaffById(id);
 }
 
