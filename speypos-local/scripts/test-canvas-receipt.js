@@ -32,6 +32,11 @@ const outputArg = readOption('output');
 const variant = ['INTERNAL', 'VOID'].includes(variantArg.toUpperCase())
   ? variantArg.toUpperCase()
   : 'INTERNAL';
+const renderOptions = {
+  language,
+  currency: language === 'km' ? 'KHR' : 'USD',
+  timeZone: 'Asia/Phnom_Penh',
+};
 const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
 const defaultFileName = `receipt-preview-${variant.toLowerCase()}-${language}-${timestamp}.png`;
 const outputPath = path.resolve(projectRoot, outputArg || path.join('data', 'receipts', defaultFileName));
@@ -106,7 +111,7 @@ console.log(`  Variant : ${variant}`);
 console.log(`  Language: ${language}`);
 console.log(`  Items   : ${order.items.length} line items`);
 
-const preview = renderReceiptToPng(order, variant, language);
+const preview = renderReceiptToPng(order, variant, renderOptions);
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, preview.buffer);
 

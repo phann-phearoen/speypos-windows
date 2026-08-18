@@ -38,6 +38,9 @@ const COL_TOTAL_W = FIXED_WIDTH - COL_PRODUCT_W; // right side, 45%
 // ESC/POS command bytes
 const ESC_POS_GS_V_0 = Buffer.from([0x1d, 0x76, 0x30, 0x00]); // GS v 0 m (normal)
 const ESC_POS_CUT = Buffer.from([0x1d, 0x56, 0x41, 0x00]); // GS V A 0 (full cut + feed)
+const CURRENCY_MINOR_UNITS = { USD: 2, KHR: 0 };
+
+export const RECEIPT_RENDERER_CONTRACT_VERSION = 1;
 
 // ─────────────────────────────────────────────
 // Font Registration
@@ -75,6 +78,14 @@ function getLocalization(language) {
   return loc.receipt;
 }
 
+function normalizeRenderOptions(options) {
+  if (typeof options === 'string') {
+    return { language: options };
+  }
+
+  return options || {};
+}
+
 // ─────────────────────────────────────────────
 // Order Formatting Helpers
 // ─────────────────────────────────────────────
@@ -88,9 +99,20 @@ function formatOrderId(order) {
   return `#${id.split('-')[0] || id}`;
 }
 
-function formatDate(value, language) {
+function formatDate(value, language, timeZone) {
   if (!value) return '—';
-  return new Date(value).toLocaleString(language || storeService.getLanguage() || 'en');
+  const locale = language || storeService.getLanguage() || 'en';
+  return new Date(value).toLocaleString(locale, timeZone ? { timeZone } : undefined);
+}
+
+function formatMoney(amount, currency) {
+  const currencyCode = currency || storeService.getCurrency() || 'USD';
+  const minorUnit = CURRENCY_MINOR_UNITS[currencyCode] ?? CURRENCY_MINOR_UNITS.USD;
+  const value = amount / 10 ** minorUnit;
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currencyCode,
+  }).format(value);
 }
 
 function formatVoidReason(reasonKey, l) {
@@ -266,7 +288,7 @@ function drawHorizontalLine(ctx, y) {
  * @param {object} l - Localization strings.
  * @returns {void}
  */
-function drawReceiptContent(ctx, order, groupedItems, variant, l, language) {
+function drawReceiptContent(ctx, order, groupedItems, variant, l, renderOptions) {
   const isVoided = variant === 'VOID' || order.status === ORDER_STATUS.VOIDED;
 
   let y = PADDING_TOP;
@@ -286,7 +308,7 @@ function drawReceiptContent(ctx, order, groupedItems, variant, l, language) {
   const dateLabel = isVoided
     ? (l.original_created_label || 'Created at')
     : 'Date';
-  drawText(ctx, `${dateLabel}: ${formatDate(order.created_at, language)}`, PADDING_X, y, FONT_BODY);
+  drawText(ctx, `${dateLabel}: ${formatDate(order.created_at, renderOptions.language, renderOptions.timeZone)}`, PADDING_X, y, FONT_BODY);
   y += LINE_HEIGHT + 6;
 
   // ── "Items:" section header ───────────────
@@ -327,7 +349,7 @@ function drawReceiptContent(ctx, order, groupedItems, variant, l, language) {
     y += LINE_HEIGHT + 6;
     drawText(ctx, `${voidedByLabel}: ${order.voided_by_staff?.name || 'Unknown'}`, PADDING_X, y, FONT_BODY);
     y += LINE_HEIGHT;
-    drawText(ctx, `${voidedAtLabel}: ${formatDate(order.voided_at, language)}`, PADDING_X, y, FONT_BODY);
+    drawText(ctx, `${voidedAtLabel}: ${formatDate(order.voided_at, renderOptions.language, renderOptions.timeZone)}`, PADDING_X, y, FONT_BODY);
     y += LINE_HEIGHT;
   } else {
     // Spec: "Product names are left-aligned; final prices are right-aligned."
@@ -335,7 +357,7 @@ function drawReceiptContent(ctx, order, groupedItems, variant, l, language) {
     drawText(ctx, `Payment Type: ${paymentType}`, PADDING_X, y, FONT_BODY);
 
     const totalLabel = l.total?.split('{')?.[0]?.replace(/[\s:]+$/, '') || 'Total';
-    const totalValue = storeService.formatMoney(order.total_amount);
+    const totalValue = formatMoney(order.total_amount, renderOptions.currency);
     // Right-align the total
     drawTextRight(ctx, `${totalLabel}: ${totalValue}`, y, FONT_TOTAL, 'bold');
     y += LINE_HEIGHT + 2;
@@ -446,10 +468,11 @@ function buildEscPosBuffer(rasterData, widthPixels, heightDots) {
  * @param {'INTERNAL'|'VOID'} [variant='INTERNAL']
  * @returns {Buffer} ESC/POS buffer (raster image + cut command).
  */
-function renderReceiptToCanvas(order, variant, language) {
+function renderReceiptArtifact(order, variant, options) {
+  const renderOptions = normalizeRenderOptions(options);
   ensureFont();
 
-  const l = getLocalization(language);
+  const l = getLocalization(renderOptions.language);
   const isVoided = variant === 'VOID' || order.status === ORDER_STATUS.VOIDED;
 
   // Step 1 — Group items per spec: formatting_logic.grouping_strategy
@@ -474,33 +497,34 @@ function renderReceiptToCanvas(order, variant, language) {
   ctx.fillRect(0, 0, FIXED_WIDTH, height);
 
   // Step 4 — Draw receipt content
-  drawReceiptContent(ctx, order, groupedItems, variant, l, language);
+  drawReceiptContent(ctx, order, groupedItems, variant, l, renderOptions);
 
-  return canvas;
+  return { canvas, height, width: FIXED_WIDTH };
 }
 
 /**
  * Renders a receipt preview from the production rendering path.
  * @param {object} order - Fully serialized order (from serializeOrder()).
  * @param {'INTERNAL'|'VOID'} [variant='INTERNAL']
- * @param {string} [language] - Optional localization override for visual previews.
+ * @param {{ language?: string, currency?: string, timeZone?: string }|string} [options]
+ * Explicit options make preview and contract tests independent of store settings.
  * @returns {{ buffer: Buffer, width: number, height: number }} PNG output and dimensions.
  */
-export function renderReceiptToPng(order, variant = 'INTERNAL', language) {
-  const canvas = renderReceiptToCanvas(order, variant, language);
+export function renderReceiptToPng(order, variant = 'INTERNAL', options) {
+  const { canvas, width, height } = renderReceiptArtifact(order, variant, options);
   return {
     buffer: canvas.toBuffer('image/png'),
-    width: canvas.width,
-    height: canvas.height,
+    width,
+    height,
   };
 }
 
-export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL') {
-  const canvas = renderReceiptToCanvas(order, variant);
+export function renderReceiptToEscPosBuffer(order, variant = 'INTERNAL', options) {
+  const { canvas, width, height } = renderReceiptArtifact(order, variant, options);
 
   // Step 5 — Rasterize (multi-bit → 1-bit)
   const rasterData = canvasTo1bitRaster(canvas);
 
   // Build final ESC/POS buffer
-  return buildEscPosBuffer(rasterData, FIXED_WIDTH, canvas.height);
+  return buildEscPosBuffer(rasterData, width, height);
 }

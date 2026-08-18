@@ -94,3 +94,25 @@ formatting_logic:
     totals_area:
       void_logic: If order is VOID, display 'Reason' and 'Note' instead of 'Total' and 'Payment Type'.
       alignment: Product names are left-aligned; final prices are right-aligned.
+
+quality_gates:
+  renderer_contract:
+    version: 1
+    requirement: >
+      PNG previews and ESC/POS print buffers must be produced from one shared
+      canvas-rendering path. Preview tooling must not duplicate drawing logic.
+  deterministic_context:
+    requirement: >
+      Contract tests and visual previews must pass language, currency, and time
+      zone explicitly instead of relying on mutable store configuration.
+  required_cases:
+    - Internal receipt with readable customization names and toppings.
+    - Canonical cup-size snapshot omitted from displayed customization details.
+    - Legacy customization value fallback when no name exists.
+    - Void receipt.
+    - Khmer receipt.
+  esc_pos_frame:
+    requirement: >
+      Contract tests must verify the raster command, width and height fields,
+      raster payload length, and final cut command before deployment.
+  command: npm run test:receipt-workflow

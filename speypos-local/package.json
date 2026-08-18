@@ -27,7 +27,8 @@
     "preview:receipt": "node scripts/test-canvas-receipt.js",
     "preview:receipt:void": "node scripts/test-canvas-receipt.js --variant=VOID",
     "preview:receipt:km": "node scripts/test-canvas-receipt.js --lang=km",
-    "test:receipt-canvas": "node --test src/tests/canvas-receipt-renderer.test.js"
+    "test:receipt-canvas": "node --test src/tests/canvas-receipt-renderer.test.js",
+    "test:receipt-workflow": "npm run test:receipt-canvas"
   },
   "keywords": [],
   "author": "",
