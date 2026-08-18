@@ -69,5 +69,11 @@
   "67": "customization-option-cup-size.test.js",
   "68": "order-cup-size-canonicalization.test.js",
   "69": "cup-size.service.test.js",
-  "70": "cloudHandshake.service.test.js"
+  "70": "cloudHandshake.service.test.js",
+  "71": "menu-category.controller.js",
+  "72": "display.serializer.js",
+  "73": "business-day-step5-controller.test.js",
+  "74": "shift-day-status.test.js",
+  "75": "shifts.repo.js",
+  "76": "business-day.service.test.js"
 }

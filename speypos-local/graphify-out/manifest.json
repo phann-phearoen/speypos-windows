@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "scripts/test-canvas-receipt.js": {
-    "mtime": 1785466325.3520956,
-    "ast_hash": "fb4472b1007315c792aac0238bac2f60",
+    "mtime": 1786360431.7251291,
+    "ast_hash": "a21004a7d67d67ad07c1b82336d14004",
     "semantic_hash": ""
   },
   "scripts/validate-business-day-backfill.js": {
@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "src/controllers/order.controller.js": {
-    "mtime": 1786001239.15332,
-    "ast_hash": "9401bc63cc2238bfdd4c635591843ddb",
+    "mtime": 1786239426.7210932,
+    "ast_hash": "0d6ceadeb71f43d25f81608c4c913142",
     "semantic_hash": ""
   },
   "src/controllers/settings.controller.js": {
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "src/controllers/staff.controller.js": {
-    "mtime": 1785466325.8907323,
-    "ast_hash": "5d0d6201030f48915c0908ac9165440d",
+    "mtime": 1786356371.204118,
+    "ast_hash": "913ab546b48285ae2facb6faaf2f8c88",
     "semantic_hash": ""
   },
   "src/controllers/store.controller.js": {
@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "src/controllers/sync.controller.js": {
-    "mtime": 1785466325.8951821,
-    "ast_hash": "6d7f786938838c090d7ed27ce47d088a",
+    "mtime": 1786077509.8467064,
+    "ast_hash": "018d9bb35ef97f44b455e0305c88e381",
     "semantic_hash": ""
   },
   "src/controllers/system.controller.js": {
@@ -205,8 +205,8 @@
     "semantic_hash": ""
   },
   "src/printer/canvasReceiptRenderer.js": {
-    "mtime": 1785466325.8725703,
-    "ast_hash": "6fd65a95dfd8e240bdac2fcfe49b8106",
+    "mtime": 1786360423.8685205,
+    "ast_hash": "0869d69b796a12f5c1696184fa7d86b0",
     "semantic_hash": ""
   },
   "src/printer/escposTransport.js": {
@@ -260,8 +260,8 @@
     "semantic_hash": ""
   },
   "src/routes/menu-item-category-map.routes.js": {
-    "mtime": 1785466325.8985927,
-    "ast_hash": "ea8a10265df217493331a71880c68360",
+    "mtime": 1786180907.7356536,
+    "ast_hash": "64d101b920392a357b46bbba43279cae",
     "semantic_hash": ""
   },
   "src/routes/menu-item-customization-group.routes.js": {
@@ -280,8 +280,8 @@
     "semantic_hash": ""
   },
   "src/routes/order.routes.js": {
-    "mtime": 1785466325.8964808,
-    "ast_hash": "d76029f70b25905c37b80007e96050f8",
+    "mtime": 1786182024.2845356,
+    "ast_hash": "82653515d4e7df6f6a4e8267216f597b",
     "semantic_hash": ""
   },
   "src/routes/settings.routes.js": {
@@ -305,8 +305,8 @@
     "semantic_hash": ""
   },
   "src/routes/staff.routes.js": {
-    "mtime": 1785466325.89996,
-    "ast_hash": "b848bee4d9b9243a59f222caedc3a84a",
+    "mtime": 1786181306.6995664,
+    "ast_hash": "7eb24071a02e11459f2a010cc759996e",
     "semantic_hash": ""
   },
   "src/routes/store.routes.js": {
@@ -345,18 +345,18 @@
     "semantic_hash": ""
   },
   "src/serializers/menu-category.serializer.js": {
-    "mtime": 1785986013.4457345,
-    "ast_hash": "9ab4c6a12dacde4afc897a07b8886c4d",
+    "mtime": 1786089763.122957,
+    "ast_hash": "799315542b2bf7de6a2b66f3bf85a36a",
     "semantic_hash": ""
   },
   "src/serializers/menu-item.serializer.js": {
-    "mtime": 1785986013.4455702,
-    "ast_hash": "2f3f0b98bba314a802c1913d5e4ce83a",
+    "mtime": 1786089763.1228688,
+    "ast_hash": "8d64ea8a2405b61dbf4902d89805e310",
     "semantic_hash": ""
   },
   "src/serializers/order.serializer.js": {
-    "mtime": 1785466325.8881028,
-    "ast_hash": "66df12c489fafd7a617393685b561851",
+    "mtime": 1786182024.2846882,
+    "ast_hash": "df655842331531f2bb23394c827814cf",
     "semantic_hash": ""
   },
   "src/serializers/shift.serializer.js": {
@@ -370,8 +370,8 @@
     "semantic_hash": ""
   },
   "src/server/httpServer.js": {
-    "mtime": 1785985982.060318,
-    "ast_hash": "462a6afc28ca97eec0bfdbc68ddb4f43",
+    "mtime": 1786181988.1522276,
+    "ast_hash": "85583d7c1d9c419e6f1722a8b6145958",
     "semantic_hash": ""
   },
   "src/services/business-day.service.js": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "src/services/cloudIngest.service.js": {
-    "mtime": 1786073806.831644,
-    "ast_hash": "fa371dc96dda34c5331403ef97991a75",
+    "mtime": 1786086545.8139794,
+    "ast_hash": "e35b265188a8d6dedee8dbc1ab49677b",
     "semantic_hash": ""
   },
   "src/services/display.service.js": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "src/services/maintenance.service.js": {
-    "mtime": 1785466325.9043713,
-    "ast_hash": "fb40076868789af067be6adaf49e41cf",
+    "mtime": 1786086238.406945,
+    "ast_hash": "c0359f6444e7b78543e15d9c899713a1",
     "semantic_hash": ""
   },
   "src/services/money.service.js": {
@@ -405,8 +405,8 @@
     "semantic_hash": ""
   },
   "src/services/outbox.dispatchers.js": {
-    "mtime": 1785466325.9046276,
-    "ast_hash": "88eb799d588ad5b66dc0a3eebdd58a54",
+    "mtime": 1786086238.402286,
+    "ast_hash": "2763339539a35f36d0828aa2ec631765",
     "semantic_hash": ""
   },
   "src/services/outbox.service.js": {
@@ -560,8 +560,8 @@
     "semantic_hash": ""
   },
   "src/storage/repositories/order.repo.js": {
-    "mtime": 1785466325.8825674,
-    "ast_hash": "fdfc7eff8483b6a855a93adf2259bbf6",
+    "mtime": 1786182024.2845669,
+    "ast_hash": "ec0036d5ce29edee49efb9d6b6597805",
     "semantic_hash": ""
   },
   "src/storage/repositories/orders.repo.js": {
@@ -600,8 +600,8 @@
     "semantic_hash": ""
   },
   "src/storage/repositories/staff.repo.js": {
-    "mtime": 1785466325.885688,
-    "ast_hash": "7c9894093c1553db197d238815710de1",
+    "mtime": 1786356373.1037474,
+    "ast_hash": "9f02945e12e2a49e3aaf9cd78a2746f1",
     "semantic_hash": ""
   },
   "src/storage/repositories/store.repo.js": {
@@ -625,8 +625,8 @@
     "semantic_hash": ""
   },
   "src/sync/syncManager.js": {
-    "mtime": 1785466325.8901994,
-    "ast_hash": "05d6216ece84d43a27b6dbbc8dba715d",
+    "mtime": 1786086238.4022586,
+    "ast_hash": "cb50f0d9656b96de8caba5de26224bb3",
     "semantic_hash": ""
   },
   "src/system/lifecycle.js": {
@@ -770,8 +770,8 @@
     "semantic_hash": ""
   },
   "docs/cloud-sync.md": {
-    "mtime": 1786073986.059765,
-    "ast_hash": "48a0909424c02c49678a47bd554c211c",
+    "mtime": 1786086238.402211,
+    "ast_hash": "12f5436841307735e42bbe5a3fcd8f6a",
     "semantic_hash": ""
   },
   "docs/data-flow.md": {
@@ -805,8 +805,8 @@
     "semantic_hash": ""
   },
   "docs/receipt-printing-spec.yml": {
-    "mtime": 1785466325.3480692,
-    "ast_hash": "4a751f87df0fc1945ffd3e09fead7e32",
+    "mtime": 1786360431.7247968,
+    "ast_hash": "ccf3a4944b7fc9e817ece5a068ff74a5",
     "semantic_hash": ""
   },
   "docs/settings-data-structure.yml": {
@@ -860,8 +860,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1786073986.059756,
-    "ast_hash": "52af06a243573b901109310b921435f6",
+    "mtime": 1786360423.8684936,
+    "ast_hash": "62ccc6c1581db55c4d7632fbb4cd3ba7",
     "semantic_hash": ""
   },
   "src/controllers/cup-size.controller.js": {
@@ -895,8 +895,8 @@
     "semantic_hash": ""
   },
   "src/services/cup-size.service.js": {
-    "mtime": 1785985982.0425022,
-    "ast_hash": "2aefb6caff8b1a1c06281b96c11f05c9",
+    "mtime": 1786089763.1174793,
+    "ast_hash": "27a8a1f52dca762a875c699eb81c275d",
     "semantic_hash": ""
   },
   "src/storage/migrations/008_cup_size_schema.sql": {
@@ -915,13 +915,13 @@
     "semantic_hash": ""
   },
   "src/storage/repositories/menu-category-cup-size-map.repo.js": {
-    "mtime": 1785985982.0424893,
-    "ast_hash": "47ac0a17c4e0f8542c8150743ea5f9ac",
+    "mtime": 1786089691.4278085,
+    "ast_hash": "06969555f81c463c57a46c729e556129",
     "semantic_hash": ""
   },
   "src/storage/repositories/menu-item-cup-size-map.repo.js": {
-    "mtime": 1785985982.042352,
-    "ast_hash": "34638239d167245e46d40fd4b1d1004d",
+    "mtime": 1786089686.9890563,
+    "ast_hash": "53a24e4836542dd93440ae09da5b2008",
     "semantic_hash": ""
   },
   "src/tests/cloud-ingest-cup-size-payload.test.js": {
@@ -935,8 +935,8 @@
     "semantic_hash": ""
   },
   "src/tests/cup-size.service.test.js": {
-    "mtime": 1785986418.444417,
-    "ast_hash": "339a1d00e204e27bcfec71867a56a6ee",
+    "mtime": 1786179843.547764,
+    "ast_hash": "b4033f22fc49f2ab8b9b077e51bb75fa",
     "semantic_hash": ""
   },
   "src/tests/customization-option-cup-size.test.js": {
@@ -947,6 +947,86 @@
   "src/tests/order-cup-size-canonicalization.test.js": {
     "mtime": 1786001239.1596658,
     "ast_hash": "74105d4d17dcdd5d43b8279b6c2c3e95",
+    "semantic_hash": ""
+  },
+  "src/constants/authorization.constants.js": {
+    "mtime": 1786181959.741642,
+    "ast_hash": "40dc7033c77e2c105626891e187d981b",
+    "semantic_hash": ""
+  },
+  "src/controllers/totp.controller.js": {
+    "mtime": 1786239426.7210104,
+    "ast_hash": "9a68c8298c4e193225e3b0552c292141",
+    "semantic_hash": ""
+  },
+  "src/middleware/rate-limit.middleware.js": {
+    "mtime": 1786181959.7416887,
+    "ast_hash": "6e09627027791f2d5fe9b27870c6b196",
+    "semantic_hash": ""
+  },
+  "src/routes/totp.routes.js": {
+    "mtime": 1786181988.1521864,
+    "ast_hash": "d9435d3954c51e75261bff777f18f15f",
+    "semantic_hash": ""
+  },
+  "src/services/totp.service.js": {
+    "mtime": 1786182207.894403,
+    "ast_hash": "3dd31690ada685943e263a4a881eb2e3",
+    "semantic_hash": ""
+  },
+  "src/storage/migrations/010_single_cup_size_mapping.sql": {
+    "mtime": 1786089685.6145723,
+    "ast_hash": "900547fe2de0a75944fba20db6dfb7be",
+    "semantic_hash": ""
+  },
+  "src/storage/migrations/011_totp_authorization.sql": {
+    "mtime": 1786181959.7415853,
+    "ast_hash": "ed9cb17a3cabc2fa41bfe83e531c6fd6",
+    "semantic_hash": ""
+  },
+  "src/storage/migrations/012_restore_staff_image_url.sql": {
+    "mtime": 1786356376.4544806,
+    "ast_hash": "7237259f44d2d845f8b12292bca1ba55",
+    "semantic_hash": ""
+  },
+  "src/storage/repositories/authorization-grant.repo.js": {
+    "mtime": 1786181959.7416596,
+    "ast_hash": "50f3bc3d7be139475c47f3a4a846b57b",
+    "semantic_hash": ""
+  },
+  "src/storage/repositories/staff-totp.repo.js": {
+    "mtime": 1786181959.7416515,
+    "ast_hash": "9105a578890e772a277e59a74a1af58d",
+    "semantic_hash": ""
+  },
+  "src/tests/canvas-receipt-renderer.test.js": {
+    "mtime": 1786360423.8684535,
+    "ast_hash": "93f1615dd8cb285ad8d47aac85e622ab",
+    "semantic_hash": ""
+  },
+  "src/tests/cloud-ingest-contract.test.js": {
+    "mtime": 1786086545.8140388,
+    "ast_hash": "fabeaa02391e7c715e5b25300b0ac422",
+    "semantic_hash": ""
+  },
+  "src/tests/totp-authorization.test.js": {
+    "mtime": 1786239426.7252064,
+    "ast_hash": "251c10c587a21e1a5410abf9e971ae1a",
+    "semantic_hash": ""
+  },
+  "docs/access-control-specs.md": {
+    "mtime": 1786334660.077397,
+    "ast_hash": "3fd247714a9af8bb6a62e44b9976e5f3",
+    "semantic_hash": ""
+  },
+  "docs/cup-size-specification.md": {
+    "mtime": 1786089819.3335927,
+    "ast_hash": "05e15fca36ceeccb9b9c8bffa7ea3f29",
+    "semantic_hash": ""
+  },
+  "docs/totp-specs.md": {
+    "mtime": 1786334386.7915616,
+    "ast_hash": "575f8c7e34c881460b15328c717f1bfd",
     "semantic_hash": ""
   }
 }

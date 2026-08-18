@@ -49,63 +49,13 @@
     "ast_hash": "26f31d08298ad6e7389371048a6789af",
     "semantic_hash": "26f31d08298ad6e7389371048a6789af"
   },
-  "speypos-local/data/seeds/dev-data-2026-1-29-21-39.sql": {
-    "mtime": 1785466325.8592722,
-    "ast_hash": "4d6db3ccd4904d8eff0f22d7905450b2",
-    "semantic_hash": "4d6db3ccd4904d8eff0f22d7905450b2"
-  },
-  "speypos-local/data/seeds/full-dump.sql": {
-    "mtime": 1785466325.8675387,
-    "ast_hash": "bf2f02fb64a676a4a8199e9a4e6e72aa",
-    "semantic_hash": "bf2f02fb64a676a4a8199e9a4e6e72aa"
-  },
-  "speypos-local/data/seeds/kaom-cafe-2026-1-19-22-39.sql": {
-    "mtime": 1785466325.8568556,
-    "ast_hash": "a0a149549b8a123c61b0dd9c1e8b613e",
-    "semantic_hash": "a0a149549b8a123c61b0dd9c1e8b613e"
-  },
-  "speypos-local/data/seeds/kaom-cafe-2026-1-20-22-56.sql": {
-    "mtime": 1785466325.8656247,
-    "ast_hash": "010cc78964c15025c2794f796e30cfb5",
-    "semantic_hash": "010cc78964c15025c2794f796e30cfb5"
-  },
-  "speypos-local/data/seeds/kaom-cafe-2026-1-24-11-53.sql": {
-    "mtime": 1785466325.8633432,
-    "ast_hash": "abb20b37a04e9dec2571c076cfa9cc3c",
-    "semantic_hash": "abb20b37a04e9dec2571c076cfa9cc3c"
-  },
-  "speypos-local/data/seeds/kaom-cafe-snapshot-2026-1-30-20-56.sql": {
-    "mtime": 1785466325.8620582,
-    "ast_hash": "0b5b76f14f07548fd048f462114dbaae",
-    "semantic_hash": "0b5b76f14f07548fd048f462114dbaae"
-  },
-  "speypos-local/data/seeds/kaom-cafe-snapshot-2026-1-31-15-46.sql": {
-    "mtime": 1785466325.8647027,
-    "ast_hash": "7161ef8634dd27e831e5632bf82a1802",
-    "semantic_hash": "7161ef8634dd27e831e5632bf82a1802"
-  },
-  "speypos-local/data/seeds/kaom-cafe-snapshot-2026-2-3-9-58.sql": {
-    "mtime": 1785466325.8669522,
-    "ast_hash": "29735a354c6a349bc56707817409c967",
-    "semantic_hash": "29735a354c6a349bc56707817409c967"
-  },
-  "speypos-local/data/seeds/kaom-cafe-snapshot-2026-2-6-15-44.sql": {
-    "mtime": 1785466325.858166,
-    "ast_hash": "11b1aa107df000bbc3a0e13fe9007c08",
-    "semantic_hash": "11b1aa107df000bbc3a0e13fe9007c08"
-  },
   "speypos-local/data/seeds/kaom-full-menu.sql": {
     "mtime": 1785466325.8601973,
     "ast_hash": "292ffadd65dd2584462473cae49f1855",
     "semantic_hash": "292ffadd65dd2584462473cae49f1855"
   },
-  "speypos-local/data/seeds/kaom-menu.sql": {
-    "mtime": 1785466325.8607917,
-    "ast_hash": "292ffadd65dd2584462473cae49f1855",
-    "semantic_hash": "292ffadd65dd2584462473cae49f1855"
-  },
   "speypos-local/data/sync_queue.json": {
-    "mtime": 1785466325.8517199,
+    "mtime": 1786076856.874721,
     "ast_hash": "d751713988987e9331980363e24189ce",
     "semantic_hash": "d751713988987e9331980363e24189ce"
   },
@@ -115,9 +65,9 @@
     "semantic_hash": "44c378f5a56398e8fadb7ca576b4490e"
   },
   "speypos-local/scripts/test-canvas-receipt.js": {
-    "mtime": 1785466325.3520956,
-    "ast_hash": "fb4472b1007315c792aac0238bac2f60",
-    "semantic_hash": "fb4472b1007315c792aac0238bac2f60"
+    "mtime": 1786360431.7251291,
+    "ast_hash": "a21004a7d67d67ad07c1b82336d14004",
+    "semantic_hash": ""
   },
   "speypos-local/src/config/env.js": {
     "mtime": 1785466325.8705459,
@@ -150,9 +100,9 @@
     "semantic_hash": "2b9a791937d6668d9a3cb9bb23106d3b"
   },
   "speypos-local/src/controllers/customization-option.controller.js": {
-    "mtime": 1785466325.8919446,
-    "ast_hash": "d9823f1b4d6195fd24e0cb10a78253ca",
-    "semantic_hash": "d9823f1b4d6195fd24e0cb10a78253ca"
+    "mtime": 1785999052.5494256,
+    "ast_hash": "66e6c4897c3683bbade3e187a4c40b08",
+    "semantic_hash": ""
   },
   "speypos-local/src/controllers/display.controller.js": {
     "mtime": 1785466325.890933,
@@ -200,14 +150,14 @@
     "semantic_hash": "66760ac5a0bd31545563ac19c0b1e85e"
   },
   "speypos-local/src/controllers/order.controller.js": {
-    "mtime": 1785466325.8923252,
-    "ast_hash": "69d663699a061b4edbf50d1d4308ad70",
+    "mtime": 1786239426.7210932,
+    "ast_hash": "0d6ceadeb71f43d25f81608c4c913142",
     "semantic_hash": ""
   },
   "speypos-local/src/controllers/settings.controller.js": {
-    "mtime": 1785466325.891179,
-    "ast_hash": "cb00b529a42b4ada28deb29b61fae5ad",
-    "semantic_hash": "cb00b529a42b4ada28deb29b61fae5ad"
+    "mtime": 1786073806.837119,
+    "ast_hash": "edc2dc4aabd1e6221af6f036f672c3bd",
+    "semantic_hash": ""
   },
   "speypos-local/src/controllers/setup.controller.js": {
     "mtime": 1785466325.8927336,
@@ -215,8 +165,8 @@
     "semantic_hash": "6b01a6b32834acc52f9f648efc4529bc"
   },
   "speypos-local/src/controllers/shift.controller.js": {
-    "mtime": 1785466325.894597,
-    "ast_hash": "2f17187b48c3e3fde6124ee9f5791175",
+    "mtime": 1786003353.4499118,
+    "ast_hash": "481871b59681f5645ba600da37b081fe",
     "semantic_hash": ""
   },
   "speypos-local/src/controllers/staff-shift.controller.js": {
@@ -225,9 +175,9 @@
     "semantic_hash": "51ff44d0c9841b374c0d44ea976a7360"
   },
   "speypos-local/src/controllers/staff.controller.js": {
-    "mtime": 1785466325.8907323,
-    "ast_hash": "5d0d6201030f48915c0908ac9165440d",
-    "semantic_hash": "5d0d6201030f48915c0908ac9165440d"
+    "mtime": 1786356371.204118,
+    "ast_hash": "913ab546b48285ae2facb6faaf2f8c88",
+    "semantic_hash": ""
   },
   "speypos-local/src/controllers/store.controller.js": {
     "mtime": 1785466325.892543,
@@ -235,9 +185,9 @@
     "semantic_hash": "166113ecebc61fdd23e3945a921f2e52"
   },
   "speypos-local/src/controllers/sync.controller.js": {
-    "mtime": 1785466325.8951821,
-    "ast_hash": "6d7f786938838c090d7ed27ce47d088a",
-    "semantic_hash": "6d7f786938838c090d7ed27ce47d088a"
+    "mtime": 1786077509.8467064,
+    "ast_hash": "018d9bb35ef97f44b455e0305c88e381",
+    "semantic_hash": ""
   },
   "speypos-local/src/controllers/system.controller.js": {
     "mtime": 1785466325.8931658,
@@ -260,19 +210,19 @@
     "semantic_hash": "426399a43496917c8e979aa31448e454"
   },
   "speypos-local/src/index.js": {
-    "mtime": 1785466325.8779678,
-    "ast_hash": "8ae9c5b05aa7f7fe842f8cdc4ed50a41",
-    "semantic_hash": "8ae9c5b05aa7f7fe842f8cdc4ed50a41"
+    "mtime": 1785576203.41151,
+    "ast_hash": "b1f79522e854c7d9541c511b92e2a3fe",
+    "semantic_hash": ""
   },
   "speypos-local/src/localizations/en.json": {
-    "mtime": 1785466325.8714075,
-    "ast_hash": "b493869c757f230bf7aaff9e700b8178",
-    "semantic_hash": "b493869c757f230bf7aaff9e700b8178"
+    "mtime": 1786003325.6955676,
+    "ast_hash": "e0040aed0e6fe73b51b3ff2cb6d8cbcd",
+    "semantic_hash": ""
   },
   "speypos-local/src/localizations/km.json": {
-    "mtime": 1785466325.8716471,
-    "ast_hash": "f3faa466f4504b2b812e8559e66f14dd",
-    "semantic_hash": "f3faa466f4504b2b812e8559e66f14dd"
+    "mtime": 1786003325.7061,
+    "ast_hash": "e4af18308025fa4f3245cda40c2e227e",
+    "semantic_hash": ""
   },
   "speypos-local/src/middleware/auth.middleware.js": {
     "mtime": 1785466325.8697286,
@@ -280,14 +230,14 @@
     "semantic_hash": "57a8fb359da0e6521e8fa071e6b81c1e"
   },
   "speypos-local/src/printer/canvasReceiptRenderer.js": {
-    "mtime": 1785466325.8725703,
-    "ast_hash": "6fd65a95dfd8e240bdac2fcfe49b8106",
-    "semantic_hash": "6fd65a95dfd8e240bdac2fcfe49b8106"
+    "mtime": 1786360423.8685205,
+    "ast_hash": "0869d69b796a12f5c1696184fa7d86b0",
+    "semantic_hash": ""
   },
   "speypos-local/src/printer/escposTransport.js": {
-    "mtime": 1785466325.8722034,
-    "ast_hash": "323926a82b7939c4621e1f6d0ffab0ae",
-    "semantic_hash": "323926a82b7939c4621e1f6d0ffab0ae"
+    "mtime": 1785492967.59388,
+    "ast_hash": "2b1eedf96c0bb5807322c3cc65558596",
+    "semantic_hash": ""
   },
   "speypos-local/src/printer/printerService.js": {
     "mtime": 1785466325.8730445,
@@ -335,9 +285,9 @@
     "semantic_hash": "ff50a996a230a50f687c03c0ff116bf0"
   },
   "speypos-local/src/routes/menu-item-category-map.routes.js": {
-    "mtime": 1785466325.8985927,
-    "ast_hash": "ea8a10265df217493331a71880c68360",
-    "semantic_hash": "ea8a10265df217493331a71880c68360"
+    "mtime": 1786180907.7356536,
+    "ast_hash": "64d101b920392a357b46bbba43279cae",
+    "semantic_hash": ""
   },
   "speypos-local/src/routes/menu-item-customization-group.routes.js": {
     "mtime": 1785466325.8966928,
@@ -355,9 +305,9 @@
     "semantic_hash": "76bc91e8f60c474c3c6ac7d88d77f2e6"
   },
   "speypos-local/src/routes/order.routes.js": {
-    "mtime": 1785466325.8964808,
-    "ast_hash": "d76029f70b25905c37b80007e96050f8",
-    "semantic_hash": "d76029f70b25905c37b80007e96050f8"
+    "mtime": 1786182024.2845356,
+    "ast_hash": "82653515d4e7df6f6a4e8267216f597b",
+    "semantic_hash": ""
   },
   "speypos-local/src/routes/settings.routes.js": {
     "mtime": 1785466325.899766,
@@ -370,9 +320,9 @@
     "semantic_hash": "49fb57ec07ae8b524126209a430d6802"
   },
   "speypos-local/src/routes/shift.routes.js": {
-    "mtime": 1785466325.8992512,
-    "ast_hash": "3b946f64c3dad5dff716684648bd0b76",
-    "semantic_hash": "3b946f64c3dad5dff716684648bd0b76"
+    "mtime": 1786003353.4499426,
+    "ast_hash": "fdc75002882479917cbf10b69c99cc07",
+    "semantic_hash": ""
   },
   "speypos-local/src/routes/staff-shift.routes.js": {
     "mtime": 1785466325.8962803,
@@ -380,9 +330,9 @@
     "semantic_hash": "7f55077a29a8501232b292cf5e1a90bd"
   },
   "speypos-local/src/routes/staff.routes.js": {
-    "mtime": 1785466325.89996,
-    "ast_hash": "b848bee4d9b9243a59f222caedc3a84a",
-    "semantic_hash": "b848bee4d9b9243a59f222caedc3a84a"
+    "mtime": 1786181306.6995664,
+    "ast_hash": "7eb24071a02e11459f2a010cc759996e",
+    "semantic_hash": ""
   },
   "speypos-local/src/routes/store.routes.js": {
     "mtime": 1785466325.8978717,
@@ -420,19 +370,19 @@
     "semantic_hash": "87a80f50bf381186392a1412d544f72c"
   },
   "speypos-local/src/serializers/menu-category.serializer.js": {
-    "mtime": 1785466325.8883154,
-    "ast_hash": "9b2b5731a38b026db40ddccb1bf6d50d",
-    "semantic_hash": "9b2b5731a38b026db40ddccb1bf6d50d"
+    "mtime": 1786089763.122957,
+    "ast_hash": "799315542b2bf7de6a2b66f3bf85a36a",
+    "semantic_hash": ""
   },
   "speypos-local/src/serializers/menu-item.serializer.js": {
-    "mtime": 1785466325.8887208,
-    "ast_hash": "48e9e78778284945a13f05ab76aef6b1",
-    "semantic_hash": "48e9e78778284945a13f05ab76aef6b1"
+    "mtime": 1786089763.1228688,
+    "ast_hash": "8d64ea8a2405b61dbf4902d89805e310",
+    "semantic_hash": ""
   },
   "speypos-local/src/serializers/order.serializer.js": {
-    "mtime": 1785466325.8881028,
-    "ast_hash": "66df12c489fafd7a617393685b561851",
-    "semantic_hash": "66df12c489fafd7a617393685b561851"
+    "mtime": 1786182024.2846882,
+    "ast_hash": "df655842331531f2bb23394c827814cf",
+    "semantic_hash": ""
   },
   "speypos-local/src/serializers/shift.serializer.js": {
     "mtime": 1785466325.8885298,
@@ -445,19 +395,19 @@
     "semantic_hash": "62ab0552bf302e5aba67b66a1dbbd9bc"
   },
   "speypos-local/src/server/httpServer.js": {
-    "mtime": 1785466325.8784535,
-    "ast_hash": "399ce6c3726804e7129bd88e078e3155",
-    "semantic_hash": "399ce6c3726804e7129bd88e078e3155"
+    "mtime": 1786181988.1522276,
+    "ast_hash": "85583d7c1d9c419e6f1722a8b6145958",
+    "semantic_hash": ""
   },
   "speypos-local/src/services/cloudHandshake.service.js": {
-    "mtime": 1785466325.9018433,
-    "ast_hash": "8b9e8489988e1af0ae9f3d7dafe16851",
-    "semantic_hash": "8b9e8489988e1af0ae9f3d7dafe16851"
+    "mtime": 1786073986.0597017,
+    "ast_hash": "1d00e6c64632e7ca6ee2a3a73eac5d58",
+    "semantic_hash": ""
   },
   "speypos-local/src/services/cloudIngest.service.js": {
-    "mtime": 1785466325.9056125,
-    "ast_hash": "625d7866af73e86731f09b73b7d595c6",
-    "semantic_hash": "625d7866af73e86731f09b73b7d595c6"
+    "mtime": 1786086545.8139794,
+    "ast_hash": "e35b265188a8d6dedee8dbc1ab49677b",
+    "semantic_hash": ""
   },
   "speypos-local/src/services/display.service.js": {
     "mtime": 1785466325.9051597,
@@ -465,9 +415,9 @@
     "semantic_hash": "28c873d10b1ad207bd1d74d36c816675"
   },
   "speypos-local/src/services/maintenance.service.js": {
-    "mtime": 1785466325.9043713,
-    "ast_hash": "fb40076868789af067be6adaf49e41cf",
-    "semantic_hash": "fb40076868789af067be6adaf49e41cf"
+    "mtime": 1786086238.406945,
+    "ast_hash": "c0359f6444e7b78543e15d9c899713a1",
+    "semantic_hash": ""
   },
   "speypos-local/src/services/money.service.js": {
     "mtime": 1785466325.9048667,
@@ -475,8 +425,8 @@
     "semantic_hash": "a04bfe8441253766b79c86323f0ab6d5"
   },
   "speypos-local/src/services/outbox.dispatchers.js": {
-    "mtime": 1785466325.9046276,
-    "ast_hash": "88eb799d588ad5b66dc0a3eebdd58a54",
+    "mtime": 1786086238.402286,
+    "ast_hash": "2763339539a35f36d0828aa2ec631765",
     "semantic_hash": ""
   },
   "speypos-local/src/services/outbox.service.js": {
@@ -505,8 +455,8 @@
     "semantic_hash": "d9eade881952309bd40745cabd6dd42c"
   },
   "speypos-local/src/services/shift.service.js": {
-    "mtime": 1785466325.9022927,
-    "ast_hash": "4b112be74ee94ae1cec1d41c84a7ffa0",
+    "mtime": 1786005591.0063922,
+    "ast_hash": "d200414ad746bab60f4f977cceeaafc4",
     "semantic_hash": ""
   },
   "speypos-local/src/services/store.service.js": {
@@ -515,9 +465,9 @@
     "semantic_hash": "171ca0c729dfef0fad18ce1e58eaf6b9"
   },
   "speypos-local/src/services/telegram.formatter.js": {
-    "mtime": 1785466325.900927,
-    "ast_hash": "ee5ff252be43189f26411309e3fdd921",
-    "semantic_hash": "ee5ff252be43189f26411309e3fdd921"
+    "mtime": 1786005591.006301,
+    "ast_hash": "f7caa301823827c9cf0db8028ef080c6",
+    "semantic_hash": ""
   },
   "speypos-local/src/services/telegram.service.js": {
     "mtime": 1785466325.9016154,
@@ -540,9 +490,9 @@
     "semantic_hash": "2be9eeb5884d0e0083a9cbd8f8e77ba0"
   },
   "speypos-local/src/storage/migrations/001_initial_schema.sql": {
-    "mtime": 1785466325.8815088,
-    "ast_hash": "753816e7e702b49de77c33fa85513b8e",
-    "semantic_hash": "753816e7e702b49de77c33fa85513b8e"
+    "mtime": 1785999285.4488387,
+    "ast_hash": "668653a1b217a8e8a6a65098e6cffddb",
+    "semantic_hash": ""
   },
   "speypos-local/src/storage/migrations/002_order_number_per_shift.sql": {
     "mtime": 1785466325.8806703,
@@ -570,9 +520,9 @@
     "semantic_hash": "560720ffce800affc034400c8f3b23a9"
   },
   "speypos-local/src/storage/repositories/customization-option.repo.js": {
-    "mtime": 1785466325.8831854,
-    "ast_hash": "84d32ca398fd2a8391d92ada83a7debc",
-    "semantic_hash": "84d32ca398fd2a8391d92ada83a7debc"
+    "mtime": 1786001063.4907131,
+    "ast_hash": "6e4d7633f31bdc4adc5eed5911cd6f9a",
+    "semantic_hash": ""
   },
   "speypos-local/src/storage/repositories/inventory.repo.js": {
     "mtime": 1785466325.8839042,
@@ -615,8 +565,8 @@
     "semantic_hash": "b0fb2bb7dc52e5fa58cf8cf36d598f4f"
   },
   "speypos-local/src/storage/repositories/order.repo.js": {
-    "mtime": 1785466325.8825674,
-    "ast_hash": "fdfc7eff8483b6a855a93adf2259bbf6",
+    "mtime": 1786182024.2845669,
+    "ast_hash": "ec0036d5ce29edee49efb9d6b6597805",
     "semantic_hash": ""
   },
   "speypos-local/src/storage/repositories/orders.repo.js": {
@@ -640,8 +590,8 @@
     "semantic_hash": "8ba97a51f9cc2156c6ffdbb4feb17bf2"
   },
   "speypos-local/src/storage/repositories/shift.repo.js": {
-    "mtime": 1785466325.886406,
-    "ast_hash": "ae2230ee767afabee8732fba808a65db",
+    "mtime": 1786005590.9989884,
+    "ast_hash": "5f19bd6fdbc747c34d8f3927f4986b5b",
     "semantic_hash": ""
   },
   "speypos-local/src/storage/repositories/shifts.repo.js": {
@@ -655,9 +605,9 @@
     "semantic_hash": "06f6b497f88e36e7c469efdb6e43b118"
   },
   "speypos-local/src/storage/repositories/staff.repo.js": {
-    "mtime": 1785466325.885688,
-    "ast_hash": "7c9894093c1553db197d238815710de1",
-    "semantic_hash": "7c9894093c1553db197d238815710de1"
+    "mtime": 1786356373.1037474,
+    "ast_hash": "9f02945e12e2a49e3aaf9cd78a2746f1",
+    "semantic_hash": ""
   },
   "speypos-local/src/storage/repositories/store.repo.js": {
     "mtime": 1785466325.8837094,
@@ -680,9 +630,9 @@
     "semantic_hash": "99914d029a248e1ef73a2044520875ec"
   },
   "speypos-local/src/sync/syncManager.js": {
-    "mtime": 1785466325.8901994,
-    "ast_hash": "05d6216ece84d43a27b6dbbc8dba715d",
-    "semantic_hash": "05d6216ece84d43a27b6dbbc8dba715d"
+    "mtime": 1786086238.4022586,
+    "ast_hash": "cb50f0d9656b96de8caba5de26224bb3",
+    "semantic_hash": ""
   },
   "speypos-local/src/system/lifecycle.js": {
     "mtime": 1785466325.8877373,
@@ -700,9 +650,9 @@
     "semantic_hash": "6daf3f0d172fb71e539c6c4143dd0e32"
   },
   "speypos-local/src/tests/order-payment-outbox.test.js": {
-    "mtime": 1785466325.8745744,
-    "ast_hash": "ee9994423baf9accd0cd9a971858a3fd",
-    "semantic_hash": "ee9994423baf9accd0cd9a971858a3fd"
+    "mtime": 1786001346.5619297,
+    "ast_hash": "a3d559e54577edadcc53d6d1b112e30b",
+    "semantic_hash": ""
   },
   "speypos-local/src/tests/outbox-dispatchers.test.js": {
     "mtime": 1785466325.8751223,
@@ -715,9 +665,9 @@
     "semantic_hash": "dfec66687b7229a5347ad38182bcd778"
   },
   "speypos-local/src/tests/shift-day-status.test.js": {
-    "mtime": 1785466325.8748255,
-    "ast_hash": "0fb3bcdb87fd02ed8d75d400522097ec",
-    "semantic_hash": "0fb3bcdb87fd02ed8d75d400522097ec"
+    "mtime": 1785484880.629395,
+    "ast_hash": "9fe1326176d38e08113b94765be326a9",
+    "semantic_hash": ""
   },
   "speypos-local/src/utils/db-converter.js": {
     "mtime": 1785466325.8787563,
@@ -780,9 +730,9 @@
     "semantic_hash": "2fdd260f13e2458b88270ac91765a886"
   },
   "speypos-pwa/src/App.tsx": {
-    "mtime": 1785466334.590289,
-    "ast_hash": "77f9255e078e5d34bac2ecfdd637c6cb",
-    "semantic_hash": "77f9255e078e5d34bac2ecfdd637c6cb"
+    "mtime": 1786180982.1148486,
+    "ast_hash": "f72d11832dfda49e9329124096e8cb30",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/Logo.tsx": {
     "mtime": 1785466334.6111293,
@@ -800,14 +750,14 @@
     "semantic_hash": "b3930500b6bc192e32c13a2919645e93"
   },
   "speypos-pwa/src/components/admin/CategoryManagement.tsx": {
-    "mtime": 1785466334.6061168,
-    "ast_hash": "c48e53bde14c7b62bb5bf872fe84a6d8",
-    "semantic_hash": "c48e53bde14c7b62bb5bf872fe84a6d8"
+    "mtime": 1786181028.6474595,
+    "ast_hash": "ae01249c653320d8005ad73a158fcf74",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/CustomizationManagement.tsx": {
-    "mtime": 1785466334.6045997,
-    "ast_hash": "44adc0c6735ff9b6383bb0808d11e649",
-    "semantic_hash": "44adc0c6735ff9b6383bb0808d11e649"
+    "mtime": 1786181095.929149,
+    "ast_hash": "499c9b36671c4be0ed93739a82652938",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/ImageUpload.tsx": {
     "mtime": 1785466334.6048126,
@@ -815,34 +765,34 @@
     "semantic_hash": "f383ead5baa5c4b3c05f658f4bb4741d"
   },
   "speypos-pwa/src/components/admin/MenuItemManagement.tsx": {
-    "mtime": 1785466334.6037686,
-    "ast_hash": "42c119186c0813d894819d135fea64a4",
-    "semantic_hash": "42c119186c0813d894819d135fea64a4"
+    "mtime": 1786181095.929362,
+    "ast_hash": "3677f081580ddeeae3b63e4a29830e16",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/OrderHistoryManagement.tsx": {
-    "mtime": 1785466334.605089,
-    "ast_hash": "c50cbbe38ab9e12c9af208cc00259a57",
+    "mtime": 1786239426.7251756,
+    "ast_hash": "da8f93cbfde5c0afbe25e557d7c61468",
     "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/SettingsManagement.tsx": {
-    "mtime": 1785466334.60645,
-    "ast_hash": "9da2e6ee29b0ecc3884cda490bfe5743",
-    "semantic_hash": "9da2e6ee29b0ecc3884cda490bfe5743"
+    "mtime": 1786181098.9490077,
+    "ast_hash": "8d9e2e04015a5659bf9d3c0b72765fce",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/StaffManagement.tsx": {
-    "mtime": 1785466334.6058311,
-    "ast_hash": "98ac9b44d69d4d5f73b4b1d1655c8d0d",
-    "semantic_hash": "98ac9b44d69d4d5f73b4b1d1655c8d0d"
+    "mtime": 1786238300.9945629,
+    "ast_hash": "3a9e3bbbae0cf11f5d3a110a7bd4e148",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/StoreManagement.tsx": {
-    "mtime": 1785466334.6042955,
-    "ast_hash": "83387b9596425fb2cbe42e7ae26f6ae3",
-    "semantic_hash": "83387b9596425fb2cbe42e7ae26f6ae3"
+    "mtime": 1786181095.9333,
+    "ast_hash": "a96d2379d466e26f8e909fdd80eb839c",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/ToppingManagement.tsx": {
-    "mtime": 1785466334.605469,
-    "ast_hash": "b1757fe2a61fa51f1cd2457990a061a2",
-    "semantic_hash": "b1757fe2a61fa51f1cd2457990a061a2"
+    "mtime": 1786181095.9291902,
+    "ast_hash": "44aef84e436e44efd3153f617bb09f47",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/display/CompletedView.tsx": {
     "mtime": 1785466334.6115892,
@@ -885,13 +835,13 @@
     "semantic_hash": "e4e242350b3088482a77e1cc37392f3d"
   },
   "speypos-pwa/src/components/pos/CustomizationPanel.tsx": {
-    "mtime": 1785466334.6091988,
-    "ast_hash": "08d53802534377b4592cac755b42a7e4",
-    "semantic_hash": "08d53802534377b4592cac755b42a7e4"
+    "mtime": 1786001172.0124316,
+    "ast_hash": "d022309a27465bb3833542689a3e100e",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/pos/DayClosePreviewModal.tsx": {
-    "mtime": 1785466334.609698,
-    "ast_hash": "8f04495477c465b53f9d324080fa0f99",
+    "mtime": 1786005759.901172,
+    "ast_hash": "0ea9a4f7bacec2800fab7b68ec3ee894",
     "semantic_hash": ""
   },
   "speypos-pwa/src/components/pos/GroupedOrderPanel.tsx": {
@@ -925,9 +875,9 @@
     "semantic_hash": "975510185ee8fa7626012af523e37f3f"
   },
   "speypos-pwa/src/components/pos/ShiftClosePreviewModal.tsx": {
-    "mtime": 1785466334.608063,
-    "ast_hash": "5482783289d9389e850a6b58d7075ad2",
-    "semantic_hash": "5482783289d9389e850a6b58d7075ad2"
+    "mtime": 1786005772.9089968,
+    "ast_hash": "4e61b909b7f627ace25e53203bc3e37a",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/components/pos/ShiftScreen.tsx": {
     "mtime": 1785466334.6106896,
@@ -1185,9 +1135,9 @@
     "semantic_hash": "b4048d68567085458b1cc06e230832c5"
   },
   "speypos-pwa/src/contexts/MenuContext.tsx": {
-    "mtime": 1785466334.5912988,
-    "ast_hash": "ff1285b9462a02441884cbd0b4ce4d92",
-    "semantic_hash": "ff1285b9462a02441884cbd0b4ce4d92"
+    "mtime": 1786005631.3021863,
+    "ast_hash": "2768601475e23cd70c2192f3078915e8",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/contexts/PendingActionsContext.tsx": {
     "mtime": 1785466334.5911152,
@@ -1205,8 +1155,8 @@
     "semantic_hash": "580b55cc8bc61feee00bd856b356fdb3"
   },
   "speypos-pwa/src/contexts/ShiftContext.tsx": {
-    "mtime": 1785466334.591605,
-    "ast_hash": "1b61d9b80f2cd4e52b9b91141943314c",
+    "mtime": 1785568629.3232853,
+    "ast_hash": "8da71ae21f8a87539e4e2cf257daec36",
     "semantic_hash": ""
   },
   "speypos-pwa/src/hooks/use-mobile.tsx": {
@@ -1240,13 +1190,13 @@
     "semantic_hash": ""
   },
   "speypos-pwa/src/layouts/AdminLayout.tsx": {
-    "mtime": 1785466334.6123075,
-    "ast_hash": "71cd4b6b15467aac34a73c20032b3787",
-    "semantic_hash": "71cd4b6b15467aac34a73c20032b3787"
+    "mtime": 1786180950.0211883,
+    "ast_hash": "a9396bb338b9b7992bb2bd75b7a50eb6",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/lib/api.ts": {
-    "mtime": 1785466334.6151757,
-    "ast_hash": "09bb09da43b207f1a2f0ed9b3aba03ad",
+    "mtime": 1786238300.9946277,
+    "ast_hash": "016b7b0558ff56f9d6b995813344e3d6",
     "semantic_hash": ""
   },
   "speypos-pwa/src/lib/categoryColors.ts": {
@@ -1260,9 +1210,9 @@
     "semantic_hash": "109c5abfcca8b5c0cc01a2afd5988dc1"
   },
   "speypos-pwa/src/lib/datetime.ts": {
-    "mtime": 1785466334.614172,
-    "ast_hash": "61cd8e3a979aeeb133dc34c347a6ada7",
-    "semantic_hash": "61cd8e3a979aeeb133dc34c347a6ada7"
+    "mtime": 1785573760.131395,
+    "ast_hash": "3d32a9d8b40b250ee6d32eb267ebaede",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/lib/displayOrderGrouping.ts": {
     "mtime": 1785466334.6156,
@@ -1270,8 +1220,8 @@
     "semantic_hash": "570eba30226779c41f70811e31836b18"
   },
   "speypos-pwa/src/lib/i18n.ts": {
-    "mtime": 1785466334.6146798,
-    "ast_hash": "1728440cca7adb1a4b0ebce6e2ba110d",
+    "mtime": 1786238301.0035825,
+    "ast_hash": "f2673ee05ad353de218b68fba65ca7a2",
     "semantic_hash": ""
   },
   "speypos-pwa/src/lib/orderGrouping.ts": {
@@ -1290,9 +1240,9 @@
     "semantic_hash": "092c6937f28c1dff19a7d561f5f98360"
   },
   "speypos-pwa/src/pages/AdminLogin.tsx": {
-    "mtime": 1785466334.6164298,
-    "ast_hash": "d76c6b5cbdfcef1e37e03174b3bd4d53",
-    "semantic_hash": "d76c6b5cbdfcef1e37e03174b3bd4d53"
+    "mtime": 1786180912.631723,
+    "ast_hash": "e391cccfd2254d2e3ed937ed2deb24bf",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/pages/NotFound.tsx": {
     "mtime": 1785466334.6190648,
@@ -1315,28 +1265,28 @@
     "semantic_hash": "333c046519e67848b15127938aca223f"
   },
   "speypos-pwa/src/pages/pos/OrderPage.tsx": {
-    "mtime": 1785466334.6170874,
-    "ast_hash": "f8626fb44bd77e932182052f78bcce79",
-    "semantic_hash": "f8626fb44bd77e932182052f78bcce79"
+    "mtime": 1786001172.0117474,
+    "ast_hash": "df9e2e4ef7e5fa46a161c2e6018e77da",
+    "semantic_hash": ""
   },
   "speypos-pwa/src/pages/pos/PaymentPage.test.tsx": {
-    "mtime": 1785466334.6167634,
-    "ast_hash": "97a1a268b64f5ac987a64fbb295191b2",
+    "mtime": 1785568629.3239899,
+    "ast_hash": "2effbb0784b6a5449c932bfe634cac02",
     "semantic_hash": ""
   },
   "speypos-pwa/src/pages/pos/PaymentPage.tsx": {
-    "mtime": 1785466334.6182775,
-    "ast_hash": "c5c2cb27a5a2b6ea57d0285228844ccd",
+    "mtime": 1786001172.0123777,
+    "ast_hash": "239ee00a810adee4e275f28af59ba036",
     "semantic_hash": ""
   },
   "speypos-pwa/src/pages/pos/ShiftPage.test.tsx": {
-    "mtime": 1785466334.617613,
-    "ast_hash": "b4aca0c01e0d915bde13961f5eebfca6",
+    "mtime": 1785568887.002543,
+    "ast_hash": "f29aa19a5fe7c4604d6574d1fd82ea36",
     "semantic_hash": ""
   },
   "speypos-pwa/src/pages/pos/ShiftPage.tsx": {
-    "mtime": 1785466334.6179435,
-    "ast_hash": "5a13d4acbe4a3378eb4aa838eeb4c52a",
+    "mtime": 1785483739.5098095,
+    "ast_hash": "f79f7362ab904010e119184620379a5c",
     "semantic_hash": ""
   },
   "speypos-pwa/src/test/setup.ts": {
@@ -1345,8 +1295,8 @@
     "semantic_hash": "b6047cb48430aab17d0c9a3cec1e4bb5"
   },
   "speypos-pwa/src/types/pos.ts": {
-    "mtime": 1785466334.5908055,
-    "ast_hash": "d563fb5f93c2be2862401ad1afdaef91",
+    "mtime": 1786182287.9064257,
+    "ast_hash": "78a04636596182b118ef4644028630bd",
     "semantic_hash": ""
   },
   "speypos-pwa/src/vite-env.d.ts": {
@@ -1385,14 +1335,14 @@
     "semantic_hash": "df8a72fa7d22e0fb6ad0e7913eb6862d"
   },
   ".github/copilot-instructions.md": {
-    "mtime": 1785125265.342763,
-    "ast_hash": "ec2dc0dc7bef63488889f34de2f5584d",
-    "semantic_hash": "ec2dc0dc7bef63488889f34de2f5584d"
+    "mtime": 1785468854.1322663,
+    "ast_hash": "504610a8f14aae8f6606cf4bcf707481",
+    "semantic_hash": ""
   },
   "speypos-local/README.md": {
-    "mtime": 1785466325.3496644,
-    "ast_hash": "9191e49f1624269f34535a2abb28e434",
-    "semantic_hash": "9191e49f1624269f34535a2abb28e434"
+    "mtime": 1785468854.132274,
+    "ast_hash": "f018c7412c99116c23554b70ef82b052",
+    "semantic_hash": ""
   },
   "speypos-local/docs/api.yml": {
     "mtime": 1785466325.3456411,
@@ -1405,9 +1355,9 @@
     "semantic_hash": "19e31ff1deb11a93b5143bd343522ecc"
   },
   "speypos-local/docs/cloud-sync.md": {
-    "mtime": 1785466325.3467398,
-    "ast_hash": "6a9bce45676193330ce0da86f6bf297a",
-    "semantic_hash": "6a9bce45676193330ce0da86f6bf297a"
+    "mtime": 1786086238.402211,
+    "ast_hash": "12f5436841307735e42bbe5a3fcd8f6a",
+    "semantic_hash": ""
   },
   "speypos-local/docs/data-flow.md": {
     "mtime": 1785466325.3472853,
@@ -1440,9 +1390,9 @@
     "semantic_hash": "c1fe076e51ee765caef32bbc0383fbde"
   },
   "speypos-local/docs/receipt-printing-spec.yml": {
-    "mtime": 1785466325.3480692,
-    "ast_hash": "4a751f87df0fc1945ffd3e09fead7e32",
-    "semantic_hash": "4a751f87df0fc1945ffd3e09fead7e32"
+    "mtime": 1786360431.7247968,
+    "ast_hash": "ccf3a4944b7fc9e817ece5a068ff74a5",
+    "semantic_hash": ""
   },
   "speypos-local/docs/settings-data-structure.yml": {
     "mtime": 1785466325.346162,
@@ -1515,9 +1465,9 @@
     "semantic_hash": "422e1f76a06084226ce8bf79fe7e9fdd"
   },
   "speypos-local/data/receipts/preview-INTERNAL.png": {
-    "mtime": 1785466325.851412,
-    "ast_hash": "550d9bd0bac61baed5afa2aae7c6ba85",
-    "semantic_hash": "550d9bd0bac61baed5afa2aae7c6ba85"
+    "mtime": 1786359271.2888367,
+    "ast_hash": "2e820f7fad37056dc860cd445c2837e1",
+    "semantic_hash": ""
   },
   "speypos-pwa/public/favicon.svg": {
     "mtime": 1785466334.58629,
@@ -1610,7 +1560,7 @@
     "semantic_hash": ""
   },
   "graphify-focus-logs/focus-src/config/env.js": {
-    "mtime": 1782700959.0,
+    "mtime": 1786076595.3192282,
     "ast_hash": "df5e5a02b77fdbf8953003a57c139912",
     "semantic_hash": ""
   },
@@ -2260,8 +2210,8 @@
     "semantic_hash": ""
   },
   "speypos-local/src/tests/business-day-step0-baseline.test.js": {
-    "mtime": 1785466325.873418,
-    "ast_hash": "418739566b2c9c426ad82020af6d50ac",
+    "mtime": 1785472518.4772735,
+    "ast_hash": "e2c5b0dfec00194d8d49543f777ba8b2",
     "semantic_hash": ""
   },
   "speypos-local/src/tests/business-day-step2-backfill.test.js": {
@@ -2305,28 +2255,283 @@
     "semantic_hash": ""
   },
   "speypos-local/src/tests/shift-close-repro.test.js": {
-    "mtime": 1785466325.8777332,
-    "ast_hash": "6dc3da5f1681b50862c371e9e646ed01",
+    "mtime": 1786005604.6311924,
+    "ast_hash": "a1f76961f3549aa25dfbe2233a4f84b2",
     "semantic_hash": ""
   },
   "speypos-pwa/src/components/admin/OrderHistoryManagement.test.tsx": {
-    "mtime": 1785466334.6040032,
-    "ast_hash": "5e61cd42ac807cc135071bca25ed7e74",
+    "mtime": 1786077534.0743191,
+    "ast_hash": "a4e683e6df78c93e07d9d1ae648d5f41",
     "semantic_hash": ""
   },
   "speypos-pwa/src/components/pos/DayClosePreviewModal.test.tsx": {
-    "mtime": 1785466334.6085126,
-    "ast_hash": "ed86315f734eb83a6eac9f9e757cfbbe",
+    "mtime": 1786003645.2629855,
+    "ast_hash": "b68fefb3e081c9c929271e3366462371",
     "semantic_hash": ""
   },
   "speypos-pwa/src/components/pos/StaleShiftsModal.tsx": {
-    "mtime": 1785466334.6077287,
-    "ast_hash": "7ebc5f5c6ab98675fb7ed5785a780965",
+    "mtime": 1785568629.3191707,
+    "ast_hash": "c73f4c047f3e1a94ab75e9595c2f48a1",
     "semantic_hash": ""
   },
   "speypos-local/docs/business-day-semanticization-roadmap.md": {
     "mtime": 1785466325.3489778,
     "ast_hash": "8077d29de23081169cb8659f16143e6e",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/seeds/dev-snapshot-2026-07-31.sql": {
+    "mtime": 1785486628.232198,
+    "ast_hash": "606ef8d141cd3071fe5bda869d9d02ef",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/seeds/takhmao-snapshot-2026-07-31.sql": {
+    "mtime": 1785491773.9539793,
+    "ast_hash": "39723dc7e05f7c295b5cc0f5f766e22d",
+    "semantic_hash": ""
+  },
+  "speypos-local/logs/.653061d2255fbff949fe83e4883401a541a35929-audit.json": {
+    "mtime": 1785576201.160842,
+    "ast_hash": "f109f0ba5e8184b8effa005bdf5c8226",
+    "semantic_hash": ""
+  },
+  "speypos-local/package.json": {
+    "mtime": 1786360423.8684936,
+    "ast_hash": "62ccc6c1581db55c4d7632fbb4cd3ba7",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/constants/authorization.constants.js": {
+    "mtime": 1786181959.741642,
+    "ast_hash": "40dc7033c77e2c105626891e187d981b",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/controllers/cup-size.controller.js": {
+    "mtime": 1785985982.0425339,
+    "ast_hash": "4a805de358f670d5864161c4d4e4d0e2",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/controllers/menu-category-cup-size-map.controller.js": {
+    "mtime": 1785985982.045971,
+    "ast_hash": "ec8494c5481d951271cd1ae8f18fe7d8",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/controllers/menu-item-cup-size-map.controller.js": {
+    "mtime": 1785985982.0425498,
+    "ast_hash": "b00e909472faa6423d1d81ffa2ace444",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/controllers/totp.controller.js": {
+    "mtime": 1786239426.7210104,
+    "ast_hash": "9a68c8298c4e193225e3b0552c292141",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/middleware/rate-limit.middleware.js": {
+    "mtime": 1786181959.7416887,
+    "ast_hash": "6e09627027791f2d5fe9b27870c6b196",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/routes/cup-size.routes.js": {
+    "mtime": 1785985982.0601637,
+    "ast_hash": "6d94dfdfb7f1c3d2d914a017d63f6dd3",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/routes/menu-category-cup-size-map.routes.js": {
+    "mtime": 1785985982.060304,
+    "ast_hash": "6d1375edba179aebabbfd883cd5f20d4",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/routes/menu-item-cup-size-map.routes.js": {
+    "mtime": 1785985982.060184,
+    "ast_hash": "0ebf8a8ec20100eb90db4a64c261d136",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/routes/totp.routes.js": {
+    "mtime": 1786181988.1521864,
+    "ast_hash": "d9435d3954c51e75261bff777f18f15f",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/services/cup-size.service.js": {
+    "mtime": 1786089763.1174793,
+    "ast_hash": "27a8a1f52dca762a875c699eb81c275d",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/services/totp.service.js": {
+    "mtime": 1786182207.894403,
+    "ast_hash": "3dd31690ada685943e263a4a881eb2e3",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/migrations/008_cup_size_schema.sql": {
+    "mtime": 1785986189.2509506,
+    "ast_hash": "57dcaaf25a923ffe11699937586eefdb",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/migrations/009_customization_option_cup_size.sql": {
+    "mtime": 1785999052.5493572,
+    "ast_hash": "87cdea3fb876e15ad1fe6c1c24f2a278",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/migrations/010_single_cup_size_mapping.sql": {
+    "mtime": 1786089685.6145723,
+    "ast_hash": "900547fe2de0a75944fba20db6dfb7be",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/migrations/011_totp_authorization.sql": {
+    "mtime": 1786181959.7415853,
+    "ast_hash": "ed9cb17a3cabc2fa41bfe83e531c6fd6",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/migrations/012_restore_staff_image_url.sql": {
+    "mtime": 1786356376.4544806,
+    "ast_hash": "7237259f44d2d845f8b12292bca1ba55",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/repositories/authorization-grant.repo.js": {
+    "mtime": 1786181959.7416596,
+    "ast_hash": "50f3bc3d7be139475c47f3a4a846b57b",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/repositories/cup-size.repo.js": {
+    "mtime": 1786005590.9886947,
+    "ast_hash": "dff59e00b0f35e62d57e51c2756b71c6",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/repositories/menu-category-cup-size-map.repo.js": {
+    "mtime": 1786089691.4278085,
+    "ast_hash": "06969555f81c463c57a46c729e556129",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/repositories/menu-item-cup-size-map.repo.js": {
+    "mtime": 1786089686.9890563,
+    "ast_hash": "53a24e4836542dd93440ae09da5b2008",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/storage/repositories/staff-totp.repo.js": {
+    "mtime": 1786181959.7416515,
+    "ast_hash": "9105a578890e772a277e59a74a1af58d",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/canvas-receipt-renderer.test.js": {
+    "mtime": 1786360423.8684535,
+    "ast_hash": "93f1615dd8cb285ad8d47aac85e622ab",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/cloud-ingest-contract.test.js": {
+    "mtime": 1786086545.8140388,
+    "ast_hash": "fabeaa02391e7c715e5b25300b0ac422",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/cloud-ingest-cup-size-payload.test.js": {
+    "mtime": 1786001371.5862737,
+    "ast_hash": "b432b2afdf2b16d2e2fe8632d1f6f097",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/cloudHandshake.service.test.js": {
+    "mtime": 1786073986.0597062,
+    "ast_hash": "50bb9c4b28578d172186f7864b4947f1",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/cup-size.service.test.js": {
+    "mtime": 1786179843.547764,
+    "ast_hash": "b4033f22fc49f2ab8b9b077e51bb75fa",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/customization-option-cup-size.test.js": {
+    "mtime": 1785999285.4488626,
+    "ast_hash": "5ad4ea1b9772c3ca644e0034ab51de93",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/order-cup-size-canonicalization.test.js": {
+    "mtime": 1786001239.1596658,
+    "ast_hash": "74105d4d17dcdd5d43b8279b6c2c3e95",
+    "semantic_hash": ""
+  },
+  "speypos-local/src/tests/totp-authorization.test.js": {
+    "mtime": 1786239426.7252064,
+    "ast_hash": "251c10c587a21e1a5410abf9e971ae1a",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/package.json": {
+    "mtime": 1785577347.231811,
+    "ast_hash": "baccc7b49b66e0481865d72843d048a4",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/components/admin/CupSizeManagement.tsx": {
+    "mtime": 1786180982.1148734,
+    "ast_hash": "c1e2c00452c651fd55a2a8928e4a60e0",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/components/pos/DayCloseResultModal.tsx": {
+    "mtime": 1785467761.186767,
+    "ast_hash": "97591b13614827d5c9b4f4072b45af04",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/lib/cupSizeResolution.test.ts": {
+    "mtime": 1786089819.333548,
+    "ast_hash": "84613b223d4216a2818d1808bb2edfb4",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/lib/cupSizeResolution.ts": {
+    "mtime": 1786089763.1391702,
+    "ast_hash": "114251f3c07ff37a22666d5d98307b3c",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/lib/cupSizeSort.ts": {
+    "mtime": 1786005712.6828158,
+    "ast_hash": "a924dd2ef940110e4093ce6bb61d5708",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/lib/customizationCupSize.test.ts": {
+    "mtime": 1785999285.4488845,
+    "ast_hash": "1bc5f89bcc9a18a6725f768223a44b92",
+    "semantic_hash": ""
+  },
+  "speypos-pwa/src/lib/customizationCupSize.ts": {
+    "mtime": 1785999285.448869,
+    "ast_hash": "13bfa0734a56fc00ecf4c5a5c79bf43f",
+    "semantic_hash": ""
+  },
+  "speypos-local/docs/access-control-specs.md": {
+    "mtime": 1786334660.077397,
+    "ast_hash": "3fd247714a9af8bb6a62e44b9976e5f3",
+    "semantic_hash": ""
+  },
+  "speypos-local/docs/cup-size-specification.md": {
+    "mtime": 1786089819.3335927,
+    "ast_hash": "05e15fca36ceeccb9b9c8bffa7ea3f29",
+    "semantic_hash": ""
+  },
+  "speypos-local/docs/totp-specs.md": {
+    "mtime": 1786334386.7915616,
+    "ast_hash": "575f8c7e34c881460b15328c717f1bfd",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/durable-receipt-preview.png": {
+    "mtime": 1786359419.333332,
+    "ast_hash": "af6756b1f71afadb98b96cf93467a064",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/escpos-height-fixed.png": {
+    "mtime": 1786360015.5681722,
+    "ast_hash": "af6756b1f71afadb98b96cf93467a064",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/receipt-contract-km.png": {
+    "mtime": 1786360435.3645573,
+    "ast_hash": "eb18a3d474a3d6e8938e85cdfd4bd29b",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/receipt-preview-internal-en-2026-08-10T10-58-51-273Z.png": {
+    "mtime": 1786359531.2899709,
+    "ast_hash": "af6756b1f71afadb98b96cf93467a064",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/receipt-preview-internal-km-2026-08-10T10-56-08-536Z.png": {
+    "mtime": 1786359368.555182,
+    "ast_hash": "af510c6f259dc571a8e103c662b80d2b",
+    "semantic_hash": ""
+  },
+  "speypos-local/data/receipts/receipt-preview-internal-km-2026-08-10T10-59-03-795Z.png": {
+    "mtime": 1786359543.813811,
+    "ast_hash": "af510c6f259dc571a8e103c662b80d2b",
     "semantic_hash": ""
   }
 }
