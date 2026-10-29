@@ -4,6 +4,7 @@ import * as shiftRepo from '../storage/repositories/shift.repo.js';
 import * as customizationOptionRepo from '../storage/repositories/customization-option.repo.js';
 import * as cupSizeRepo from '../storage/repositories/cup-size.repo.js';
 import { printReceipt } from '../printer/printerService.js';
+import * as recoveryService from '../services/recovery.service.js';
 import { logger } from '../utils/logger.js';
 import { serializeOrder } from '../serializers/order.serializer.js';
 import { ORDER_STATUS, ORDER_VOID_REASONS } from '../constants/order.constants.js';

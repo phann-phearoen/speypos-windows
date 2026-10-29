@@ -28,7 +28,8 @@
     "preview:receipt:void": "node scripts/test-canvas-receipt.js --variant=VOID",
     "preview:receipt:km": "node scripts/test-canvas-receipt.js --lang=km",
     "test:receipt-canvas": "node --test src/tests/canvas-receipt-renderer.test.js",
-    "test:receipt-workflow": "npm run test:receipt-canvas"
+    "test:escpos-transport": "node --test src/tests/escpos-transport.test.js",
+    "test:receipt-workflow": "npm run test:receipt-canvas && npm run test:escpos-transport"
   },
   "keywords": [],
   "author": "",

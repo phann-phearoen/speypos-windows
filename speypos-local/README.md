@@ -51,6 +51,9 @@ SpeyPOS is a local, offline-first POS (Point of Sale) backend service designed f
     DB_PATH=./database/pos.sqlite
 
     # Printer
+    # Shared Windows printer path (recommended; printer shared as "XP80"):
+    # PRINTER_NAME="\\localhost\XP80"
+    # Or a Windows printer name, which also requires PRINTER_DRIVER:
     PRINTER_NAME="POS-80C" # Example for a real printer on Windows
     # For development, you can use a special value like "CONSOLE"
     # PRINTER_NAME="CONSOLE"

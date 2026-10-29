@@ -2,7 +2,7 @@
  * Canvas-based ESC/POS Receipt Renderer
  *
  * Uses a direct in-memory canvas render for receipt printing.
- * Produces a raw ESC/POS binary buffer (GS v 0 raster image + cut command)
+ * Produces a raw ESC/POS binary buffer (reset preamble + banded GS v 0 raster + cut)
  * ready to be sent to a thermal printer via USB or TCP.
  *
  * Spec: receipt-printing-spec.yml (rendering_engine + formatting_logic)
@@ -36,11 +36,21 @@ const COL_PRODUCT_W = Math.floor(FIXED_WIDTH * 0.55); // product name, 55%
 const COL_TOTAL_W = FIXED_WIDTH - COL_PRODUCT_W; // right side, 45%
 
 // ESC/POS command bytes
+const ESC_POS_INIT = Buffer.from([0x1b, 0x40]); // ESC @ (initialize printer)
 const ESC_POS_GS_V_0 = Buffer.from([0x1d, 0x76, 0x30, 0x00]); // GS v 0 m (normal)
+const ESC_POS_LF = Buffer.from([0x0a]); // LF (print line buffer, return to line start)
 const ESC_POS_CUT = Buffer.from([0x1d, 0x56, 0x41, 0x00]); // GS V A 0 (full cut + feed)
 const CURRENCY_MINOR_UNITS = { USD: 2, KHR: 0 };
 
-export const RECEIPT_RENDERER_CONTRACT_VERSION = 1;
+// Raster is sent as horizontal bands so a single interrupted transfer leaves the
+// printer waiting for at most one band of image data.
+export const RASTER_BAND_HEIGHT = 128;
+// NUL bytes sent before ESC @. If the printer is still waiting for raster data from
+// an interrupted previous job, it consumes these as blank rows instead of swallowing
+// this job's ESC @ and header. Sized to cover one full band (128 rows × 72 bytes).
+export const PREAMBLE_PAD_BYTES = RASTER_BAND_HEIGHT * Math.ceil(FIXED_WIDTH / 8);
+
+export const RECEIPT_RENDERER_CONTRACT_VERSION = 2;
 
 // ─────────────────────────────────────────────
 // Font Registration
@@ -417,10 +427,31 @@ function canvasTo1bitRaster(canvas) {
 // Spec: esc_pos_implementation
 // ─────────────────────────────────────────────
 
+function buildRasterBandHeader(widthBytes, bandHeight) {
+  const header = Buffer.allocUnsafe(8);
+  // GS v 0 m
+  ESC_POS_GS_V_0.copy(header, 0);
+  // xL, xH (width in bytes, little-endian)
+  header.writeUInt8(widthBytes & 0xff, 4);
+  header.writeUInt8((widthBytes >> 8) & 0xff, 5);
+  // yL, yH (height in dots, little-endian)
+  header.writeUInt8(bandHeight & 0xff, 6);
+  header.writeUInt8((bandHeight >> 8) & 0xff, 7);
+  return header;
+}
+
 /**
  * Assembles the final ESC/POS binary buffer.
  * Spec: "raster_command: GS v 0 (Raster bit image)."
  * Spec: "cut_command: GS V A 0 (Feed and full cut)."
+ *
+ * Frame layout:
+ *   [NUL × PREAMBLE_PAD_BYTES] [ESC @]
+ *   [GS v 0 band 1] ... [GS v 0 band N]   (each band ≤ RASTER_BAND_HEIGHT rows)
+ *   [LF] [GS V A 0]
+ *
+ * The cut is only honoured at the beginning of a line, so LF guarantees the cut
+ * still executes if any bytes were misread as text.
  *
  * GS v 0 format:
  *   1D 76 30  m  xL  xH  yL  yH  [d1 ... dN]
@@ -435,18 +466,16 @@ function canvasTo1bitRaster(canvas) {
  */
 function buildEscPosBuffer(rasterData, widthPixels, heightDots) {
   const widthBytes = Math.ceil(widthPixels / 8);
+  const parts = [Buffer.alloc(PREAMBLE_PAD_BYTES, 0x00), ESC_POS_INIT];
 
-  const header = Buffer.allocUnsafe(8);
-  // GS v 0 m
-  ESC_POS_GS_V_0.copy(header, 0);
-  // xL, xH (width in bytes, little-endian)
-  header.writeUInt8(widthBytes & 0xff, 4);
-  header.writeUInt8((widthBytes >> 8) & 0xff, 5);
-  // yL, yH (height in dots, little-endian)
-  header.writeUInt8(heightDots & 0xff, 6);
-  header.writeUInt8((heightDots >> 8) & 0xff, 7);
+  for (let row = 0; row < heightDots; row += RASTER_BAND_HEIGHT) {
+    const bandHeight = Math.min(RASTER_BAND_HEIGHT, heightDots - row);
+    parts.push(buildRasterBandHeader(widthBytes, bandHeight));
+    parts.push(rasterData.subarray(row * widthBytes, (row + bandHeight) * widthBytes));
+  }
 
-  return Buffer.concat([header, rasterData, ESC_POS_CUT]);
+  parts.push(ESC_POS_LF, ESC_POS_CUT);
+  return Buffer.concat(parts);
 }
 
 // ─────────────────────────────────────────────

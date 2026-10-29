@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildVariantLine,
+  PREAMBLE_PAD_BYTES,
+  RASTER_BAND_HEIGHT,
   RECEIPT_RENDERER_CONTRACT_VERSION,
   renderReceiptToEscPosBuffer,
   renderReceiptToPng,
@@ -65,40 +67,66 @@ test('production receipt renderer exports a PNG preview', () => {
   assert.ok(preview.height > 0);
 });
 
-function assertEscPosFrame(buffer) {
-  const widthBytes = buffer.readUInt16LE(4);
-  const heightDots = buffer.readUInt16LE(6);
+function assertEscPosFrame(buffer, expectedHeight) {
+  // Preamble: NUL pad (drains a printer stuck mid-raster) then ESC @.
+  assert.ok(buffer.subarray(0, PREAMBLE_PAD_BYTES).every((b) => b === 0x00));
+  assert.equal(buffer.subarray(PREAMBLE_PAD_BYTES, PREAMBLE_PAD_BYTES + 2).toString('hex'), '1b40');
 
-  assert.equal(buffer.subarray(0, 4).toString('hex'), '1d763000');
-  assert.equal(widthBytes, 72);
-  assert.ok(heightDots > 0);
-  assert.equal(buffer.length, 8 + widthBytes * heightDots + 4);
-  assert.equal(buffer.subarray(-4).toString('hex'), '1d564100');
+  let offset = PREAMBLE_PAD_BYTES + 2;
+  let totalRows = 0;
+  let bands = 0;
+  while (buffer.subarray(offset, offset + 4).toString('hex') === '1d763000') {
+    const widthBytes = buffer.readUInt16LE(offset + 4);
+    const bandHeight = buffer.readUInt16LE(offset + 6);
+    assert.equal(widthBytes, 72);
+    assert.ok(bandHeight > 0 && bandHeight <= RASTER_BAND_HEIGHT);
+    offset += 8 + widthBytes * bandHeight;
+    totalRows += bandHeight;
+    bands++;
+  }
+
+  assert.ok(bands > 0);
+  assert.equal(totalRows, expectedHeight);
+  // LF before the cut: GS V is only honoured at the beginning of a line.
+  assert.equal(buffer.subarray(offset).toString('hex'), '0a1d564100');
 }
 
 test('production receipt renderer exports a complete ESC/POS frame', () => {
   const buffer = renderReceiptToEscPosBuffer(sampleOrder, 'INTERNAL', renderOptions);
+  const { height } = renderReceiptToPng(sampleOrder, 'INTERNAL', renderOptions);
 
-  assertEscPosFrame(buffer);
+  assertEscPosFrame(buffer, height);
 });
 
 test('void receipt uses the same complete ESC/POS frame contract', () => {
-  const buffer = renderReceiptToEscPosBuffer(
-    {
-      ...sampleOrder,
-      status: 'voided',
-      void_reason: 'mistake',
-      void_note: 'Customer changed their mind.',
-      voided_at: '2026-06-17T10:35:00.000Z',
-      voided_by_staff: { name: 'Sopheap' },
-    },
-    'VOID',
-    { ...renderOptions, language: 'km', currency: 'KHR', timeZone: 'Asia/Phnom_Penh' }
-  );
+  const voidOrder = {
+    ...sampleOrder,
+    status: 'voided',
+    void_reason: 'mistake',
+    void_note: 'Customer changed their mind.',
+    voided_at: '2026-06-17T10:35:00.000Z',
+    voided_by_staff: { name: 'Sopheap' },
+  };
+  const voidOptions = { ...renderOptions, language: 'km', currency: 'KHR', timeZone: 'Asia/Phnom_Penh' };
+  const buffer = renderReceiptToEscPosBuffer(voidOrder, 'VOID', voidOptions);
+  const { height } = renderReceiptToPng(voidOrder, 'VOID', voidOptions);
 
-  assertEscPosFrame(buffer);
+  assertEscPosFrame(buffer, height);
+});
+
+test('tall receipts are split into multiple raster bands', () => {
+  const items = Array.from({ length: 12 }, (_, i) => ({
+    ...sampleOrder.items[0],
+    menu_item_name: `Item ${i}`,
+  }));
+  const tallOrder = { ...sampleOrder, items };
+  const buffer = renderReceiptToEscPosBuffer(tallOrder, 'INTERNAL', renderOptions);
+  const { height } = renderReceiptToPng(tallOrder, 'INTERNAL', renderOptions);
+
+  assert.ok(height > RASTER_BAND_HEIGHT * 2);
+  assertEscPosFrame(buffer, height);
 });
 
 test('receipt renderer contract version is explicit', () => {
-  assert.equal(RECEIPT_RENDERER_CONTRACT_VERSION, 1);
+  assert.equal(RECEIPT_RENDERER_CONTRACT_VERSION, 2);
 });

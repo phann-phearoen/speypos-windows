@@ -46,8 +46,14 @@ rendering_engine:
 
 esc_pos_implementation:
   command_set: Standard ESC/POS (Epson/Star compatible).
-  raster_command: GS v 0 (Raster bit image).
-  cut_command: GS V A 0 (Feed and full cut).
+  frame_layout: >
+    [NUL x 9216 (one raster band)] [ESC @] [GS v 0 band]... [LF] [GS V A 0].
+    The NUL pad lets a printer still waiting for raster data from an interrupted
+    previous job drain into blank rows before ESC @ resets it.
+  raster_command: GS v 0 (Raster bit image), sent in bands of at most 128 rows.
+  cut_command: >
+    LF then GS V A 0 (Feed and full cut). GS V is only honoured at the beginning
+    of a line, so the LF guarantees the cut even if bytes were misread as text.
   thresholding: Simple grayscale average with 128-level threshold for 1-bit conversion.
 
 transport_layer:
@@ -57,6 +63,12 @@ transport_layer:
   management: 
     - Direct socket/port connection.
     - Connection timeout (suggested 5000ms).
+  delivery_guarantees:
+    - Print jobs are serialized in-process; only one job is sent at a time.
+    - A buffer is written to the printer at most once. Only opening the printer
+      path may be retried (nothing has been sent yet). A failed write is reported,
+      not resent, because a partial job followed by a full resend desynchronizes
+      the printer and prints raster bytes as garbage text without cutting.
 
 configuration:
   settings_key: printer.config
@@ -97,7 +109,7 @@ formatting_logic:
 
 quality_gates:
   renderer_contract:
-    version: 1
+    version: 2
     requirement: >
       PNG previews and ESC/POS print buffers must be produced from one shared
       canvas-rendering path. Preview tooling must not duplicate drawing logic.
@@ -113,6 +125,7 @@ quality_gates:
     - Khmer receipt.
   esc_pos_frame:
     requirement: >
-      Contract tests must verify the raster command, width and height fields,
-      raster payload length, and final cut command before deployment.
+      Contract tests must verify the reset preamble (NUL pad + ESC @), every raster
+      band's command, width and height fields, total raster rows, and the final
+      LF + cut command before deployment.
   command: npm run test:receipt-workflow
