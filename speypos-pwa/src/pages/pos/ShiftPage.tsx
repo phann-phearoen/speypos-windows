@@ -371,11 +371,11 @@ export default function ShiftPage() {
 
           {/* Orphaned Shifts Warning Banner */}
           {showOrphanedWarning && orphanedShifts.length > 0 && (
-            <div className="bg-warning/10 border border-warning rounded-lg p-4 mb-4">
+            <div className="bg-warning-subtle border border-warning rounded-lg p-4 mb-4">
               <div className="flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-warning mt-0.5 shrink-0" />
+                <AlertTriangle className="w-5 h-5 text-warning-subtle-foreground mt-0.5 shrink-0" />
                 <div className="flex-1">
-                  <h3 className="font-medium text-warning">
+                  <h3 className="font-medium text-warning-subtle-foreground">
                     {t('shift.orphanedShiftsWarning')}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">

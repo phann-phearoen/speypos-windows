@@ -13,27 +13,15 @@ const sizeMap = {
   lg: { icon: 52, text: 'text-2xl', gap: 'gap-4' },
 };
 
-function Monomark({ size, inverted }: { size: number; inverted?: boolean }) {
-  const fillColor = inverted ? 'hsl(var(--pos-header-foreground))' : 'currentColor';
-
+function Monomark({ size, label = false }: { size: number; label?: boolean }) {
   return (
-    <svg
+    <img
+      src="/favicon.svg"
+      alt={label ? 'Ryong POS' : ''}
       width={size}
       height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0"
-    >
-      {/* TOP — 3 pills, right-aligned */}
-      <rect x="28" y="14" width="13" height="11" rx="4" fill={fillColor} />
-      <rect x="45" y="14" width="13" height="11" rx="4" fill={fillColor} />
-      <rect x="62" y="14" width="10" height="11" rx="4" fill={fillColor} />
-      {/* MIDDLE — centered bar */}
-      <rect x="18" y="35" width="44" height="11" rx="4" fill={fillColor} />
-      {/* BOTTOM — wide bar, left-aligned */}
-      <rect x="12" y="56" width="56" height="11" rx="4" fill={fillColor} />
-    </svg>
+      className="shrink-0 rounded-lg"
+    />
   );
 }
 
@@ -50,7 +38,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
           className
         )}
       >
-        SPEYPOS
+        RYONG POS
       </span>
     );
   }
@@ -58,7 +46,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
   if (variant === 'monomark') {
     return (
       <div className={cn('flex items-center justify-center', className)}>
-        <Monomark size={dimensions.icon} inverted={inverted} />
+        <Monomark size={dimensions.icon} label />
       </div>
     );
   }
@@ -66,7 +54,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
   if (variant === 'compact') {
     return (
       <div className={cn('flex items-center', dimensions.gap, className)}>
-        <Monomark size={dimensions.icon} inverted={inverted} />
+        <Monomark size={dimensions.icon} />
         <span
           className={cn(
             'font-semibold tracking-tight',
@@ -74,7 +62,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
             inverted ? 'text-pos-header-foreground' : 'text-foreground'
           )}
         >
-          SP
+          Ryong POS
         </span>
       </div>
     );
@@ -82,7 +70,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
 
   return (
     <div className={cn('flex items-center', dimensions.gap, className)}>
-      <Monomark size={dimensions.icon} inverted={inverted} />
+      <Monomark size={dimensions.icon} />
       <span
         className={cn(
           'font-semibold tracking-tight',
@@ -90,7 +78,7 @@ export function Logo({ variant = 'full', size = 'md', inverted = false, classNam
           inverted ? 'text-pos-header-foreground' : 'text-foreground'
         )}
       >
-        SpeyPOS
+        Ryong POS
       </span>
     </div>
   );

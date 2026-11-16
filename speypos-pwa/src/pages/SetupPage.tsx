@@ -151,7 +151,7 @@ export function SetupPage({ onComplete, connectionError, onRetry }: SetupPagePro
           
           <h1 className="text-2xl font-bold text-foreground mb-2">Setup Complete</h1>
           <p className="text-muted-foreground mb-8">
-            Your SpeyPOS system has been configured successfully.
+            Your Ryong POS system has been configured successfully.
           </p>
 
           <Card>
@@ -199,7 +199,7 @@ export function SetupPage({ onComplete, connectionError, onRetry }: SetupPagePro
             <Logo size="lg" variant="full" />
           </div>
           <h1 className="text-3xl font-bold text-foreground">System Setup</h1>
-          <p className="text-muted-foreground mt-2">Configure your SpeyPOS system</p>
+          <p className="text-muted-foreground mt-2">Configure your Ryong POS system</p>
         </div>
 
         {/* Connection error alert */}

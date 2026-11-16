@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Lock, User, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Logo } from '@/components/Logo';
 import { useAuth } from '@/contexts/AuthContext';
 import { authApi } from '@/lib/api';
 import { useToast } from '@/hooks/use-toast';
@@ -71,7 +72,7 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="h-14 bg-pos-header text-pos-header-foreground flex items-center px-4 shrink-0">
+      <header className="h-14 bg-pos-header text-pos-header-foreground border-b border-border flex items-center px-4 shrink-0">
         <Button
           variant="ghost"
           size="icon"
@@ -81,10 +82,8 @@ export default function AdminLogin() {
           <ArrowLeft className="w-5 h-5" />
         </Button>
         <div className="flex items-center gap-3 ml-2">
-          <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
-            <span className="text-accent-foreground font-bold text-sm">SP</span>
-          </div>
-          <span className="font-semibold text-lg tracking-tight">SpeyPOS Admin</span>
+          <Logo size="sm" inverted />
+          <span className="font-semibold text-lg tracking-tight">Admin</span>
         </div>
       </header>
 

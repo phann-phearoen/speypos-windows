@@ -1,5 +1,12 @@
 # Welcome to your Lovable project
 
+## Branding and theme
+
+The PWA uses the Ryong POS assets in `public/` and the light Ryong Blue palette
+documented in `docs/pwa-color-palette-ryong-blue.html`. Shared color tokens live
+in `src/index.css`; the generated PWA manifest is configured in `vite.config.ts`.
+Store-specific names and logos continue to override the default app branding.
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID

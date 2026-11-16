@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Ryong Blue - Ryong POS palette proposal</title>
+    <style>
+      @font-face {
+        font-family: "Palette Sans";
+        src: url("../../speypos-pwa/public/fonts/KantumruyPro-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+
+      @font-face {
+        font-family: "Palette Sans";
+        src: url("../../speypos-pwa/public/fonts/KantumruyPro-Medium.ttf") format("truetype");
+        font-weight: 500;
+      }
+
+      @font-face {
+        font-family: "Palette Sans";
+        src: url("../../speypos-pwa/public/fonts/KantumruyPro-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+
+      :root {
+        color-scheme: light;
+        --background: #F6F8FC;
+        --foreground: #171B19;
+        --card: #FFFFFF;
+        --primary: #032EA1;
+        --primary-foreground: #FFFFFF;
+        --primary-pressed: #02237D;
+        --accent: #2459E0;
+        --secondary: #EDF2FD;
+        --secondary-foreground: #032EA1;
+        --muted: #EEF1F6;
+        --muted-foreground: #4F5B73;
+        --border: #D5DCEA;
+        --input: #6B7894;
+        --ring: #2459E0;
+        --success: #15803D;
+        --success-foreground: #FFFFFF;
+        --success-subtle: #F0FDF4;
+        --success-subtle-foreground: #166534;
+        --warning: #FBBF24;
+        --warning-foreground: #422006;
+        --warning-subtle: #FFFBEB;
+        --warning-subtle-foreground: #92400E;
+        --destructive: #DC2626;
+        --destructive-foreground: #FFFFFF;
+        --destructive-subtle: #FEF2F2;
+        --destructive-subtle-foreground: #B91C1C;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: "Palette Sans", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      a { color: inherit; text-underline-offset: 3px; }
+      a:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+      .page {
+        width: min(100%, 1440px);
+        margin: 0 auto;
+        padding: 0 clamp(20px, 4.5vw, 64px) 48px;
+      }
+      .topbar {
+        min-height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand, .topbar-actions, .brand-copy { display: flex; align-items: center; }
+      .brand { gap: 12px; }
+      .brand-mark { width: 40px; height: 40px; flex: none; }
+      .brand-copy { align-items: flex-start; flex-direction: column; line-height: 1.3; }
+      .brand-copy strong { font-size: 15px; letter-spacing: -0.02em; }
+      .brand-copy span { color: var(--muted-foreground); font-size: 12px; }
+      .topbar-actions { flex-wrap: wrap; justify-content: flex-end; gap: 16px 24px; }
+      .top-link { color: var(--muted-foreground); font-size: 13px; font-weight: 500; }
+      .mode-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--foreground);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .mode-label svg { width: 16px; height: 16px; color: var(--primary); }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(36px, 6vw, 90px);
+        padding: clamp(58px, 7vw, 96px) 0 76px;
+      }
+      .eyebrow {
+        margin: 0;
+        color: var(--primary-pressed);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 20px 0;
+        font-size: clamp(46px, 5vw, 72px);
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+      }
+      h1 span { color: var(--primary); }
+      .hero-description {
+        max-width: 470px;
+        margin: 0;
+        color: var(--muted-foreground);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        color: var(--muted-foreground);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero-meta strong { color: var(--foreground); }
+      .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+      .brand-mark-tile { border-radius: 10px; }
+      .meta-separator { color: var(--input); }
+
+      .preview-frame {
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 24px 70px -40px rgb(3 46 161 / 0.35);
+      }
+      .preview-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 2px 4px 12px;
+        color: var(--muted-foreground);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .preview-caption span:last-child { font-weight: 400; letter-spacing: 0; text-transform: none; }
+      .preview-screen {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--background);
+      }
+      .preview-header {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--border);
+        background: var(--card);
+        color: var(--foreground);
+        font-size: 12px;
+      }
+      .preview-brand { display: flex; align-items: center; gap: 8px; }
+      .preview-brand img { height: 22px; width: auto; }
+      .preview-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        background: var(--success-subtle);
+        color: var(--success-subtle-foreground);
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .preview-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+      .preview-nav {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted-foreground);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .preview-nav span { padding: 6px 11px; border-radius: 99px; }
+      .preview-nav .selected { background: var(--primary); color: var(--primary-foreground); }
+      .preview-content { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 238px; }
+      .preview-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 9px;
+        padding: 12px;
+        background: hsl(210 70% 96%);
+      }
+      .preview-product {
+        min-height: 93px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 5px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--card);
+        text-align: center;
+      }
+      .product-icon {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        background: var(--muted);
+        color: var(--muted-foreground);
+      }
+      .product-icon svg { width: 17px; height: 17px; }
+      .preview-product strong { font-size: 10px; }
+      .preview-product small { margin-top: 1px; color: var(--muted-foreground); font-size: 10px; }
+      .preview-order {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px 12px;
+        border-left: 1px solid var(--border);
+        background: var(--card);
+      }
+      .preview-order > strong { font-size: 11px; }
+      .order-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--muted-foreground);
+        font-size: 10px;
+      }
+      .order-total {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 9px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .order-action {
+        padding: 9px;
+        border-radius: 7px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 38px 0 28px;
+        border-top: 1px solid var(--border);
+      }
+      .section-heading h2 {
+        margin: 9px 0 5px;
+        font-size: clamp(26px, 3vw, 36px);
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+      }
+      .section-heading p:not(.eyebrow) {
+        max-width: 650px;
+        margin: 0;
+        color: var(--muted-foreground);
+        font-size: 14px;
+      }
+      .section-aside {
+        flex: none;
+        color: var(--muted-foreground);
+        font-size: 12px;
+        text-align: right;
+      }
+      .section-aside strong { display: block; color: var(--foreground); font-size: 13px; }
+      .examples {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      .example-label {
+        margin-right: 4px;
+        color: var(--muted-foreground);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .example {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .example-primary { background: var(--primary); color: var(--primary-foreground); }
+      .example-pressed { background: var(--primary-pressed); color: var(--primary-foreground); }
+      .example-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+      .example-input { border: 1px solid var(--input); background: var(--card); color: var(--foreground); }
+      .example-focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+      .example-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; }
+      .note {
+        margin: 10px 0 0;
+        color: var(--muted-foreground);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .color-group { margin-top: 36px; }
+      .group-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+      .group-number {
+        color: var(--primary-pressed);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+      .group-heading h3 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+      .group-heading p { margin: 0 0 0 auto; color: var(--muted-foreground); font-size: 12px; }
+      .swatch-grid, .tint-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .swatch-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+      }
+      .swatch-color { height: 86px; border-bottom: 1px solid var(--border); }
+      .swatch-info { padding: 12px; }
+      .swatch-info h4 { margin: 0 0 3px; font-size: 13px; line-height: 1.3; }
+      .swatch-role { display: block; min-height: 30px; color: var(--muted-foreground); font-size: 12px; }
+      .swatch-info code {
+        display: block;
+        margin-top: 9px;
+        padding-top: 9px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .status-section, .tint-section { margin-top: 64px; }
+      .status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .status-card {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      .status-card h3 { margin: 0 0 14px; font-size: 16px; }
+      .status-fill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 11px;
+        border-radius: 7px;
+        background: var(--status-fill);
+        color: var(--status-on-fill);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .status-notice {
+        margin: 12px 0 16px;
+        padding: 12px;
+        border-radius: 9px;
+        background: var(--status-subtle);
+        color: var(--status-on-subtle);
+        font-size: 13px;
+      }
+      .status-notice strong, .status-notice span { display: block; }
+      .status-notice span { margin-top: 3px; font-size: 12px; }
+      .status-values { display: grid; gap: 9px; }
+      .value-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted-foreground);
+        font-size: 12px;
+      }
+      .value-row code { margin-left: auto; color: var(--foreground); font-size: 12px; }
+      .color-chip {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+      .tint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tint-card .swatch-color { height: 72px; }
+      .tint-card .swatch-role { min-height: 0; }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 64px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted-foreground);
+        font-size: 12px;
+      }
+
+      @media (max-width: 1050px) {
+        .hero { gap: 32px; }
+        .swatch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; padding: 56px 0; }
+        .preview-frame { max-width: 620px; }
+        .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .status-grid { grid-template-columns: 1fr; }
+        .tint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 520px) {
+        .topbar { flex-wrap: wrap; padding: 18px 0; }
+        .topbar-actions { width: 100%; justify-content: space-between; }
+        .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+        .section-aside { text-align: left; }
+        .group-heading { flex-wrap: wrap; gap: 4px 10px; }
+        .group-heading p { width: 100%; margin-left: 0; }
+        .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .preview-content { grid-template-columns: 1.3fr 1fr; }
+        .preview-menu { gap: 6px; padding: 8px; }
+        .preview-order { padding: 12px 9px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark brand-mark-tile" src="../ryong-pos-blue-thicker-kit/source/ryong-pos-app-icon.svg" alt="">
+          <div class="brand-copy"><strong>Ryong POS</strong><span>Palette proposal</span></div>
+        </div>
+        <div class="topbar-actions">
+          <a class="top-link" href="pwa-color-palette-clear-blue.html">Clear Blue proposal</a>
+          <a class="top-link" href="pwa-color-palette.html">View current palette &rarr;</a>
+          <span class="mode-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"/>
+            </svg>
+            Light only
+          </span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Ryong POS / Color direction</p>
+            <h1 id="page-title">One blue, from<br><span>logo to checkout.</span></h1>
+            <p class="hero-description">
+              Ryong Blue puts the logo's deep blue on the actions that matter, with a brighter
+              companion blue for focus and highlights, on bright, calm surfaces.
+            </p>
+            <div class="hero-meta">
+              <span class="meta-dot"></span>
+              <strong>Ryong Blue</strong>
+              <span class="meta-separator">/</span>
+              <span>Light-only proposal</span>
+              <span class="meta-separator">/</span>
+              <span>Implemented</span>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <div class="preview-caption"><span>Palette in context</span><span>Illustrative POS preview</span></div>
+            <div class="preview-screen">
+              <div class="preview-header">
+                <div class="preview-brand">
+                  <img src="../ryong-pos-blue-thicker-kit/source/ryong-pos-horizontal.svg" alt="Ryong POS">
+                </div>
+                <span class="preview-status"><i aria-hidden="true"></i> Shift open</span>
+              </div>
+              <div class="preview-nav"><span class="selected">Coffee &#10003;</span><span>Tea</span><span>Other</span></div>
+              <div class="preview-content">
+                <div class="preview-menu">
+                  <div class="preview-product">
+                    <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Zm12 1h2a2 2 0 0 1 0 4h-2M7 21h10M9 3v2m4-2v2"/></svg></span>
+                    <strong>Americano</strong><small>$2.50</small>
+                  </div>
+                  <div class="preview-product">
+                    <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Zm12 1h2a2 2 0 0 1 0 4h-2M7 21h10M9 3v2m4-2v2"/></svg></span>
+                    <strong>Latte</strong><small>$3.00</small>
+                  </div>
+                  <div class="preview-product">
+                    <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Zm12 1h2a2 2 0 0 1 0 4h-2M7 21h10M9 3v2m4-2v2"/></svg></span>
+                    <strong>Cappuccino</strong><small>$3.00</small>
+                  </div>
+                  <div class="preview-product">
+                    <span class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Zm12 1h2a2 2 0 0 1 0 4h-2M7 21h10M9 3v2m4-2v2"/></svg></span>
+                    <strong>Mocha</strong><small>$3.50</small>
+                  </div>
+                </div>
+                <div class="preview-order">
+                  <strong>Current order</strong>
+                  <div class="order-line"><span>1 &times; Latte</span><span>$3.00</span></div>
+                  <div class="order-line"><span>1 &times; Mocha</span><span>$3.50</span></div>
+                  <div class="order-total"><span>Total</span><span>$6.50</span></div>
+                  <div class="order-action">Continue to payment</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="palette-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / Core palette</p>
+              <h2 id="palette-heading">Brand-led. Still bright.</h2>
+              <p>The logo blue leads the important actions, while white and cool gray surfaces give the order room to breathe.</p>
+            </div>
+            <div class="section-aside">Primary + white text<strong>11.0:1 contrast</strong></div>
+          </div>
+
+          <div class="examples" aria-label="Illustrative interface color pairings">
+            <span class="example-label">In context</span>
+            <span class="example example-primary">Primary action</span>
+            <span class="example example-pressed">Pressed</span>
+            <span class="example example-secondary">Secondary</span>
+            <span class="example example-input">Input border</span>
+            <span class="example example-input example-focus">Focus ring</span>
+            <span class="example example-link">Accent link</span>
+          </div>
+          <p class="note">Examples are visual only. The deep brand blue fills actions; the brighter accent blue marks focus, links and highlights so a focus ring stays visible next to a primary button.</p>
+
+          <div class="color-group">
+            <div class="group-heading"><span class="group-number">01</span><h3>Actions</h3><p>Clear emphasis and touch feedback</p></div>
+            <div class="swatch-grid">
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--primary)" aria-hidden="true"></div><div class="swatch-info"><h4>Primary</h4><span class="swatch-role">Logo blue / main actions / selection</span><code>#032EA1</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--primary-foreground)" aria-hidden="true"></div><div class="swatch-info"><h4>On primary</h4><span class="swatch-role">Text and icons</span><code>#FFFFFF</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--primary-pressed)" aria-hidden="true"></div><div class="swatch-info"><h4>Primary pressed</h4><span class="swatch-role">Touch feedback</span><code>#02237D</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--ring)" aria-hidden="true"></div><div class="swatch-info"><h4>Accent / focus</h4><span class="swatch-role">Focus ring / links / highlights</span><code>#2459E0</code></div></article>
+            </div>
+          </div>
+
+          <div class="color-group">
+            <div class="group-heading"><span class="group-number">02</span><h3>Surfaces and text</h3><p>Bright, practical foundations</p></div>
+            <div class="swatch-grid">
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--background)" aria-hidden="true"></div><div class="swatch-info"><h4>Background</h4><span class="swatch-role">App canvas</span><code>#F6F8FC</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--card)" aria-hidden="true"></div><div class="swatch-info"><h4>White surface</h4><span class="swatch-role">Cards / header / popovers</span><code>#FFFFFF</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--foreground)" aria-hidden="true"></div><div class="swatch-info"><h4>Foreground</h4><span class="swatch-role">Main text / logo ink</span><code>#171B19</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--muted-foreground)" aria-hidden="true"></div><div class="swatch-info"><h4>Muted foreground</h4><span class="swatch-role">Supporting text</span><code>#4F5B73</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--muted)" aria-hidden="true"></div><div class="swatch-info"><h4>Muted</h4><span class="swatch-role">Subdued surfaces</span><code>#EEF1F6</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--secondary)" aria-hidden="true"></div><div class="swatch-info"><h4>Secondary</h4><span class="swatch-role">Subtle blue surfaces</span><code>#EDF2FD</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--secondary-foreground)" aria-hidden="true"></div><div class="swatch-info"><h4>On secondary</h4><span class="swatch-role">Text and icons</span><code>#032EA1</code></div></article>
+            </div>
+          </div>
+
+          <div class="color-group">
+            <div class="group-heading"><span class="group-number">03</span><h3>Boundaries</h3><p>Quiet separators and visible fields</p></div>
+            <div class="swatch-grid">
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--border)" aria-hidden="true"></div><div class="swatch-info"><h4>Decorative border</h4><span class="swatch-role">Cards / separators</span><code>#D5DCEA</code></div></article>
+              <article class="swatch-card"><div class="swatch-color" style="background:var(--input)" aria-hidden="true"></div><div class="swatch-info"><h4>Input border</h4><span class="swatch-role">Form controls</span><code>#6B7894</code></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="status-section" aria-labelledby="status-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Feedback colors</p>
+              <h2 id="status-heading">Clear at every step.</h2>
+              <p>Use one text color on solid fills and a separate, darker text color on pale backgrounds.</p>
+            </div>
+            <div class="section-aside">Examples<strong>Solid + subtle pairings</strong></div>
+          </div>
+
+          <div class="status-grid">
+            <article class="status-card" style="--status-fill:var(--success);--status-on-fill:var(--success-foreground);--status-subtle:var(--success-subtle);--status-on-subtle:var(--success-subtle-foreground)">
+              <h3>Success</h3>
+              <span class="status-fill">Payment complete</span>
+              <div class="status-notice"><strong>Payment received</strong><span>The order is ready to complete.</span></div>
+              <div class="status-values">
+                <div class="value-row"><span class="color-chip" style="background:var(--success)" aria-hidden="true"></span>Solid fill<code>#15803D</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--success-foreground)" aria-hidden="true"></span>Text on fill<code>#FFFFFF</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--success-subtle)" aria-hidden="true"></span>Pale background<code>#F0FDF4</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--success-subtle-foreground)" aria-hidden="true"></span>Text on pale<code>#166534</code></div>
+              </div>
+            </article>
+            <article class="status-card" style="--status-fill:var(--warning);--status-on-fill:var(--warning-foreground);--status-subtle:var(--warning-subtle);--status-on-subtle:var(--warning-subtle-foreground)">
+              <h3>Warning</h3>
+              <span class="status-fill">Needs attention</span>
+              <div class="status-notice"><strong>Review before continuing</strong><span>Check the details for this shift.</span></div>
+              <div class="status-values">
+                <div class="value-row"><span class="color-chip" style="background:var(--warning)" aria-hidden="true"></span>Solid fill<code>#FBBF24</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--warning-foreground)" aria-hidden="true"></span>Text on fill<code>#422006</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--warning-subtle)" aria-hidden="true"></span>Pale background<code>#FFFBEB</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--warning-subtle-foreground)" aria-hidden="true"></span>Text on pale<code>#92400E</code></div>
+              </div>
+            </article>
+            <article class="status-card" style="--status-fill:var(--destructive);--status-on-fill:var(--destructive-foreground);--status-subtle:var(--destructive-subtle);--status-on-subtle:var(--destructive-subtle-foreground)">
+              <h3>Error / destructive</h3>
+              <span class="status-fill">Action required</span>
+              <div class="status-notice"><strong>Something went wrong</strong><span>Review the issue and try again.</span></div>
+              <div class="status-values">
+                <div class="value-row"><span class="color-chip" style="background:var(--destructive)" aria-hidden="true"></span>Solid fill<code>#DC2626</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--destructive-foreground)" aria-hidden="true"></span>Text on fill<code>#FFFFFF</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--destructive-subtle)" aria-hidden="true"></span>Pale background<code>#FEF2F2</code></div>
+                <div class="value-row"><span class="color-chip" style="background:var(--destructive-subtle-foreground)" aria-hidden="true"></span>Text on pale<code>#B91C1C</code></div>
+              </div>
+            </article>
+          </div>
+          <p class="note">Each shown text/background pairing meets 4.5:1 contrast. Meaning should also be conveyed with text or icons, not color alone.</p>
+        </section>
+
+        <section class="tint-section" aria-labelledby="tints-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / Category tints</p>
+              <h2 id="tints-heading">Familiar, subtle color.</h2>
+              <p>Keep the current light category tints: gentle background color without overpowering menu items.</p>
+            </div>
+            <div class="section-aside">Existing light recipe<strong>70% saturation / 96% lightness</strong></div>
+          </div>
+          <div class="tint-grid">
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(210 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Blue</h4><span class="swatch-role">Hue 210&deg;</span><code>#EEF5FC</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(160 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Emerald / teal</h4><span class="swatch-role">Hue 160&deg;</span><code>#EEFCF7</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(45 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Yellow / orange</h4><span class="swatch-role">Hue 45&deg;</span><code>#FCF8EE</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(15 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Red / coral</h4><span class="swatch-role">Hue 15&deg;</span><code>#FCF1EE</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(280 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Purple</h4><span class="swatch-role">Hue 280&deg;</span><code>#F7EEFC</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(330 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Pink</h4><span class="swatch-role">Hue 330&deg;</span><code>#FCEEF5</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(120 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Green</h4><span class="swatch-role">Hue 120&deg;</span><code>#EEFCEE</code></div></article>
+            <article class="swatch-card tint-card"><div class="swatch-color" style="background:hsl(190 70% 96%)" aria-hidden="true"></div><div class="swatch-info"><h4>Cyan</h4><span class="swatch-role">Hue 190&deg;</span><code>#EEFAFC</code></div></article>
+          </div>
+          <p class="note">A category ID selects a tint deterministically; no selected category uses a transparent tint.</p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Ryong POS &middot; Ryong Blue &middot; Implemented &middot; Light only</span>
+        <span>Compare with <a href="pwa-color-palette-clear-blue.html">Clear Blue</a> or the <a href="pwa-color-palette.html">current palette</a></span>
+      </footer>
+    </div>
+  </body>
+</html>

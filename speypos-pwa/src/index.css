@@ -6,57 +6,57 @@
 
 @layer base {
   :root {
-    /* Slate Blue - Professional SaaS palette */
-    --background: 210 20% 98%;
-    --foreground: 220 14% 10%;
+    /* Ryong Blue light palette */
+    --background: 220 50% 97.65%;
+    --foreground: 150 8% 9.8%;
 
-    --card: 210 20% 100%;
-    --card-foreground: 220 14% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 8% 9.8%;
 
-    --popover: 210 20% 100%;
-    --popover-foreground: 220 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 8% 9.8%;
 
-    /* Deep slate primary */
-    --primary: 220 14% 22%;
-    --primary-foreground: 210 20% 98%;
+    --primary: 223.67 96.34% 32.16%;
+    --primary-foreground: 0 0% 100%;
+    --primary-pressed: 223.9 96.85% 24.9%;
 
-    /* Light slate gray secondary */
-    --secondary: 214 20% 94%;
-    --secondary-foreground: 220 14% 20%;
+    --secondary: 221.25 80% 96.08%;
+    --secondary-foreground: 223.67 96.34% 32.16%;
 
-    /* Muted tones */
-    --muted: 214 20% 92%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 217.5 30.77% 94.9%;
+    --muted-foreground: 220 18.56% 38.04%;
 
-    /* Bright blue accent */
-    --accent: 210 100% 52%;
+    --accent: 223.09 75.2% 50.98%;
     --accent-foreground: 0 0% 100%;
 
-    /* Error/destructive states */
-    --destructive: 0 72% 51%;
+    --destructive: 0 72.22% 50.59%;
     --destructive-foreground: 0 0% 100%;
+    --destructive-subtle: 0 85.71% 97.25%;
+    --destructive-subtle-foreground: 0 73.71% 41.76%;
 
-    /* Success state */
-    --success: 142 70% 40%;
+    --success: 142.43 71.81% 29.22%;
     --success-foreground: 0 0% 100%;
+    --success-subtle: 138.46 76.47% 96.67%;
+    --success-subtle-foreground: 142.78 64.23% 24.12%;
 
-    /* Warning state */
-    --warning: 38 92% 50%;
-    --warning-foreground: 220 14% 10%;
+    --warning: 43.26 96.41% 56.27%;
+    --warning-foreground: 26 83.33% 14.12%;
+    --warning-subtle: 48 100% 96.08%;
+    --warning-subtle-foreground: 22.73 82.5% 31.37%;
 
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 210 100% 52%;
+    --border: 220 33.33% 87.65%;
+    --input: 220.98 16.08% 50%;
+    --ring: 223.09 75.2% 50.98%;
 
     --radius: 0.75rem;
 
     /* POS specific tokens */
-    --pos-header: 220 14% 18%;
-    --pos-header-foreground: 210 20% 98%;
-    --pos-sidebar: 214 20% 96%;
-    --pos-panel: 210 20% 100%;
-    --pos-item-hover: 214 25% 93%;
-    --pos-item-active: 210 100% 52%;
+    --pos-header: 0 0% 100%;
+    --pos-header-foreground: 150 8% 9.8%;
+    --pos-sidebar: 220 50% 97.65%;
+    --pos-panel: 0 0% 100%;
+    --pos-item-hover: 221.25 80% 96.08%;
+    --pos-item-active: 223.67 96.34% 32.16%;
 
     /* Touch target minimum */
     --touch-target: 48px;
@@ -92,6 +92,7 @@
 
     --primary: 210 100% 55%;
     --primary-foreground: 220 20% 8%;
+    --primary-pressed: 210 100% 45%;
 
     --secondary: 220 15% 18%;
     --secondary-foreground: 210 20% 90%;
@@ -104,12 +105,18 @@
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
+    --destructive-subtle: 0 45% 16%;
+    --destructive-subtle-foreground: 0 85% 80%;
 
     --success: 142 70% 45%;
     --success-foreground: 0 0% 100%;
+    --success-subtle: 142 45% 16%;
+    --success-subtle-foreground: 142 60% 75%;
 
     --warning: 38 92% 55%;
     --warning-foreground: 220 20% 8%;
+    --warning-subtle: 38 45% 16%;
+    --warning-subtle-foreground: 38 90% 75%;
 
     --border: 220 15% 22%;
     --input: 220 15% 22%;
@@ -164,6 +171,11 @@
   .pos-btn:not(:disabled):active {
     transform: scale(var(--press-scale));
     filter: brightness(var(--press-brightness));
+  }
+
+  .pos-btn.bg-primary:not(:disabled):active {
+    background-color: hsl(var(--primary-pressed));
+    filter: none;
   }
 
   /* POS Button small variant */

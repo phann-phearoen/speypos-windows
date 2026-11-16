@@ -15,13 +15,13 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "placeholder.svg"],
+      includeAssets: ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "placeholder.svg", "ryong-pos-og.png"],
       manifest: {
-        name: "SpeyPOS - Point of Sale",
-        short_name: "SpeyPOS",
+        name: "Ryong POS - Point of Sale",
+        short_name: "Ryong POS",
         description: "Touch-first Point of Sale System for Coffee Shops",
-        theme_color: "#3d2d1f",
-        background_color: "#f5f0eb",
+        theme_color: "#FFFFFF",
+        background_color: "#F6F8FC",
         display: "standalone",
         orientation: "portrait",
         start_url: "/",
@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => ({
             type: "image/png",
           },
           {
-            src: "/pwa-512x512.png",
+            src: "/pwa-maskable-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",

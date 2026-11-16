@@ -40,11 +40,11 @@ function getBusinessDayStatusLabel(status: Shift['business_day_status'], t: (key
 function getBusinessDayStatusClass(status: Shift['business_day_status']) {
   switch (status) {
     case 'OPEN':
-      return 'text-emerald-200 bg-emerald-500/15 border-emerald-300/20';
+      return 'text-success-subtle-foreground bg-success-subtle border-success/20';
     case 'CLOSING':
-      return 'text-amber-200 bg-amber-500/15 border-amber-300/20';
+      return 'text-warning-subtle-foreground bg-warning-subtle border-warning/40';
     case 'CLOSED':
-      return 'text-rose-200 bg-rose-500/15 border-rose-300/20';
+      return 'text-destructive-subtle-foreground bg-destructive-subtle border-destructive/20';
     default:
       return 'text-pos-header-foreground/80 bg-pos-header-foreground/10 border-pos-header-foreground/10';
   }
@@ -52,7 +52,7 @@ function getBusinessDayStatusClass(status: Shift['business_day_status']) {
 
 function getShiftStatusClass(status: Shift['status']) {
   return status === 'open'
-    ? 'text-emerald-200 bg-emerald-500/15 border-emerald-300/20'
+    ? 'text-success-subtle-foreground bg-success-subtle border-success/20'
     : 'text-pos-header-foreground/80 bg-pos-header-foreground/10 border-pos-header-foreground/10';
 }
 
@@ -95,7 +95,7 @@ export function Header({ currentShift, currentStaff, isConnected, isLoading, onC
   }, [currentShift?.id]);
 
   return (
-    <header className="h-14 bg-pos-header text-pos-header-foreground flex items-center justify-between gap-4 px-4 shrink-0">
+    <header className="h-14 bg-pos-header text-pos-header-foreground border-b border-border flex items-center justify-between gap-4 px-4 shrink-0">
       {/* Store Brand */}
       <StoreBrand variant="full" size="md" inverted />
 

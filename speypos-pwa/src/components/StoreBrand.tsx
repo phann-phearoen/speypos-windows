@@ -16,12 +16,12 @@ const sizeMap = {
 };
 
 /**
- * StoreBrand component - displays store branding with fallback to SpeyPOS
+ * StoreBrand component - displays store branding with fallback to Ryong POS
  * 
  * Hierarchy:
  * 1. Store's logo_url (image) - if available
  * 2. Store's brand_name (text) - if available
- * 3. SpeyPOS branding (default fallback)
+ * 3. Ryong POS branding (default fallback)
  */
 export function StoreBrand({ variant = 'full', size = 'md', inverted = false, className }: StoreBrandProps) {
   const { getBrandName, getBrandLogo, hasCustomBranding } = useSettings();
@@ -30,7 +30,7 @@ export function StoreBrand({ variant = 'full', size = 'md', inverted = false, cl
   const brandName = getBrandName();
   const dimensions = sizeMap[size];
   
-  // If no custom branding, fall back to SpeyPOS Logo
+  // If no custom branding, fall back to Ryong POS Logo
   if (!hasCustomBranding()) {
     // Map our variants to Logo variants
     const logoVariant = variant === 'logo-only' ? 'monomark' : 

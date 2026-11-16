@@ -90,12 +90,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [store]);
 
   const getStoreName = useCallback(() => {
-    return store?.name || 'SpeyPOS';
+    return store?.name || 'Ryong POS';
   }, [store]);
 
   // Brand helpers for hierarchical branding
   const getBrandName = useCallback(() => {
-    return store?.brand_name || store?.name || 'SpeyPOS';
+    return store?.brand_name || store?.name || 'Ryong POS';
   }, [store]);
 
   const getBrandLogo = useCallback(() => {

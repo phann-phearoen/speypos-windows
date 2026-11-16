@@ -519,9 +519,9 @@ export function SettingsManagement() {
             
             {/* Reboot Banner */}
             {needsReboot && (
-              <div className="mt-4 p-3 bg-warning/10 border border-warning/50 rounded-lg flex items-center justify-between gap-3">
+              <div className="mt-4 p-3 bg-warning-subtle border border-warning/50 rounded-lg flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <AlertTriangle className="w-4 h-4 text-warning shrink-0" />
+                  <AlertTriangle className="w-4 h-4 text-warning-subtle-foreground shrink-0" />
                   <span>{t('admin.settings.rebootRequired')}</span>
                 </div>
                 <Button 

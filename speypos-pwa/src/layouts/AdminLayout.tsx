@@ -43,7 +43,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="h-14 bg-pos-header text-pos-header-foreground flex items-center justify-between px-4 shrink-0">
+      <header className="h-14 bg-pos-header text-pos-header-foreground border-b border-border flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"

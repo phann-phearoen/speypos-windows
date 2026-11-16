@@ -71,7 +71,7 @@ const translations: Record<string, TranslationDictionary> = {
     'header.offline': 'Offline',
     
     // Shift Screen
-    'shift.welcome': 'Welcome to SpeyPOS',
+    'shift.welcome': 'Welcome to Ryong POS',
     'shift.welcomeTo': 'Welcome to {{brand}}',
     'shift.selectProfile': 'Select your profile to start a shift',
     'shift.backendUnavailable': 'Backend Unavailable',
@@ -567,7 +567,7 @@ const translations: Record<string, TranslationDictionary> = {
     'header.offline': 'ក្រៅបណ្ដាញ',
     
     // Shift Screen
-    'shift.welcome': 'សូមស្វាគមន៍មកកាន់ SpeyPOS',
+    'shift.welcome': 'សូមស្វាគមន៍មកកាន់ Ryong POS',
     'shift.welcomeTo': 'សូមស្វាគមន៍មកកាន់ {{brand}}',
     'shift.selectProfile': 'ជ្រើសរើសឈ្មោះរបស់អ្នកដើម្បីចាប់ផ្តើមវេន',
     'shift.backendUnavailable': 'ម៉ាស៊ីនមេមិនដំណើរការ',

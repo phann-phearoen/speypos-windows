@@ -443,12 +443,12 @@ export function OrderHistoryManagement() {
       ) : openShifts.length > 0 && (
         <Card className={cn(
           "border-2",
-          openShifts.length > 1 ? "border-warning bg-warning/5" : "border-success/50 bg-success/5"
+          openShifts.length > 1 ? "border-warning bg-warning-subtle" : "border-success/50 bg-success-subtle"
         )}>
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
               {openShifts.length > 1 ? (
-                <AlertTriangle className="w-5 h-5 text-warning" />
+                <AlertTriangle className="w-5 h-5 text-warning-subtle-foreground" />
               ) : (
                 <Clock className="w-5 h-5 text-success" />
               )}
@@ -470,7 +470,7 @@ export function OrderHistoryManagement() {
                     key={shift.id} 
                     className={cn(
                       "flex items-center justify-between p-3 rounded-lg border",
-                      isOld ? "bg-warning/10 border-warning/30" : "bg-card border-border"
+                      isOld ? "bg-warning-subtle border-warning/30" : "bg-card border-border"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -512,7 +512,7 @@ export function OrderHistoryManagement() {
             </div>
             
             {openShifts.length > 1 && (
-              <p className="text-sm text-warning mt-3">
+              <p className="text-sm text-warning-subtle-foreground mt-3">
                 {t('admin.orderHistory.closeOrphanedHint')}
               </p>
             )}
