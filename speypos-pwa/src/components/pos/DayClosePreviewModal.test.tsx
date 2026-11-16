@@ -99,7 +99,7 @@ beforeEach(() => {
   });
 });
 
-test('shows the backend-provided cup-size summary below the top metrics', async () => {
+test('shows the backend-provided cup-size summary alongside the top metrics', async () => {
   render(
     <DayClosePreviewModal open={true} onClose={vi.fn()} onComplete={vi.fn()} targetDate="2026-07-27" />
   );

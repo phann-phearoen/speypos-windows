@@ -7,6 +7,16 @@ documented in `docs/pwa-color-palette-ryong-blue.html`. Shared color tokens live
 in `src/index.css`; the generated PWA manifest is configured in `vite.config.ts`.
 Store-specific names and logos continue to override the default app branding.
 
+## Closing previews
+
+Close Shift and Close Day use wide, responsive previews. Order metrics and cup-size
+totals appear side by side on large screens and stack on smaller screens. Both
+dialogs maintain a height of 90% of the dynamic viewport to avoid layout shifts
+between order-history pages, including when there are few or no orders. The
+preview body scrolls independently of the dialog title and confirmation buttons,
+so the final order and pagination remain reachable. Order history shows 10 orders
+per page (independently for each shift in Close Day) and resets on reopening.
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
