@@ -1,5 +1,10 @@
 # Welcome to your Lovable project
 
+## Platform and UI requirements
+
+- **Light mode only:** The UI must always have bright, light-mode backgrounds, regardless of the operating system or browser theme. Do not add dark mode or follow system color-scheme preferences.
+- **Windows POS only:** Design for Windows desktop POS displays. Mobile support and mobile-specific responsive layouts are out of scope; accommodate POS display and desktop window sizes instead.
+
 ## Branding and theme
 
 The PWA uses the Ryong POS assets in `public/` and the light Ryong Blue palette
@@ -10,12 +15,13 @@ Store-specific names and logos continue to override the default app branding.
 ## Closing previews
 
 Close Shift and Close Day use wide, responsive previews. Order metrics and cup-size
-totals appear side by side on large screens and stack on smaller screens. Both
-dialogs maintain a height of 90% of the dynamic viewport to avoid layout shifts
-between order-history pages, including when there are few or no orders. The
-preview body scrolls independently of the dialog title and confirmation buttons,
-so the final order and pagination remain reachable. Order history shows 10 orders
-per page (independently for each shift in Close Day) and resets on reopening.
+totals appear side by side in desktop-width windows and stack in narrower
+windows. Both dialogs maintain a height of 90% of the dynamic viewport to avoid
+layout shifts between order-history pages, including when there are few or no orders. The
+order list scrolls while the summaries, pagination controls, and confirmation
+buttons stay visible. Order history shows 10 orders per page and resets on
+reopening. Close Day keeps an independent page for each shift; its fixed shift
+picker selects which shift to paginate and brings that shift into view.
 
 ## Project info
 

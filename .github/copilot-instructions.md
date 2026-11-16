@@ -16,6 +16,13 @@ source files when (a) modifying/debugging specific code, (b) the graph lacks the
 
 Type `/graphify` in Copilot Chat to build or update the graph.
 
+## POS UI requirements
+
+- The UI must always use light mode with bright backgrounds, regardless of the operating system or browser theme. Do not add dark mode or follow system color-scheme preferences.
+- The production target is a Windows POS desktop. Mobile support and mobile-specific responsive layouts are out of scope; accommodate POS display and desktop window sizes instead.
+
+See the [frontend requirements](../speypos-pwa/README.md#platform-and-ui-requirements).
+
 ## Runtime Notes
 
 The backend workspace (`speypos-local`) requires Node.js 18.x to run and to execute the SQLite-backed tests. If you see a native module mismatch from `better-sqlite3`, switch the shell to Node 18 before starting the backend or running tests.

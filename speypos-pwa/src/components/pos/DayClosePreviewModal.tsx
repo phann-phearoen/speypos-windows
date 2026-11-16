@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Loader2, ChevronDown, ChevronUp, Clock, Package, CalendarDays, Users, HandCoins, Ban } from 'lucide-react';
 import {
   Dialog,
@@ -41,6 +41,9 @@ export function DayClosePreviewModal({
   const [error, setError] = useState<string | null>(null);
   const [expandedShifts, setExpandedShifts] = useState<Set<string>>(new Set());
   const [shiftPages, setShiftPages] = useState<Record<string, number>>({});
+  const [paginationShiftId, setPaginationShiftId] = useState<string | null>(null);
+  const orderListRef = useRef<HTMLDivElement>(null);
+  const shiftElements = useRef(new Map<string, HTMLButtonElement>());
 
   // Fetch preview when modal opens
   useEffect(() => {
@@ -53,6 +56,7 @@ export function DayClosePreviewModal({
     setLoading(true);
     setError(null);
     setShiftPages({});
+    setPaginationShiftId(null);
     const { data, error: apiError } = await shiftApi.getCloseDayPreview(targetDate);
     if (apiError) {
       setError(apiError);
@@ -116,6 +120,20 @@ export function DayClosePreviewModal({
     setShiftPages((prev) => ({ ...prev, [shiftId]: page }));
   };
 
+  const showShift = (shiftId: string) => {
+    setExpandedShifts((prev) => {
+      if (prev.has(shiftId)) return prev;
+      return new Set(prev).add(shiftId);
+    });
+    requestAnimationFrame(() => {
+      const list = orderListRef.current;
+      const shift = shiftElements.current.get(shiftId);
+      if (list && shift) {
+        list.scrollTop += shift.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      }
+    });
+  };
+
   // Calculate summary stats - exclude voided orders from revenue
   const shifts = preview?.shifts || [];
   const businessDayAlreadyClosed = preview?.business_day_status === 'CLOSED';
@@ -131,6 +149,12 @@ export function DayClosePreviewModal({
     (sum, s) => sum + (nonVoidedShiftOrders(s).reduce((oSum, o) => oSum + (o.total_amount || o.total || 0), 0)),
     0
   );
+  const firstPageableShift = shifts.find((shift) => (shift.orders?.length || 0) > ORDERS_PER_PAGE);
+  const paginationShift = shifts.find((shift) => shift.id === paginationShiftId) || firstPageableShift;
+  const currentPage = paginationShift ? getShiftPage(paginationShift.id) : 1;
+  const totalPages = paginationShift
+    ? Math.max(1, Math.ceil((paginationShift.orders?.length || 0) / ORDERS_PER_PAGE))
+    : 0;
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -147,7 +171,7 @@ export function DayClosePreviewModal({
           )}
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 overflow-y-auto pr-2">
+        <div className="min-h-0 flex-1 flex flex-col">
           {loading ? (
             <div className="flex-1 flex items-center justify-center py-12">
               <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
@@ -164,13 +188,13 @@ export function DayClosePreviewModal({
           ) : (
             <>
               {businessDayAlreadyClosed && (
-                <div className="mb-3 p-3 rounded-md border border-amber-300 bg-amber-50 text-amber-800 text-sm">
+                <div className="shrink-0 mb-3 p-3 rounded-md border border-amber-300 bg-amber-50 text-amber-800 text-sm">
                   {t('shift.dayClose.alreadyClosed')}
                 </div>
               )}
 
               {/* Summary Stats */}
-              <div className={`grid gap-4 mb-4 ${preview.cupSizeSummary.length > 0 ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
+              <div className={`shrink-0 grid gap-4 mb-4 ${preview.cupSizeSummary.length > 0 ? 'md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
                 <div className="bg-muted/50 rounded-lg p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 break-words">
                   <div className="min-w-0 flex items-center gap-2">
                     <Users className="w-4 h-4 text-muted-foreground" />
@@ -219,7 +243,13 @@ export function DayClosePreviewModal({
               </div>
 
               {/* Shifts List */}
-              <div>
+              <div
+                ref={orderListRef}
+                role="region"
+                aria-label={t('admin.orderHistory.orders')}
+                tabIndex={0}
+                className="min-h-0 flex-1 overflow-y-auto pr-2"
+              >
                 <div className="space-y-3 pb-4">
                   {shifts.map((shift, shiftIdx) => {
                     const isExpanded = expandedShifts.has(shift.id);
@@ -231,7 +261,6 @@ export function DayClosePreviewModal({
 
                     // Pagination for this shift
                     const currentPage = getShiftPage(shift.id);
-                    const totalPages = Math.ceil(shiftOrders.length / ORDERS_PER_PAGE);
                     const paginatedOrders = shiftOrders.slice(
                       (currentPage - 1) * ORDERS_PER_PAGE,
                       currentPage * ORDERS_PER_PAGE
@@ -241,10 +270,24 @@ export function DayClosePreviewModal({
                       <Collapsible
                         key={shift.id}
                         open={isExpanded}
-                        onOpenChange={() => toggleShiftExpand(shift.id)}
+                        onOpenChange={(isOpen) => {
+                          toggleShiftExpand(shift.id);
+                          if (isOpen) {
+                            setPaginationShiftId(shift.id);
+                          }
+                        }}
                       >
                         <CollapsibleTrigger asChild>
-                          <button className="w-full flex flex-wrap items-center justify-between gap-2 p-4 bg-card border border-border rounded-lg hover:bg-muted/50 transition-colors text-left">
+                          <button
+                            ref={(element) => {
+                              if (element) {
+                                shiftElements.current.set(shift.id, element);
+                              } else {
+                                shiftElements.current.delete(shift.id);
+                              }
+                            }}
+                            className="w-full flex flex-wrap items-center justify-between gap-2 p-4 bg-card border border-border rounded-lg hover:bg-muted/50 transition-colors text-left"
+                          >
                             <div className="flex flex-wrap items-center gap-3">
                               <span className="text-sm font-medium text-muted-foreground">
                                 {t('shift.dayClose.shiftNum').replace('{{num}}', String(shiftIdx + 1))}
@@ -309,37 +352,6 @@ export function DayClosePreviewModal({
                                 );
                               })
                             )}
-
-                            {/* Pagination for shift orders */}
-                            {totalPages > 1 && (
-                              <div className="flex items-center justify-center gap-2 pt-2">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setShiftPage(shift.id, Math.max(1, currentPage - 1));
-                                  }}
-                                  disabled={currentPage === 1}
-                                >
-                                  {t('common.prev')}
-                                </Button>
-                                <span className="text-xs text-muted-foreground">
-                                  {currentPage} / {totalPages}
-                                </span>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setShiftPage(shift.id, Math.min(totalPages, currentPage + 1));
-                                  }}
-                                  disabled={currentPage === totalPages}
-                                >
-                                  {t('common.next')}
-                                </Button>
-                              </div>
-                            )}
                           </div>
                         </CollapsibleContent>
                       </Collapsible>
@@ -347,6 +359,52 @@ export function DayClosePreviewModal({
                   })}
                 </div>
               </div>
+
+              {firstPageableShift && paginationShift && (
+                <div className="shrink-0 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-border">
+                  <label className="flex min-w-0 items-center gap-2 text-sm">
+                    <span>{t('shift.dayClose.shifts')}</span>
+                    <select
+                      value={paginationShift.id}
+                      onChange={(event) => {
+                        const shiftId = event.target.value;
+                        setPaginationShiftId(shiftId);
+                        showShift(shiftId);
+                      }}
+                      className="h-9 max-w-[18rem] rounded-md border border-input bg-background px-3 text-sm"
+                    >
+                      {shifts.map((shift, index) => (
+                        <option key={shift.id} value={shift.id}>
+                          {t('shift.dayClose.shiftNum').replace('{{num}}', String(index + 1))} - {shift.staff?.name || t('common.unknown')}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setShiftPage(paginationShift.id, Math.max(1, currentPage - 1));
+                      showShift(paginationShift.id);
+                    }}
+                    disabled={currentPage === 1}
+                  >
+                    {t('common.prev')}
+                  </Button>
+                  <span className="text-sm text-muted-foreground">{currentPage} / {totalPages}</span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setShiftPage(paginationShift.id, Math.min(totalPages, currentPage + 1));
+                      showShift(paginationShift.id);
+                    }}
+                    disabled={currentPage === totalPages}
+                  >
+                    {t('common.next')}
+                  </Button>
+                </div>
+              )}
             </>
           )}
         </div>

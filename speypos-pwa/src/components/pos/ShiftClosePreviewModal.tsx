@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Loader2, ChevronDown, ChevronUp, Clock, Package, HandCoins, Ban } from 'lucide-react';
 import {
   Dialog,
@@ -42,6 +42,7 @@ export function ShiftClosePreviewModal({
   const [closing, setClosing] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [expandedOrders, setExpandedOrders] = useState<Set<string>>(new Set());
+  const orderListRef = useRef<HTMLDivElement>(null);
 
   // Fetch orders when modal opens
   useEffect(() => {
@@ -90,6 +91,13 @@ export function ShiftClosePreviewModal({
     });
   };
 
+  const changePage = (page: number) => {
+    setCurrentPage(page);
+    if (orderListRef.current) {
+      orderListRef.current.scrollTop = 0;
+    }
+  };
+
   // Calculate summary stats - exclude voided orders from revenue
   const nonVoidedOrders = orders.filter((o) => o.status !== 'voided');
   const totalOrders = orders.length;
@@ -110,9 +118,9 @@ export function ShiftClosePreviewModal({
           <DialogTitle>{t('shift.closePreview.title')}</DialogTitle>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 overflow-y-auto pr-2">
+        <div className="min-h-0 flex-1 flex flex-col">
           {/* Staff info */}
-          <div className="text-sm text-muted-foreground mb-3">
+          <div className="shrink-0 text-sm text-muted-foreground mb-3">
             {t('shift.closePreview.staff')}: <span className="font-medium text-foreground">{staffName}</span>
           </div>
 
@@ -128,7 +136,7 @@ export function ShiftClosePreviewModal({
           ) : (
             <>
               {/* Summary Stats */}
-              <div className={`grid gap-4 mb-4 ${cupSizeSummary.length > 0 ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
+              <div className={`shrink-0 grid gap-4 mb-4 ${cupSizeSummary.length > 0 ? 'md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}>
                 <div className="bg-muted/50 rounded-lg p-4 grid grid-cols-2 sm:grid-cols-3 gap-4 break-words">
                   <div className="min-w-0 flex items-center gap-2">
                     <Package className="w-4 h-4 text-muted-foreground" />
@@ -170,7 +178,13 @@ export function ShiftClosePreviewModal({
               </div>
 
               {/* Order List */}
-              <div>
+              <div
+                ref={orderListRef}
+                role="region"
+                aria-label={t('admin.orderHistory.orders')}
+                tabIndex={0}
+                className="min-h-0 flex-1 overflow-y-auto pr-2"
+              >
                 <div className="space-y-2 pb-4">
                   {paginatedOrders.map((order, idx) => {
                     const orderNum = (currentPage - 1) * ORDERS_PER_PAGE + idx + 1;
@@ -251,11 +265,11 @@ export function ShiftClosePreviewModal({
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 pt-3 border-t border-border">
+                <div className="shrink-0 flex items-center justify-center gap-2 pt-3 border-t border-border">
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    onClick={() => changePage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
                   >
                     {t('common.prev')}
@@ -266,7 +280,7 @@ export function ShiftClosePreviewModal({
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() => changePage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
                   >
                     {t('common.next')}

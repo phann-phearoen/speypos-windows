@@ -24,11 +24,10 @@ enhancements:
       application_target: "MenuGrid background or Category Sidebar."
       theming:
         light_mode: "hsl(hue, 70%, 96%)"
-        dark_mode: "hsl(hue, 30%, 12%)"
       transition:
         type: "Crossfade"
         duration: "500ms"
-      implementation_notes: "This algorithm ensures Category ID 'xyz' results in the same color on Android, Web, and Windows."
+      implementation_notes: "The same category ID always maps to the same color on the Windows POS."
 
   - id: total_amount_odometer
     title: "Total Amount Odometer"
@@ -82,7 +81,7 @@ enhancements:
         trigger: "When item is added/updated and not fully visible in the scroll viewport."
       implementation_notes: "Crucial for fast-paced ordering to prevent double-entry and provide instant status confirmation."
 
-cross_platform_goals:
+ux_goals:
   - "Maintain a 'physical' feel where every action has a distinct reaction."
   - "Reduce cognitive load by communicating state changes through motion and color rather than text."
   - "Ensure zero-latency responsiveness for high-speed operation."
