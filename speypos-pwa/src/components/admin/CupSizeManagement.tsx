@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Pencil, Plus, Ruler, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { cupSizeApi } from '@/lib/api';
 import { sortCupSizes } from '@/lib/cupSizeSort';
@@ -164,11 +164,11 @@ export function CupSizeManagement() {
       )}
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>{editingCupSize ? 'Edit Cup Size' : 'Add Cup Size'}</DialogTitle>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-4 py-2">
+          <DialogBody className="grid grid-cols-2 gap-4 py-2">
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor="cup-size-value">Size</label>
               <Input id="cup-size-value" value={formData.size} onChange={(event) => setFormData((current) => ({ ...current, size: event.target.value }))} placeholder="e.g. 20" />
@@ -177,7 +177,7 @@ export function CupSizeManagement() {
               <label className="text-sm font-medium" htmlFor="cup-size-unit">Unit</label>
               <Input id="cup-size-unit" value={formData.unit} onChange={(event) => setFormData((current) => ({ ...current, unit: event.target.value }))} placeholder="e.g. oz" />
             </div>
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsFormOpen(false)} disabled={isSubmitting}>Cancel</Button>
             <Button onClick={handleSubmit} disabled={isSubmitting}>

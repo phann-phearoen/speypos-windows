@@ -12,6 +12,15 @@ documented in `docs/pwa-color-palette-ryong-blue.html`. Shared color tokens live
 in `src/index.css`; the generated PWA manifest is configured in `vite.config.ts`.
 Store-specific names and logos continue to override the default app branding.
 
+## Admin form dialogs
+
+Admin create/edit forms and order-management dialogs use the shared
+`DialogContent` form variant, capped at 896px wide with 24px window margins.
+`DialogBody` scrolls within 90% of the viewport height while the title and
+footer remain visible. Menu item, category, and staff forms use two columns
+to make use of desktop space. Confirmation and password dialogs stay compact;
+POS dialog sizing is unchanged.
+
 ## Closing previews
 
 Close Shift and Close Day use wide, responsive previews. Order metrics and cup-size

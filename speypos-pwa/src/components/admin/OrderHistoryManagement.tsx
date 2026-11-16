@@ -47,6 +47,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogBody,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -843,7 +844,7 @@ export function OrderHistoryManagement() {
         open={!!selectedOrder}
         onOpenChange={() => setSelectedOrder(null)}
       >
-        <DialogContent className="max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>
               {t('admin.orderHistory.orderDetails')} {selectedOrder ? `#${formatOrderIdentifier(selectedOrder)}` : ''}
@@ -851,7 +852,7 @@ export function OrderHistoryManagement() {
           </DialogHeader>
 
           {selectedOrder && (
-            <div className="space-y-4">
+            <DialogBody className="space-y-4">
               {/* Order Info */}
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div className="text-muted-foreground">{t('admin.orderHistory.time')}:</div>
@@ -901,7 +902,7 @@ export function OrderHistoryManagement() {
 
               {/* Void Details */}
               {selectedOrder.status === 'voided' && (
-                <div className="border-t pt-4 space-y-2 bg-orange-500/5 -mx-6 px-6 py-3 rounded-b-lg">
+                <div className="border-t pt-4 space-y-2 bg-orange-500/5 px-3 py-3 rounded-lg">
                   <h4 className="font-medium text-orange-700 text-sm">{t('void.voidReason')}</h4>
                   <div className="text-sm">
                     {selectedOrder.void_reason === 'mistake' && t('void.reasonMistake')}
@@ -928,21 +929,21 @@ export function OrderHistoryManagement() {
                   </Button>
                 </div>
               )}
-            </div>
+            </DialogBody>
           )}
         </DialogContent>
       </Dialog>
 
       {/* Void Order Dialog */}
       <Dialog open={!!voidingOrder} onOpenChange={(open) => !open && closeVoidDialog()}>
-        <DialogContent className="max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>
               {t('admin.orderHistory.voidAction')} {voidingOrder ? `#${formatOrderIdentifier(voidingOrder)}` : ''}
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4">
+          <DialogBody className="space-y-4">
             <div className="space-y-2">
               <Label>{t('void.voidReason')}</Label>
               <Select value={voidReason} onValueChange={(value) => setVoidReason(value as typeof voidReason)}>
@@ -997,7 +998,7 @@ export function OrderHistoryManagement() {
             )}
 
             {voidError && <p className="text-sm text-destructive">{voidError}</p>}
-          </div>
+          </DialogBody>
 
           <DialogFooter>
             <Button variant="outline" onClick={closeVoidDialog} disabled={isVoidSubmitting}>

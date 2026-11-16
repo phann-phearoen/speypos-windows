@@ -4,7 +4,7 @@ import { useMenu } from '@/contexts/MenuContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -489,11 +489,11 @@ export function MenuItemManagement() {
 
       {/* Create/Edit Dialog */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>{editingItem ? t('admin.menuItems.edit') : t('admin.menuItems.addTitle')}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-4 max-h-[80vh] overflow-y-auto">
+          <DialogBody className="grid grid-cols-2 items-start gap-5 py-2">
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('admin.menuItems.name')}</label>
               <Input
@@ -569,10 +569,10 @@ export function MenuItemManagement() {
                 )}
               </div>
             </div>
-            <div className="space-y-2">
+            <div className="col-span-2 space-y-2">
               <label className="text-sm font-medium">Cup Size</label>
-              <div className="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto p-2 border rounded-lg">
-                <label className="flex items-center gap-2 cursor-pointer col-span-2">
+              <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto p-2 border rounded-lg">
+                <label className="flex items-center gap-2 cursor-pointer col-span-4">
                   <input
                     type="radio"
                     name="menu-item-cup-size"
@@ -593,11 +593,11 @@ export function MenuItemManagement() {
                   </label>
                 ))}
                 {cupSizes.length === 0 && (
-                  <p className="col-span-2 text-sm text-muted-foreground">No cup sizes available yet</p>
+                  <p className="col-span-4 text-sm text-muted-foreground">No cup sizes available yet</p>
                 )}
               </div>
             </div>
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsFormOpen(false)}>{t('common.cancel')}</Button>
             <Button onClick={handleSubmit} disabled={isSubmitting}>

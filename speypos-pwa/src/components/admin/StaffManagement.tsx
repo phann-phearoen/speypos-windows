@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Pencil, Trash2, Loader2, UserCheck, UserX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
@@ -302,11 +302,11 @@ export function StaffManagement() {
 
       {/* Create/Edit Dialog */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>{editingStaff ? t('admin.staff.edit') : t('admin.staff.addTitle')}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-4">
+          <DialogBody className="grid grid-cols-2 items-start gap-5 py-2">
             <div className="space-y-2">
               <label className="text-sm font-medium">{t('admin.staff.name')}</label>
               <Input
@@ -355,7 +355,7 @@ export function StaffManagement() {
               value={formData.image_url}
               onChange={(url) => setFormData({ ...formData, image_url: url })}
             />
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsFormOpen(false)}>{t('common.cancel')}</Button>
             <Button onClick={handleSubmit} disabled={isSubmitting}>

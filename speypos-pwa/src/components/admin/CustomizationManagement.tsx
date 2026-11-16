@@ -4,7 +4,7 @@ import { useMenu } from '@/contexts/MenuContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { customizationGroupApi, customizationOptionApi } from '@/lib/api';
 import type { CustomizationOptionGroup, CustomizationOption, CupSize } from '@/types/pos';
@@ -428,11 +428,11 @@ export function CustomizationManagement() {
 
       {/* Group Create/Edit Dialog */}
       <Dialog open={isGroupFormOpen} onOpenChange={setIsGroupFormOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>{editingGroup ? t('admin.customizations.editGroup') : t('admin.customizations.createGroup')}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-4">
+          <DialogBody className="space-y-4 py-2">
             <div className="space-y-2">
               <Label>{t('admin.menuItems.name')}</Label>
               <Input
@@ -468,7 +468,7 @@ export function CustomizationManagement() {
                 {t('common.required')}
               </Label>
             </div>
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsGroupFormOpen(false)}>{t('common.cancel')}</Button>
             <Button onClick={handleGroupSubmit} disabled={isSubmitting}>
@@ -499,11 +499,11 @@ export function CustomizationManagement() {
 
       {/* Option Create/Edit Dialog */}
       <Dialog open={isOptionFormOpen} onOpenChange={setIsOptionFormOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent variant="form">
           <DialogHeader>
             <DialogTitle>{editingOption ? t('admin.customizations.editOption') : t('admin.customizations.addOption')}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-4">
+          <DialogBody className="space-y-4 py-2">
             <div className="space-y-2">
               <Label>{t('admin.customizations.label')}</Label>
               <Input
@@ -552,7 +552,7 @@ export function CustomizationManagement() {
                 Options with lower sort order values appear first.
               </p>
             </div>
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsOptionFormOpen(false)}>{t('common.cancel')}</Button>
             <Button onClick={handleOptionSubmit} disabled={isSubmitting}>
