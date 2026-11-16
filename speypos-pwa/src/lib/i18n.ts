@@ -59,14 +59,14 @@ const translations: Record<string, TranslationDictionary> = {
     'complete.printing': 'Printing...',
     
     // Header
-    'header.shiftOpen': 'Shift Open',
-    'header.shiftClosed': 'Shift Closed',
+    'header.shiftOpen': 'Open',
+    'header.shiftClosed': 'Closed',
     'header.closeShift': 'Close Shift',
-    'header.businessDayShort': 'BD',
+    'header.businessDayShort': 'Day',
     'header.businessDayOpen': 'Open',
     'header.businessDayClosing': 'Closing',
     'header.businessDayClosed': 'Closed',
-    'header.ordersShort': 'Orders Completed',
+    'header.ordersShort': 'Orders',
     'header.online': 'Online',
     'header.offline': 'Offline',
     
