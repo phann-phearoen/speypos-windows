@@ -300,6 +300,8 @@ export const shiftApi = {
 export const orderApi = {
   getOrders: () => request<Order[]>('/orders'),
   getOrder: (id: string) => request<Order>(`/orders/${id}`),
+  getOrderCountByShift: (shiftId: string) =>
+    request<{ count: number }>(`/orders/count?shift_id=${encodeURIComponent(shiftId)}`),
   getOrdersByShift: (shiftId: string) => request<Order[]>(`/orders?shift_id=${shiftId}`),
   getOrdersByStaff: (staffId: string) => request<Order[]>(`/orders?staff_id=${staffId}`),
   getOrdersByShiftAndStaff: (shiftId: string, staffId: string) => 

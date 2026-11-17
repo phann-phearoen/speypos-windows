@@ -110,6 +110,17 @@ export function getAllOrders(filters = {}) {
 }
 
 /**
+ * Counts orders for a shift without loading order details.
+ * @param {string} shiftId - The shift identifier.
+ * @returns {number}
+ */
+export function countOrdersByShift(shiftId) {
+  const db = getDb();
+  const row = db.prepare('SELECT COUNT(*) AS count FROM "Order" WHERE shift_id = ?').get(shiftId);
+  return row.count;
+}
+
+/**
  * Retrieves all orders for a given shift, optionally filtered to unsynced orders.
  * @param {string} shiftId - The shift identifier.
  * @param {{ unsyncedOnly?: boolean }} options

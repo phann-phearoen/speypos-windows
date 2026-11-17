@@ -6,7 +6,7 @@ import * as cupSizeRepo from '../storage/repositories/cup-size.repo.js';
 import { printReceipt } from '../printer/printerService.js';
 import * as recoveryService from '../services/recovery.service.js';
 import { logger } from '../utils/logger.js';
-import { serializeOrder } from '../serializers/order.serializer.js';
+import { serializeOrder, serializeOrders } from '../serializers/order.serializer.js';
 import { ORDER_STATUS, ORDER_VOID_REASONS } from '../constants/order.constants.js';
 import { queueOrderSideEffects, queueVoidSideEffects } from '../services/outbox.service.js';
 import * as grantRepo from '../storage/repositories/authorization-grant.repo.js';
@@ -159,10 +159,27 @@ export function getOrders(req, res) {
       filters.staff_id = staff_id;
     }
     const orders = orderRepo.getAllOrders(filters);
-    const serializedOrders = orders.map(serializeOrder);
+    const serializedOrders = serializeOrders(orders);
     res.status(200).json(serializedOrders);
   } catch (error) {
     logger.error('Failed to get orders', { error: error.message });
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+}
+
+/**
+ * Handles a count-only order query for one shift.
+ */
+export function getOrderCount(req, res) {
+  const { shift_id } = req.query;
+  if (typeof shift_id !== 'string' || !shift_id) {
+    return res.status(400).json({ error: 'shift_id query parameter is required' });
+  }
+
+  try {
+    res.status(200).json({ count: orderRepo.countOrdersByShift(shift_id) });
+  } catch (error) {
+    logger.error('Failed to count shift orders', { error: error.message });
     res.status(500).json({ error: 'Internal Server Error' });
   }
 }

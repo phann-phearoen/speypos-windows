@@ -76,7 +76,7 @@ export function Header({ currentShift, currentStaff, isConnected, isLoading, onC
 
     setShiftOrderCount(null);
 
-    orderApi.getOrdersByShift(currentShift.id).then((result) => {
+    orderApi.getOrderCountByShift(currentShift.id).then((result) => {
       if (!isActive) {
         return;
       }
@@ -86,7 +86,7 @@ export function Header({ currentShift, currentStaff, isConnected, isLoading, onC
         return;
       }
 
-      setShiftOrderCount(result.data.length);
+      setShiftOrderCount(result.data.count);
     });
 
     return () => {

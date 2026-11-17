@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   createOrder,
   getOrders,
+  getOrderCount,
   getOrder,
   createPayment,
   printOrderReceipt,
@@ -12,6 +13,9 @@ const router = Router();
 
 // GET /api/orders - Get all orders
 router.get('/orders', getOrders);
+
+// GET /api/orders/count - Get the order count for a shift
+router.get('/orders/count', getOrderCount);
 
 // GET /api/orders/:id - Get a single order by ID
 router.get('/orders/:id', getOrder);

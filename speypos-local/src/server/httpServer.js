@@ -4,6 +4,7 @@ import { env } from '../config/env.js';
 import { paths } from '../config/paths.js';
 import { logger } from '../utils/logger.js';
 import { healthCheck } from './health.js';
+import { createPerfTimingMiddleware, isPerfTimingEnabled } from '../middleware/perf-timing.middleware.js';
 import menuItemRouter from '../routes/menu-item.routes.js';
 import menuCategoryRouter from '../routes/menu-category.routes.js';
 import staffRouter from '../routes/staff.routes.js';
@@ -40,6 +41,9 @@ const corsOptions = {
   origin: 'http://localhost:8000',
   optionsSuccessStatus: 200,
 };
+if (isPerfTimingEnabled()) {
+  app.use(createPerfTimingMiddleware());
+}
 app.use(cors(corsOptions));
 
 app.use(express.json());
