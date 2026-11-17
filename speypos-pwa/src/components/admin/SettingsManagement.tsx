@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, Save, Printer, MessageSquare, AlertTriangle, RefreshCw, Cloud } from 'lucide-react';
+import { Loader2, Save, Printer, MessageSquare, AlertTriangle, RefreshCw, Cloud, Database } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { settingsApi, systemApi, healthApi } from '@/lib/api';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -22,6 +23,8 @@ const RECEIPT_VARIANTS = [
 const DEFAULT_RECEIPT_COPIES: ReceiptCopyConfig[] = [
   { variant: 'INTERNAL', count: 1 }
 ];
+
+const RETENTION_PRESETS = [30, 60, 120];
 
 // Intent display labels and descriptions
 const INTENT_LABELS: Record<string, string> = {
@@ -44,6 +47,11 @@ export function SettingsManagement() {
   const [savingReceipt, setSavingReceipt] = useState(false);
   const [savingTelegram, setSavingTelegram] = useState(false);
   const [savingCloudSync, setSavingCloudSync] = useState(false);
+  const [savingRetention, setSavingRetention] = useState(false);
+  const [retentionLoaded, setRetentionLoaded] = useState(false);
+  const [retentionOption, setRetentionOption] = useState('30');
+  const [customRetentionDays, setCustomRetentionDays] = useState('');
+  const [retentionError, setRetentionError] = useState('');
   
   const [receiptCopies, setReceiptCopies] = useState<ReceiptCopyConfig[]>(DEFAULT_RECEIPT_COPIES);
 
@@ -68,7 +76,18 @@ export function SettingsManagement() {
       const { data, error } = await settingsApi.getAll();
       if (error) {
         console.error('Failed to load settings:', error);
+        setRetentionError(t('admin.settings.retentionLoadFailed'));
       } else if (data) {
+        const retentionSetting = data.find((s: Setting) => s.key === 'maintenance.retention_days');
+        const retentionDays = retentionSetting?.value ?? 30;
+        if (RETENTION_PRESETS.includes(retentionDays)) {
+          setRetentionOption(String(retentionDays));
+        } else {
+          setRetentionOption('custom');
+          setCustomRetentionDays(String(retentionDays));
+        }
+        setRetentionLoaded(true);
+
         // Load receipt settings (versioned object)
         const receiptSetting = data.find((s: Setting) => s.key === 'receipt.copies');
         if (receiptSetting?.value?.version === 1 && Array.isArray(receiptSetting.value.copies)) {
@@ -97,8 +116,39 @@ export function SettingsManagement() {
       }
     } catch (err) {
       console.error('Error loading settings:', err);
+      setRetentionError(t('admin.settings.retentionLoadFailed'));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const saveRetentionSettings = async () => {
+    const input = retentionOption === 'custom' ? customRetentionDays.trim() : retentionOption;
+    const days = Number(input);
+    if (!/^\d+$/.test(input) || !Number.isSafeInteger(days) || days < 1) {
+      setRetentionError(t('admin.settings.retentionInvalid'));
+      return;
+    }
+
+    setRetentionError('');
+    setSavingRetention(true);
+    try {
+      const { error } = await settingsApi.upsert('maintenance.retention_days', {
+        value: days,
+        value_type: 'number',
+        category: 'System',
+        description: 'How many days to retain local orders and empty shifts.',
+      });
+      if (error) {
+        toast({ title: t('toast.error'), description: t('toast.failedToSave'), variant: 'destructive' });
+      } else {
+        await refetchSettings();
+        toast({ title: t('admin.settings.saved'), description: t('admin.settings.retentionUpdated') });
+      }
+    } catch {
+      toast({ title: t('toast.error'), description: t('toast.failedToSave'), variant: 'destructive' });
+    } finally {
+      setSavingRetention(false);
     }
   };
 
@@ -603,6 +653,73 @@ export function SettingsManagement() {
                 </div>
               );
             })}
+          </CardContent>
+        </Card>
+
+        {/* Data Retention */}
+        <Card role="region" aria-labelledby="data-retention-title">
+          <CardHeader className="pb-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Database className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <CardTitle id="data-retention-title" className="text-lg">{t('admin.settings.dataRetention')}</CardTitle>
+                  <CardDescription>{t('admin.settings.dataRetentionDesc')}</CardDescription>
+                </div>
+              </div>
+              <Button onClick={saveRetentionSettings} disabled={savingRetention || !retentionLoaded} size="sm" className="gap-2">
+                {savingRetention ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                {t('admin.settings.save')}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <fieldset disabled={savingRetention || !retentionLoaded} className="space-y-4">
+              <legend className="sr-only">{t('admin.settings.dataRetention')}</legend>
+              <RadioGroup
+                aria-label={t('admin.settings.retentionPeriod')}
+                value={retentionOption}
+                onValueChange={(value) => {
+                  setRetentionOption(value);
+                  setRetentionError('');
+                }}
+                className="grid grid-cols-2 gap-3"
+              >
+                {RETENTION_PRESETS.map(days => (
+                  <div key={days} className="flex items-center gap-2 p-3 border rounded-lg">
+                    <RadioGroupItem value={String(days)} id={`retention-${days}`} />
+                    <Label htmlFor={`retention-${days}`}>{days} {t('admin.settings.retentionDays')}</Label>
+                  </div>
+                ))}
+                <div className="flex items-center gap-2 p-3 border rounded-lg">
+                  <RadioGroupItem value="custom" id="retention-custom" />
+                  <Label htmlFor="retention-custom">{t('admin.settings.retentionCustom')}</Label>
+                </div>
+              </RadioGroup>
+              {retentionOption === 'custom' && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="retention-custom-days">{t('admin.settings.retentionCustomDays')}</Label>
+                  <Input
+                    id="retention-custom-days"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value={customRetentionDays}
+                    onChange={(event) => {
+                      setCustomRetentionDays(event.target.value);
+                      setRetentionError('');
+                    }}
+                    aria-invalid={!!retentionError}
+                    aria-describedby={retentionError ? 'retention-error' : undefined}
+                    className={retentionError ? 'border-destructive' : ''}
+                  />
+                </div>
+              )}
+              {retentionError && <p id="retention-error" role="alert" className="text-xs text-destructive">{retentionError}</p>}
+            </fieldset>
+            <p className="text-xs text-muted-foreground">{t('admin.settings.retentionHint')}</p>
           </CardContent>
         </Card>
       </div>

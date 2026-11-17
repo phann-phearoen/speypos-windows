@@ -262,6 +262,13 @@ function validateMaintenanceRetentionIntervalDays(value) {
   }
 }
 
+function validateMaintenanceRetentionDays(value) {
+  assertInteger(value, 'maintenance.retention_days');
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new ValidationError('maintenance.retention_days must be a positive safe integer');
+  }
+}
+
 const SETTING_SCHEMAS = {
   'system.initialized': {
     value_type: 'boolean',
@@ -294,6 +301,10 @@ const SETTING_SCHEMAS = {
   'maintenance.retention_interval_days': {
     value_type: 'number',
     validate: validateMaintenanceRetentionIntervalDays,
+  },
+  'maintenance.retention_days': {
+    value_type: 'number',
+    validate: validateMaintenanceRetentionDays,
   },
 };
 

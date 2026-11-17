@@ -4,19 +4,22 @@ SpeyPOS Local includes an automatic maintenance service to ensure optimal perfor
 
 ## Monthly Automatic Deletion
 
-The system performs a "Monthly Wipe" of historical data to keep the local database lean and responsive.
+The system checks for scheduled cleanup at startup to keep the local database lean and responsive.
 
 ### Behavior Summary
-- **Frequency:** Every 30 days.
+- **Frequency:** At startup when at least 30 days have passed since the last successful cleanup (by default).
 - **Retention Policy:** 
-    - Data older than **3 days** is eligible for deletion.
-    - This creates a rolling window where at least 3 days of data are always present, but data older than that is purged once a month.
+    - Orders and empty shifts older than **30 days** are eligible for deletion by default.
+    - Admins can choose **30 days**, **60 days**, **120 days**, or a custom positive whole number of days under **Settings > Data Retention**.
+    - Custom values must be safe integers (at most 9,007,199,254,740,991).
+    - Saving does not delete data or change the cleanup schedule. The policy applies on the next scheduled cleanup at startup, without requiring a reboot to load the setting.
+    - Increasing retention cannot restore previously deleted data.
 - **Safety Protocol:**
     - Before deleting any order, the system attempts a final cloud sync if the order hasn't been synced yet.
     - If the sync attempt fails, the data is **still deleted** to prioritize local system health and disk space.
 - **Scope of Deletion:**
-    - **Orders:** All order data (items, payments, customizations) older than 3 days.
-    - **Shifts:** Any shift record that no longer contains orders and is older than 3 days.
+    - **Orders:** All order data (items, payments, customizations) older than the configured retention period.
+    - **Shifts:** Closed shift records with no remaining orders and an end time older than the configured retention period. Open shifts are kept.
     - **Logs:** Daily log files older than 30 days are permanently deleted.
     - **Outbox:** Successfully processed or permanently failed outbox events older than 30 days.
 
@@ -29,7 +32,9 @@ After data is purged, the system executes a SQLite `VACUUM` command. This proces
 *Note: During the VACUUM process, the database may be briefly locked.*
 
 ## Internal Configuration
-These settings are managed internally and are not exposed to the user interface:
+- `maintenance.retention_days`: Number of days to retain orders and empty shifts, default `30`. Persisted as a numeric System setting and exposed in Settings.
+
+These settings remain internal and are not exposed to the user interface:
 - `maintenance.last_run_at`: Timestamp of the last maintenance cycle.
 - `maintenance.retention_interval_days`: Default is `30`.
 

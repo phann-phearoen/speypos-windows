@@ -11,6 +11,20 @@ notes:
   - Validation happens on every create/update and during settings initialization.
 
 settings:
+  maintenance.retention_days:
+    value_type: number
+    category: System
+    default: 30
+    shape:
+      type: integer
+      minimum: 1
+      maximum: 9007199254740991
+    ui_presets: [30, 60, 120]
+    description: >
+      Days to retain local orders and empty closed shifts. Custom positive safe
+      integers are supported. Applied on the next scheduled maintenance at startup;
+      does not change maintenance.retention_interval_days or log/outbox retention.
+
   system.initialized:
     value_type: boolean
     shape:

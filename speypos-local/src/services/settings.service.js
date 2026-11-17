@@ -85,6 +85,12 @@ const defaults = {
     category: 'System',
     description: 'How often to run automatic maintenance (in days).',
   },
+  'maintenance.retention_days': {
+    value: '30',
+    value_type: 'number',
+    category: 'System',
+    description: 'How many days to retain local orders and empty shifts.',
+  },
 };
 
 /**

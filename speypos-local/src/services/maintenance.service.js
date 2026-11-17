@@ -9,14 +9,14 @@ import fs from 'fs';
 import path from 'path';
 import { paths } from '../config/paths.js';
 
-const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 /**
  * Runs automatic data maintenance:
  * 1. Checks if the monthly interval has passed.
- * 2. Attempts a final sync for data older than 3 days.
- * 3. Purges data and logs older than 30 days.
+ * 2. Attempts a final sync for data older than the configured retention period.
+ * 3. Purges expired data, plus logs and processed outbox events older than 30 days.
  * 4. Optimizes the database.
  */
 export async function runMaintenance() {
@@ -30,10 +30,11 @@ export async function runMaintenance() {
     return;
   }
 
-  logger.info('Maintenance: Starting monthly automatic data deletion...');
+  const retentionDays = settingsService.getNumber('maintenance.retention_days') ?? 30;
+  logger.info(`Maintenance: Starting automatic data deletion (retaining ${retentionDays} days)...`);
 
   try {
-    const cutoffDate = now - THREE_DAYS_MS;
+    const cutoffDate = now - retentionDays * DAY_MS;
 
     // 1. Final Sync Attempt for old unsynced orders
     await performFinalSyncAttempt(cutoffDate);
@@ -64,10 +65,10 @@ export async function runMaintenance() {
 }
 
 /**
- * Attempts to sync all finalized orders older than 3 days that haven't been synced yet.
+ * Attempts to sync all finalized orders older than the cutoff that haven't been synced yet.
  */
 async function performFinalSyncAttempt(cutoffDate) {
-  logger.info('Maintenance: Attempting final sync for orders older than 3 days...');
+  logger.info('Maintenance: Attempting final sync for orders past the retention cutoff...');
 
   const db = getDb();
   // Get all unique shifts for unsynced finalized orders older than cutoff
