@@ -73,6 +73,55 @@ SpeyPOS is a local, offline-first POS (Point of Sale) backend service designed f
     npm start
     ```
 
+## Stress-test fixture
+
+Use Node 18 and **stop the backend/nodemon first**. This creates a fresh database
+with the application migrations, validates it, then replaces the configured
+`DB_PATH` only when `--replace` is supplied:
+
+```sh
+nvm use 18
+npm run db:stress -- --replace
+npm run db:stress:verify
+npm run dev
+```
+
+The fixture contains exactly **60,000 finalized orders** across **120 consecutive
+store-local business days**, including today: **500 orders/day**, two shifts/day,
+250 orders/shift. The previous 119 days are closed in both `BusinessDay` and
+`DayClose`; today's first shift is closed and its second shift remains open.
+Today's order timestamps are compressed into elapsed time, never into the future.
+Historical shifts span 07:00-14:00 and 14:00-21:00 in `Asia/Phnom_Penh`.
+
+The menu suite has 80 items, eight categories, three cup sizes, four customization
+groups with 14 options, two topping groups with six options, and item/category
+mappings. Orders have one to three lines, varied quantities and modifiers, cash/QR
+payments, and 2% paid-then-voided orders. All monetary values are USD cents.
+
+Retention is set to **120 days**. Printing, Telegram and cloud sync are disabled;
+historical orders are marked delivered. The last 30 business days include 45,000
+succeeded per-order outbox events, with no pending backlog. Maintenance's last-run
+timestamp is initialized to the fixture anchor to avoid immediate startup pruning.
+No application indexes, query optimizations or planner statistics are added.
+
+The default random seed is fixed. For reproducible data and timestamps, pass both
+`--seed=20261117` and `--as-of=2026-11-17T10:30:00+07:00`. Use a current anchor for
+interactive POS testing: the application's real clock must agree with the open
+business day. Anchors must be at least one second after store-local midnight.
+`--db=data/stress-pos.db` selects a separate output instead of the configured DB.
+
+The generator prints a randomly generated synthetic admin password and writes
+noncredential metadata to `<database>.stress.json`, including counts and sample
+shift/order/menu IDs for later benchmark requests. Credentials are not saved to
+that metadata file. Verification is read-only and expects the untouched fixture;
+new orders or closing the fixture's day intentionally cause it to fail. Reseed
+before comparing benchmark runs. Existing browser sessions may need a reload;
+sign in as `Benchmark Admin` using the newly generated password.
+
+```sh
+npm run test:stress-seed
+```
+
 ## Project Structure
 
 The project is organized into clear modules with distinct responsibilities:
