@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Play, User, AlertCircle, RefreshCw, AlertTriangle, X, ArrowRight, CalendarCheck, Lock } from 'lucide-react';
 import { staffApi, shiftApi } from '@/lib/api';
@@ -13,7 +13,6 @@ import { DayCloseResultModal } from '@/components/pos/DayCloseResultModal';
 import { StaleShiftsModal } from '@/components/pos/StaleShiftsModal';
 import { ShiftClosePreviewModal } from '@/components/pos/ShiftClosePreviewModal';
 import { Button } from '@/components/ui/button';
-import { perfMark } from '@/lib/perf';
 import type { BusinessDayStatus, DayCloseCompletion, Staff, Shift, PreviousDayStatus } from '@/types/pos';
 
 interface ShiftLifecycleRouteState {
@@ -143,7 +142,6 @@ export default function ShiftPage() {
   // Check for active shift and pending actions on mount
   useEffect(() => {
     const checkActiveShift = async () => {
-      perfMark('shift-landing:start');
       setCheckingActiveShift(true);
 
       // If we landed here from lifecycle invalidation, keep the user on shift page.
@@ -168,10 +166,8 @@ export default function ShiftPage() {
         
         // Set shift in context and redirect immediately
         openShift(activeShiftInfo.shift, activeShiftInfo.staff);
-        perfMark('shift-landing:redirect-to-order', 'shift-landing:start');
         navigate(`/pos/order?shiftId=${activeShiftInfo.shift.id}`, { replace: true });
       } else {
-        perfMark('shift-landing:no-active-shift', 'shift-landing:start');
         setCheckingActiveShift(false);
         // Load staff and check previous day status in parallel
         loadStaff();
@@ -187,21 +183,6 @@ export default function ShiftPage() {
       setError(lifecycleError);
     }
   }, [lifecycleError]);
-
-  const landingReadyMarkedRef = useRef(false);
-  useEffect(() => {
-    if (
-      landingReadyMarkedRef.current ||
-      checkingActiveShift ||
-      loading ||
-      !previousDayStatus ||
-      defaultCloseDayTotalShifts === null
-    ) {
-      return;
-    }
-    landingReadyMarkedRef.current = true;
-    perfMark('shift-landing:ready', 'shift-landing:start');
-  }, [checkingActiveShift, loading, previousDayStatus, defaultCloseDayTotalShifts]);
 
   const loadStaff = async () => {
     setLoading(true);
