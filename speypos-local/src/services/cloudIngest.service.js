@@ -171,7 +171,7 @@ function getConfig() {
   const cloudSync = settingsService.getJSON('cloud.sync') || {};
   const enabled = !!cloudSync.enabled;
   const apiKey = cloudSync.api_key || '';
-  const baseUrl = (cloudSync.base_url || 'https://speypos-cloud.ryong.net').replace(/\/+$/, '');
+  const baseUrl = (cloudSync.base_url || 'https://speypos-cloud-api.ryong.net').replace(/\/+$/, '');
   const storeId = cloudSync.store_id || null;
   const store = storeService.getStore();
 

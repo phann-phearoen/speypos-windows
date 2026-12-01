@@ -15,3 +15,6 @@ The migration system uses versioned SQL files to manage database schema changes.
 1.  Create a new SQL file in the `migrations/` directory.
 2.  Increment the version number in the filename (e.g., `003_my_new_changes.sql`).
 3.  Write the required `ALTER TABLE`, `CREATE TABLE`, etc., statements in the file.
+
+Subscription snapshots and check bookkeeping are stored in the dedicated
+`subscription_state` table, not in `Settings`. Keep them out of settings import/export paths.

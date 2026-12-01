@@ -1,5 +1,6 @@
 import * as settingsService from '../services/settings.service.js';
 import * as settingsRepo from '../storage/repositories/settings.repo.js';
+import * as subscriptionRepo from '../storage/repositories/subscription.repo.js';
 import { performHandshake } from '../services/cloudHandshake.service.js';
 import { logger } from '../utils/logger.js';
 import { ValidationError } from '../validators/settings.validator.js';
@@ -85,7 +86,8 @@ export async function upsertSetting(req, res) {
       };
 
       // Default base_url if omitted.
-      merged.base_url = merged.base_url || current.base_url || 'https://speypos-cloud.ryong.net';
+      merged.base_url =
+        merged.base_url || current.base_url || 'https://speypos-cloud-api.ryong.net';
 
       const apiKeyChanged = merged.api_key && merged.api_key !== current.api_key;
       const baseUrlChanged = merged.base_url !== current.base_url;
@@ -97,13 +99,22 @@ export async function upsertSetting(req, res) {
           const handshakeResult = await performHandshake({
             apiKey: merged.api_key,
             baseUrl: merged.base_url,
+            installId: subscriptionRepo.getOrCreateInstallId(),
           });
 
           merged.store_id = handshakeResult.store_id;
           merged.store_linked_at = handshakeResult.store_linked_at;
           merged.store_client_name = handshakeResult.store_client_name;
           merged.store_last_seen_at = handshakeResult.store_last_seen_at;
+          merged.base_url = merged.base_url.replace(/\/+$/, '');
+          settingData.value = merged;
+          const updatedSetting = settingsService.set(settingData);
+          subscriptionRepo.saveSnapshot(handshakeResult.store_id, handshakeResult.subscription);
+          return res.status(200).json(updatedSetting);
         } catch (error) {
+          if (error.operation !== 'cloud_handshake') {
+            throw error;
+          }
           logger.error('Cloud handshake failed during settings update', {
             error: error.message,
             code: error.code,

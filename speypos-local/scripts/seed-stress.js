@@ -508,7 +508,7 @@ export function createStressFixture(
         ],
         [
           'cloud.sync',
-          { version: 1, enabled: false, api_key: '', base_url: 'https://speypos-cloud.ryong.net' },
+          { version: 1, enabled: false, api_key: '', base_url: 'https://speypos-cloud-api.ryong.net' },
           'json',
         ],
       ]) {

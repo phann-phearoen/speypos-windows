@@ -39,7 +39,7 @@ const defaults = {
       version: 1,
       enabled: false,
       api_key: '',
-      base_url: 'https://speypos-cloud.ryong.net',
+      base_url: 'https://speypos-cloud-api.ryong.net',
       store_id: null,
       store_linked_at: null,
       store_client_name: null,
