@@ -12,6 +12,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { useSetup } from '@/contexts/SetupContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from '@/lib/i18n';
+import { SubscriptionSettingsCard } from '@/components/admin/SubscriptionSettingsCard';
 import type { Setting, ReceiptCopyConfig, TelegramIntent, ReceiptCopiesSettingV1, TelegramIntentsSettingV1, CloudSyncSettingV1 } from '@/types/pos';
 
 // Available receipt variants (extensible for future variants)
@@ -724,6 +725,9 @@ export function SettingsManagement() {
         </Card>
       </div>
     </fieldset>
+    <div className="grid gap-6 max-w-2xl">
+      <SubscriptionSettingsCard />
+    </div>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Play, User, AlertCircle, RefreshCw } from 'lucide-react';
 import { staffApi, shiftApi } from '@/lib/api';
+import { useSubscription } from '@/contexts/useSubscription';
+import { useTranslation } from '@/lib/i18n';
 import type { Staff, Shift } from '@/types/pos';
 
 interface ShiftScreenProps {
@@ -9,6 +11,9 @@ interface ShiftScreenProps {
 }
 
 export function ShiftScreen({ onOpenShift, isConnected }: ShiftScreenProps) {
+  const { status: subscriptionStatus, refreshStatus } = useSubscription();
+  const { t } = useTranslation();
+  const isSubscriptionRestricted = subscriptionStatus?.access_state === 'restricted';
   const [staffList, setStaffList] = useState<Staff[]>([]);
   const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
   const [loading, setLoading] = useState(true);
@@ -36,7 +41,7 @@ export function ShiftScreen({ onOpenShift, isConnected }: ShiftScreenProps) {
   };
 
   const handleOpenShift = async () => {
-    if (!selectedStaff) return;
+    if (!selectedStaff || isSubscriptionRestricted) return;
     
     setOpeningShift(true);
     setError(null);
@@ -45,6 +50,9 @@ export function ShiftScreen({ onOpenShift, isConnected }: ShiftScreenProps) {
     const result = await shiftApi.openShift(selectedStaff.id);
     
     if (result.error) {
+      if (result.errorCode === 'SUBSCRIPTION_RESTRICTED') {
+        void refreshStatus();
+      }
       setError(result.error);
       setOpeningShift(false);
       return;
@@ -140,29 +148,36 @@ export function ShiftScreen({ onOpenShift, isConnected }: ShiftScreenProps) {
 
             {/* Open Shift Button - only show when has staff */}
             {!loading && activeStaff.length > 0 && (
-              <button
-                onClick={handleOpenShift}
-                disabled={!selectedStaff || openingShift}
-                className={`
+              <>
+                <button
+                  onClick={handleOpenShift}
+                  disabled={!selectedStaff || openingShift || isSubscriptionRestricted}
+                  className={`
                   w-full pos-btn gap-3 py-4 rounded-xl font-semibold text-lg
-                  ${selectedStaff 
-                    ? 'bg-success text-success-foreground shadow-md' 
-                    : 'bg-muted text-muted-foreground cursor-not-allowed'
+                  ${!selectedStaff || isSubscriptionRestricted
+                    ? 'bg-muted text-muted-foreground cursor-not-allowed'
+                    : 'bg-success text-success-foreground shadow-md'
                   }
                 `}
-              >
-                {openingShift ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    Opening Shift...
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-5 h-5" />
-                    Open Shift
-                  </>
+                >
+                  {openingShift ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      Opening Shift...
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-5 h-5" />
+                      Open Shift
+                    </>
+                  )}
+                </button>
+                {isSubscriptionRestricted && (
+                  <p role="status" className="mt-2 text-sm text-destructive">
+                    {t('subscription.restrictedNotice')}
+                  </p>
                 )}
-              </button>
+              </>
             )}
           </div>
         )}

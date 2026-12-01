@@ -12,6 +12,7 @@ import { useConnectionStatus } from '@/hooks/useApi';
 import { useDisplaySession } from '@/hooks/useDisplaySession';
 import { getCategorySurfaceColors } from '@/lib/categoryColors';
 import { useShiftCloseFlow } from '@/hooks/useShiftCloseFlow';
+import { useSubscription } from '@/contexts/useSubscription';
 import { useTranslation } from '@/lib/i18n';
 import type { MenuItem, OrderItem, Customization, OrderItemTopping } from '@/types/pos';
 import { findMatchingItem, generateSignature } from '@/lib/orderGrouping';
@@ -49,6 +50,7 @@ export default function OrderPage() {
   } = useMenu();
   const { currentShift, currentStaff, isLoading: shiftLoading } = useShift();
   const { updateToOrdering, updateToIdle } = useDisplaySession();
+  const { status: subscriptionStatus, refreshStatus } = useSubscription();
   const { t } = useTranslation();
   const shiftCloseFlow = useShiftCloseFlow();
 
@@ -246,6 +248,10 @@ export default function OrderPage() {
 
   // Navigation handlers
   const handleCheckout = useCallback(() => {
+    if (subscriptionStatus?.access_state === 'restricted') {
+      void refreshStatus();
+      return;
+    }
     if (orderItems.length === 0) return;
 
     // Pass order data via router state
@@ -256,7 +262,7 @@ export default function OrderPage() {
         customerType,
       },
     });
-  }, [navigate, shiftId, orderItems, orderTotal, customerType]);
+  }, [navigate, shiftId, orderItems, orderTotal, customerType, subscriptionStatus, refreshStatus]);
 
   const handleItemSelect = (item: MenuItem) => {
     // Item-level customization groups
@@ -446,6 +452,7 @@ export default function OrderPage() {
           onClearOrder={clearOrder}
           onCheckout={handleCheckout}
           onEditVariation={handleEditItem}
+          checkoutDisabled={subscriptionStatus?.access_state === 'restricted'}
         />
 
         <ShiftCloseFlowModal flow={shiftCloseFlow} />

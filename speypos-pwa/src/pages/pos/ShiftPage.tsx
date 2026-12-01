@@ -5,6 +5,7 @@ import { staffApi, shiftApi } from '@/lib/api';
 import { useShift } from '@/contexts/ShiftContext';
 import { usePendingActions } from '@/contexts/PendingActionsContext';
 import { useSettings } from '@/contexts/SettingsContext';
+import { useSubscription } from '@/contexts/useSubscription';
 import { useTranslation } from '@/lib/i18n';
 import { Header } from '@/components/pos/Header';
 import { StoreBrand } from '@/components/StoreBrand';
@@ -41,7 +42,9 @@ export default function ShiftPage() {
   const { openShift, currentShift, currentStaff, detectActiveShift } = useShift();
   const { refresh: refreshPendingActions } = usePendingActions();
   const { getBrandName } = useSettings();
+  const { status: subscriptionStatus, refreshStatus } = useSubscription();
   const { t } = useTranslation();
+  const isSubscriptionRestricted = subscriptionStatus?.access_state === 'restricted';
 
   const [staffList, setStaffList] = useState<Staff[]>([]);
   const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
@@ -201,7 +204,7 @@ export default function ShiftPage() {
   };
 
   const handleOpenShift = async () => {
-    if (!selectedStaff) return;
+    if (!selectedStaff || isSubscriptionRestricted) return;
 
     setOpeningShift(true);
     setError(null);
@@ -212,6 +215,9 @@ export default function ShiftPage() {
     // Backend handles date using store timezone - no date param needed
     const result = await shiftApi.openShift(selectedStaff.id);
     if (result.error) {
+      if (result.errorCode === 'SUBSCRIPTION_RESTRICTED') {
+        void refreshStatus();
+      }
       // Previous day was not closed
       if (
         result.errorCode === 'PREVIOUS_DAY_NOT_CLOSED' ||
@@ -548,11 +554,11 @@ export default function ShiftPage() {
                 <>
                   <button
                     onClick={handleOpenShift}
-                    disabled={!selectedStaff || openingShift || previousDayBlocked}
+                    disabled={!selectedStaff || openingShift || previousDayBlocked || isSubscriptionRestricted}
                     className={`
                       w-full pos-btn gap-3 py-4 rounded-xl font-semibold text-lg
                       ${
-                        !selectedStaff || openingShift || previousDayBlocked
+                        !selectedStaff || openingShift || previousDayBlocked || isSubscriptionRestricted
                           ? 'bg-muted text-muted-foreground cursor-not-allowed'
                           : 'bg-success text-success-foreground shadow-md'
                       }
@@ -575,6 +581,11 @@ export default function ShiftPage() {
                       </>
                     )}
                   </button>
+                  {isSubscriptionRestricted && (
+                    <p role="status" className="mt-2 text-sm text-destructive">
+                      {t('subscription.restrictedNotice')}
+                    </p>
+                  )}
 
                   {/* Close Day Button */}
                   <div className="mt-6 pt-6 border-t border-border">

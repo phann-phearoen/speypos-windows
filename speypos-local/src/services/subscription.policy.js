@@ -232,6 +232,55 @@ export function isClockRollbackDetected(deviceNow, trustedTime, toleranceMs = CL
   return trustedTime !== null && trustedTime !== undefined && deviceNow < trustedTime - toleranceMs;
 }
 
+export function calculateClockObservation({
+  deviceNow,
+  latestTrustedTime = null,
+  referenceTime = null,
+  latestBusinessRecordTime = null,
+  ignoredBusinessRecordTime = null,
+  clockOffsetMs = null,
+  toleranceMs = CLOCK_TOLERANCE_MS,
+}) {
+  const trustedReference = Math.max(
+    Number.isFinite(latestTrustedTime) ? latestTrustedTime : Number.NEGATIVE_INFINITY,
+    Number.isFinite(referenceTime) ? referenceTime : Number.NEGATIVE_INFINITY
+  );
+  const clockRollbackDetected = Number.isFinite(trustedReference)
+    ? isClockRollbackDetected(deviceNow, trustedReference, toleranceMs)
+    : false;
+  const liveClockAhead = Number.isFinite(referenceTime) && deviceNow > referenceTime + toleranceMs;
+  const clockAheadDetected =
+    !clockRollbackDetected &&
+    (Number.isFinite(referenceTime)
+      ? liveClockAhead
+      : Number.isFinite(clockOffsetMs) && clockOffsetMs > toleranceMs);
+
+  const deviceTime =
+    Number.isFinite(referenceTime) && deviceNow > referenceTime + toleranceMs
+      ? referenceTime
+      : deviceNow;
+  const businessRecordIsNewer =
+    Number.isFinite(latestBusinessRecordTime) &&
+    (!Number.isFinite(ignoredBusinessRecordTime) ||
+      latestBusinessRecordTime > ignoredBusinessRecordTime);
+  const businessRecordIsWithinReference =
+    !Number.isFinite(referenceTime) || latestBusinessRecordTime <= referenceTime + toleranceMs;
+  const businessRecordTime =
+    businessRecordIsNewer && businessRecordIsWithinReference ? latestBusinessRecordTime : null;
+
+  return {
+    effectiveNow: Math.max(
+      deviceTime,
+      Number.isFinite(latestTrustedTime) ? latestTrustedTime : Number.NEGATIVE_INFINITY,
+      Number.isFinite(referenceTime) ? referenceTime : Number.NEGATIVE_INFINITY,
+      Number.isFinite(businessRecordTime) ? businessRecordTime : Number.NEGATIVE_INFINITY
+    ),
+    clockRollbackDetected,
+    clockAheadDetected,
+    liveClockAhead,
+  };
+}
+
 /** Retry waits 1, 2 and 4 hours, then 6 hours for every later consecutive failure. */
 export function retryDelayMs(failureCount) {
   const hours = RETRY_HOURS[failureCount - 1] ?? MAX_RETRY_HOURS;

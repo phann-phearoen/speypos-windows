@@ -2,6 +2,7 @@ import * as settingsService from '../services/settings.service.js';
 import * as settingsRepo from '../storage/repositories/settings.repo.js';
 import * as subscriptionRepo from '../storage/repositories/subscription.repo.js';
 import { performHandshake } from '../services/cloudHandshake.service.js';
+import { getUptimeReading } from '../services/subscription.clock.js';
 import { logger } from '../utils/logger.js';
 import { ValidationError } from '../validators/settings.validator.js';
 
@@ -109,7 +110,13 @@ export async function upsertSetting(req, res) {
           merged.base_url = merged.base_url.replace(/\/+$/, '');
           settingData.value = merged;
           const updatedSetting = settingsService.set(settingData);
-          subscriptionRepo.saveSnapshot(handshakeResult.store_id, handshakeResult.subscription);
+          const checkedAt = new Date();
+          subscriptionRepo.saveSnapshot(handshakeResult.store_id, handshakeResult.subscription, {
+            checkedAt,
+            deviceNow: checkedAt,
+            uptimeReading: getUptimeReading(),
+            latestBusinessRecordTime: subscriptionRepo.getLatestBusinessRecordTime(),
+          });
           return res.status(200).json(updatedSetting);
         } catch (error) {
           if (error.operation !== 'cloud_handshake') {

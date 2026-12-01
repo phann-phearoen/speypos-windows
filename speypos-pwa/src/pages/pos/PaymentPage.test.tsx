@@ -17,6 +17,8 @@ const mocks = vi.hoisted(() => ({
   mockGetMinorUnit: vi.fn(() => 0),
   mockGenerateQuickAmounts: vi.fn(() => []),
   mockTranslation: vi.fn(),
+  mockUseSubscription: vi.fn(),
+  mockRefreshSubscriptionStatus: vi.fn(),
   mockCreateOrder: vi.fn(),
   mockPayOrder: vi.fn(),
   mockPrintReceipt: vi.fn(),
@@ -32,6 +34,10 @@ vi.mock('react-router-dom', async () => {
 
 vi.mock('@/contexts/ShiftContext', () => ({
   useShift: () => mocks.mockUseShift(),
+}));
+
+vi.mock('@/contexts/useSubscription', () => ({
+  useSubscription: () => mocks.mockUseSubscription(),
 }));
 
 vi.mock('@/hooks/useApi', () => ({
@@ -101,6 +107,14 @@ beforeEach(() => {
     invalidateCurrentShift: mocks.mockInvalidateCurrentShift,
   });
   mocks.mockUseConnectionStatus.mockReturnValue({ isConnected: true });
+  mocks.mockUseSubscription.mockReturnValue({
+    status: { access_state: 'active' },
+    refreshStatus: mocks.mockRefreshSubscriptionStatus,
+  });
+  mocks.mockRefreshSubscriptionStatus.mockResolvedValue({
+    data: { access_state: 'active' },
+    error: null,
+  });
   mocks.mockUpdateToPaying.mockResolvedValue(undefined);
   mocks.mockUpdateToCompleted.mockResolvedValue(undefined);
   mocks.mockOpenShiftFlow.mockReturnValue(undefined);
@@ -120,6 +134,8 @@ beforeEach(() => {
         'payment.exact': 'Exact',
         'payment.payNow': 'Pay Now',
         'payment.offlineMode': 'Offline Mode',
+        'void.title': 'Void Order',
+        'void.confirm': 'Confirm Void',
       };
       return dictionary[key] ?? key;
     },
@@ -280,4 +296,43 @@ test('stale business-day message redirects to shift page even without errorCode'
     expect.stringContaining('/pos/complete'),
     expect.anything()
   );
+});
+
+test('subscription restriction refreshes status and prevents payment', async () => {
+  mocks.mockCreateOrder.mockResolvedValue({
+    data: null,
+    error: 'Subscription access is unavailable.',
+    errorCode: 'SUBSCRIPTION_RESTRICTED',
+  });
+
+  renderPaymentPage();
+
+  fireEvent.click(screen.getByRole('button', { name: /confirm payment/i }));
+
+  await waitFor(() => {
+    expect(mocks.mockRefreshSubscriptionStatus).toHaveBeenCalled();
+    expect(mocks.mockToast).toHaveBeenCalledWith(expect.objectContaining({
+      description: 'Subscription access is unavailable.',
+      variant: 'destructive',
+    }));
+  });
+  expect(mocks.mockPayOrder).not.toHaveBeenCalled();
+  expect(mocks.mockNavigate).not.toHaveBeenCalledWith(
+    expect.stringContaining('/pos/complete'),
+    expect.anything()
+  );
+});
+
+test('restricted subscription disables new payment and void submission', () => {
+  mocks.mockUseSubscription.mockReturnValue({
+    status: { access_state: 'restricted' },
+    refreshStatus: mocks.mockRefreshSubscriptionStatus,
+  });
+
+  renderPaymentPage();
+
+  expect(screen.getByRole('button', { name: /confirm payment/i })).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: /void order/i }));
+  expect(screen.getByRole('button', { name: /confirm void/i })).toBeDisabled();
+  expect(mocks.mockCreateOrder).not.toHaveBeenCalled();
 });

@@ -24,6 +24,9 @@ vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ isAdmin: mocks.isAd
 vi.mock('@/lib/i18n', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
+vi.mock('@/components/admin/SubscriptionSettingsCard', () => ({
+  SubscriptionSettingsCard: () => null,
+}));
 
 beforeEach(() => {
   vi.clearAllMocks();

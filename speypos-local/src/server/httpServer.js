@@ -32,6 +32,7 @@ import menuItemCupSizeMapRouter from '../routes/menu-item-cup-size-map.routes.js
 import menuCategoryCupSizeMapRouter from '../routes/menu-category-cup-size-map.routes.js';
 import syncRouter from '../routes/sync.routes.js';
 import totpRouter from '../routes/totp.routes.js';
+import subscriptionRouter from '../routes/subscription.routes.js';
 
 const app = express();
 
@@ -79,6 +80,7 @@ export function startServer({ mode = 'NORMAL' }) {
       app.use('/api', mapRouter);
       app.use('/api', staffShiftRouter);
       app.use('/api', orderRouter);
+      app.use('/api', subscriptionRouter);
       app.use('/api', customizationGroupRouter);
       app.use('/api', customizationOptionRouter);
       app.use('/api', menuItemCustomizationGroupRouter);

@@ -16,6 +16,8 @@ const mockUseShift = vi.fn();
 const mockRefreshPendingActions = vi.fn();
 const mockGetBrandName = vi.fn();
 const mockTranslation = vi.fn();
+const mockUseSubscription = vi.fn();
+const mockRefreshSubscriptionStatus = vi.fn();
 
 const mockGetStaff = vi.fn();
 const mockGetPreviousDayStatus = vi.fn();
@@ -39,6 +41,10 @@ vi.mock('@/contexts/SettingsContext', () => ({
   useSettings: () => ({
     getBrandName: mockGetBrandName,
   }),
+}));
+
+vi.mock('@/contexts/useSubscription', () => ({
+  useSubscription: () => mockUseSubscription(),
 }));
 
 vi.mock('@/lib/i18n', () => ({
@@ -137,6 +143,14 @@ vi.mock('@/components/pos/ShiftClosePreviewModal', () => ({
 }));
 
 function setupBaseMocks() {
+  mockUseSubscription.mockReturnValue({
+    status: { access_state: 'active' },
+    refreshStatus: mockRefreshSubscriptionStatus,
+  });
+  mockRefreshSubscriptionStatus.mockResolvedValue({
+    data: { access_state: 'active' },
+    error: null,
+  });
   mockUseShift.mockReturnValue({
     openShift: vi.fn(),
     currentShift: null,
@@ -426,5 +440,44 @@ test('F11: keeps Close Day disabled while stale shifts remain for blocked previo
   const closeDayButtons = await screen.findAllByRole('button', { name: /close day/i });
   await waitFor(() => {
     expect(closeDayButtons.every((button) => button.hasAttribute('disabled'))).toBe(true);
+  });
+});
+
+test('F12: restricted subscription disables opening a shift but leaves Close Day available', async () => {
+  mockUseSubscription.mockReturnValue({
+    status: { access_state: 'restricted' },
+    refreshStatus: mockRefreshSubscriptionStatus,
+  });
+  mockGetPreviousDayStatus.mockResolvedValue({
+    data: { hasPreviousDay: false, todayClosedShiftsCount: 0 },
+    error: null,
+  });
+
+  renderShiftPageWithState();
+
+  const openShiftButton = await screen.findByRole('button', { name: /open shift/i });
+  expect(openShiftButton).toBeDisabled();
+  expect(screen.getByText('subscription.restrictedNotice')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /close day/i })).toBeEnabled();
+});
+
+test('F13: a restricted shift response refreshes subscription status', async () => {
+  mockGetPreviousDayStatus.mockResolvedValue({
+    data: { hasPreviousDay: false, todayClosedShiftsCount: 0 },
+    error: null,
+  });
+  mockOpenShiftApi.mockResolvedValue({
+    data: null,
+    error: 'Subscription access is unavailable.',
+    errorCode: 'SUBSCRIPTION_RESTRICTED',
+  });
+
+  renderShiftPageWithState();
+  fireEvent.click(await screen.findByRole('button', { name: /alice/i }));
+  fireEvent.click(screen.getByRole('button', { name: /open shift/i }));
+
+  await waitFor(() => {
+    expect(mockRefreshSubscriptionStatus).toHaveBeenCalled();
+    expect(screen.getByText('Subscription access is unavailable.')).toBeInTheDocument();
   });
 });

@@ -22,7 +22,7 @@
     "test:subscription-repo": "node --test src/tests/subscription.repo.test.js",
     "test:cloud-ingest-contract": "node --test src/tests/cloud-ingest-contract.test.js",
     "test:subscription-policy": "node --test src/tests/subscription.policy.test.js",
-    "test:subscription": "node --test src/tests/subscription.policy.test.js src/tests/subscription.repo.test.js src/tests/subscription-settings-handshake.test.js src/tests/cloudHandshake.service.test.js",
+    "test:subscription": "node --test src/tests/subscription.policy.test.js src/tests/subscription.clock.test.js src/tests/subscription.repo.test.js src/tests/subscription-settings-handshake.test.js src/tests/subscription.worker.test.js src/tests/subscription.enforcement.test.js src/tests/cloudHandshake.service.test.js",
     "test:totp-authorization": "node --test src/tests/totp-authorization.test.js",
     "dev": "nodemon src/index.js",
     "db:dump": "node data/seed-scripts/dump.js",

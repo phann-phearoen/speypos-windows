@@ -2,13 +2,17 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import type { ReactNode } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { MenuProvider } from "@/contexts/MenuContext";
 import { ShiftProvider } from "@/contexts/ShiftContext";
 import { SettingsProvider } from "@/contexts/SettingsContext";
 import { PendingActionsProvider } from "@/contexts/PendingActionsContext";
 import { SetupProvider } from "@/contexts/SetupContext";
+import { SubscriptionProvider } from "@/contexts/SubscriptionProvider";
+import { SubscriptionBanner } from "@/components/SubscriptionBanner";
+import { SubscriptionGraceDialog } from "@/components/SubscriptionGraceDialog";
 
 // POS Pages
 import ShiftPage from "./pages/pos/ShiftPage";
@@ -42,58 +46,76 @@ function AdminIndexRedirect() {
 
 const queryClient = new QueryClient();
 
+const AppShell = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  // The customer-facing display must never show staff subscription notices.
+  const showSubscriptionNotices = !pathname.startsWith('/display');
+
+  return (
+    <div className="flex h-full flex-col">
+      {showSubscriptionNotices && <SubscriptionBanner />}
+      {showSubscriptionNotices && <SubscriptionGraceDialog />}
+      <div className="min-h-0 flex-1">{children}</div>
+    </div>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <SetupProvider>
       <SettingsProvider>
-        <AuthProvider>
-          <PendingActionsProvider>
-            <TooltipProvider>
-              <Toaster />
-              <Sonner />
-              <BrowserRouter>
-                <MenuProvider>
-                  <ShiftProvider>
-                  <Routes>
-                  {/* Redirect root to POS shift page */}
-                  <Route path="/" element={<Navigate to="/pos/shift" replace />} />
-                  
-                  {/* Setup route - redirects if already initialized (setup gated by SetupProvider) */}
-                  <Route path="/setup" element={<Navigate to="/" replace />} />
-                  
-                  {/* POS Routes */}
-                  <Route path="/pos/shift" element={<ShiftPage />} />
-                  <Route path="/pos/order" element={<OrderPage />} />
-                  <Route path="/pos/payment" element={<PaymentPage />} />
-                  <Route path="/pos/complete" element={<CompletePage />} />
-                  
-                  {/* Customer Display Route (independent, read-only) */}
-                  <Route path="/display" element={<DisplayPage />} />
-                  
-                  {/* Admin Routes */}
-                  <Route path="/admin/login" element={<AdminLogin />} />
-                  <Route path="/admin" element={<AdminLayout />}>
-                    <Route index element={<AdminIndexRedirect />} />
-                    <Route path="staff" element={<StaffManagement />} />
-                    <Route path="menu-items" element={<MenuItemManagement />} />
-                    <Route path="categories" element={<CategoryManagement />} />
-                    <Route path="customizations" element={<CustomizationManagement />} />
-                    <Route path="toppings" element={<ToppingManagement />} />
-                    <Route path="cup-sizes" element={<CupSizeManagement />} />
-                    <Route path="order-history" element={<OrderHistoryManagement />} />
-                    <Route path="store" element={<StoreManagement />} />
-                    <Route path="settings" element={<SettingsManagement />} />
-                  </Route>
-                  
-                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                  <Route path="*" element={<NotFound />} />
-                  </Routes>
-                  </ShiftProvider>
-                </MenuProvider>
-              </BrowserRouter>
-            </TooltipProvider>
-          </PendingActionsProvider>
-        </AuthProvider>
+        <SubscriptionProvider>
+          <AuthProvider>
+            <PendingActionsProvider>
+              <TooltipProvider>
+                <Toaster />
+                <Sonner />
+                <BrowserRouter>
+                  <AppShell>
+                  <MenuProvider>
+                    <ShiftProvider>
+                      <Routes>
+                        {/* Redirect root to POS shift page */}
+                        <Route path="/" element={<Navigate to="/pos/shift" replace />} />
+
+                        {/* Setup route - redirects if already initialized (setup gated by SetupProvider) */}
+                        <Route path="/setup" element={<Navigate to="/" replace />} />
+
+                        {/* POS Routes */}
+                        <Route path="/pos/shift" element={<ShiftPage />} />
+                        <Route path="/pos/order" element={<OrderPage />} />
+                        <Route path="/pos/payment" element={<PaymentPage />} />
+                        <Route path="/pos/complete" element={<CompletePage />} />
+
+                        {/* Customer Display Route (independent, read-only) */}
+                        <Route path="/display" element={<DisplayPage />} />
+
+                        {/* Admin Routes */}
+                        <Route path="/admin/login" element={<AdminLogin />} />
+                        <Route path="/admin" element={<AdminLayout />}>
+                          <Route index element={<AdminIndexRedirect />} />
+                          <Route path="staff" element={<StaffManagement />} />
+                          <Route path="menu-items" element={<MenuItemManagement />} />
+                          <Route path="categories" element={<CategoryManagement />} />
+                          <Route path="customizations" element={<CustomizationManagement />} />
+                          <Route path="toppings" element={<ToppingManagement />} />
+                          <Route path="cup-sizes" element={<CupSizeManagement />} />
+                          <Route path="order-history" element={<OrderHistoryManagement />} />
+                          <Route path="store" element={<StoreManagement />} />
+                          <Route path="settings" element={<SettingsManagement />} />
+                        </Route>
+
+                        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </ShiftProvider>
+                  </MenuProvider>
+                  </AppShell>
+                </BrowserRouter>
+              </TooltipProvider>
+            </PendingActionsProvider>
+          </AuthProvider>
+        </SubscriptionProvider>
       </SettingsProvider>
     </SetupProvider>
   </QueryClientProvider>

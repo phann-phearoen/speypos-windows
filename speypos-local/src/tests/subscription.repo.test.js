@@ -13,9 +13,18 @@ let repo;
 
 before(async () => {
   db = new Database(':memory:');
-  const migration = readFileSync(new URL('../storage/migrations/014_subscription_state.sql', import.meta.url), 'utf8');
+  db.exec(`
+    CREATE TABLE "Order" (created_at INTEGER NOT NULL);
+    CREATE TABLE Shift (started_at INTEGER NOT NULL, ended_at INTEGER);
+    CREATE TABLE BusinessDay (opened_at INTEGER NOT NULL, closed_at INTEGER);
+  `);
+  const migration = readFileSync(
+    new URL('../storage/migrations/014_subscription_state.sql', import.meta.url),
+    'utf8'
+  );
   db.exec(migration);
-  const { createSubscriptionRepository } = await import('../storage/repositories/subscription.repo.js');
+  const { createSubscriptionRepository } =
+    await import('../storage/repositories/subscription.repo.js');
   repo = createSubscriptionRepository(() => db);
 });
 
@@ -40,18 +49,28 @@ const subscription = {
 
 test('subscription data has a dedicated table and no Settings entry', () => {
   assert.equal(repo.getState(), null);
-  const table = db.prepare(`
+  const table = db
+    .prepare(
+      `
     SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'subscription_state'
-  `).get();
+  `
+    )
+    .get();
   assert.deepEqual(table, { name: 'subscription_state' });
-  assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE name = 'Settings'").get(), undefined);
+  assert.equal(
+    db.prepare("SELECT name FROM sqlite_master WHERE name = 'Settings'").get(),
+    undefined
+  );
 });
 
 test('installation identity and snapshot survive repository instances', () => {
   const firstLaunch = new Date('2026-12-01T10:00:00Z');
   const installId = repo.getOrCreateInstallId(firstLaunch);
   assert.match(installId, /^[0-9a-f-]{36}$/);
-  assert.equal(repo.getOrCreateFirstLaunchAt(new Date('2026-12-02T10:00:00Z')), firstLaunch.toISOString());
+  assert.equal(
+    repo.getOrCreateFirstLaunchAt(new Date('2026-12-02T10:00:00Z')),
+    firstLaunch.toISOString()
+  );
 
   const saved = repo.saveSnapshot('store-1', subscription, {
     checkedAt: firstLaunch,
@@ -72,7 +91,10 @@ test('failed checks persist safe errors and capped retry times without changing 
   const savedSnapshot = repo.saveSnapshot('store-1', subscription);
   const checkAt = new Date('2026-12-01T12:00:00Z');
 
-  const firstFailure = repo.recordCheckFailure({ errorCode: 'SUBSCRIPTION_NOT_CONFIGURED', checkedAt: checkAt });
+  const firstFailure = repo.recordCheckFailure({
+    errorCode: 'SUBSCRIPTION_NOT_CONFIGURED',
+    checkedAt: checkAt,
+  });
   assert.equal(firstFailure.failure_count, 1);
   assert.equal(firstFailure.last_check_error, 'SUBSCRIPTION_NOT_CONFIGURED');
   assert.equal(firstFailure.retry_at, '2026-12-01T13:00:00.000Z');
@@ -110,6 +132,48 @@ test('a successful snapshot replacement clears retry state but retains install i
   assert.equal(result.retry_at, null);
   assert.equal(result.last_check_error, null);
   assert.equal(result.latest_trusted_time, '2026-12-02T00:00:00.000Z');
+});
+
+test('snapshot save anchors server time and ignores future-dated business records', () => {
+  const futureRecordTime = subscription.server_time + 11 * 60 * 1000;
+  db.prepare('INSERT INTO "Order" (created_at) VALUES (?)').run(futureRecordTime);
+  db.prepare('INSERT INTO Shift (started_at, ended_at) VALUES (?, ?)').run(
+    subscription.server_time + 1_000,
+    subscription.server_time + 2_000
+  );
+  db.prepare('INSERT INTO BusinessDay (opened_at, closed_at) VALUES (?, ?)').run(
+    subscription.server_time + 3_000,
+    null
+  );
+
+  const result = repo.saveSnapshot('store-1', subscription, {
+    checkedAt: new Date(subscription.server_time),
+    deviceNow: new Date(subscription.server_time + 5_000),
+    uptimeReading: { bootId: 'boot-42', uptimeMs: 125_000 },
+    latestBusinessRecordTime: repo.getLatestBusinessRecordTime(),
+  });
+
+  assert.equal(result.anchor_server_time, new Date(subscription.server_time).toISOString());
+  assert.equal(result.anchor_boot_id, 'boot-42');
+  assert.equal(result.anchor_uptime_seconds, 125);
+  assert.equal(result.ignored_business_record_time, new Date(futureRecordTime).toISOString());
+  assert.equal(repo.getLatestBusinessRecordTime(), futureRecordTime);
+});
+
+test('trusted time only advances between successful server snapshots', () => {
+  repo.saveSnapshot('store-1', subscription);
+  assert.equal(
+    repo.advanceLatestTrustedTime(subscription.server_time + 60_000),
+    subscription.server_time + 60_000
+  );
+  assert.equal(
+    repo.advanceLatestTrustedTime(subscription.server_time - 60_000),
+    subscription.server_time + 60_000
+  );
+  assert.equal(
+    repo.getState().latest_trusted_time,
+    new Date(subscription.server_time + 60_000).toISOString()
+  );
 });
 
 test('access state tracking reports only transitions', () => {

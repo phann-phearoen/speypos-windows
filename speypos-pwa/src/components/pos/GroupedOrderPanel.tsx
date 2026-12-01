@@ -25,6 +25,7 @@ interface GroupedOrderPanelProps {
   onClearOrder: () => void;
   onCheckout: () => void;
   onEditVariation: (item: OrderItem) => void;
+  checkoutDisabled?: boolean;
 }
 
 export function GroupedOrderPanel({
@@ -38,11 +39,13 @@ export function GroupedOrderPanel({
   onClearOrder,
   onCheckout,
   onEditVariation,
+  checkoutDisabled = false,
 }: GroupedOrderPanelProps) {
   const { formatPrice } = useCurrency();
   const { t } = useTranslation();
 
   const groupedItems = useMemo(() => groupOrderItems(items), [items]);
+  const canCheckout = items.length > 0 && !checkoutDisabled;
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const targetRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -142,10 +145,10 @@ export function GroupedOrderPanel({
         {/* Checkout Button */}
         <button
           onClick={onCheckout}
-          disabled={items.length === 0}
+          disabled={!canCheckout}
           className={`
             w-full pos-btn py-4 rounded-xl font-semibold text-lg gap-2
-            ${items.length > 0 
+            ${canCheckout
               ? 'bg-accent text-accent-foreground shadow-md' 
               : 'bg-muted text-muted-foreground cursor-not-allowed'
             }
@@ -154,6 +157,11 @@ export function GroupedOrderPanel({
           {t('order.proceed')}
           <ArrowRight className="w-5 h-5" />
         </button>
+        {checkoutDisabled && (
+          <p role="status" className="text-sm text-destructive">
+            {t('subscription.restrictedNotice')}
+          </p>
+        )}
       </div>
     </aside>
   );

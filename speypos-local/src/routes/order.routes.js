@@ -8,6 +8,7 @@ import {
   printOrderReceipt,
   voidOrder,
 } from '../controllers/order.controller.js';
+import { requireSubscriptionAllowsNewBusiness } from '../middleware/subscription.middleware.js';
 
 const router = Router();
 
@@ -21,7 +22,7 @@ router.get('/orders/count', getOrderCount);
 router.get('/orders/:id', getOrder);
 
 // POST /api/orders - Create a new order
-router.post('/orders', createOrder);
+router.post('/orders', requireSubscriptionAllowsNewBusiness, createOrder);
 
 // POST /api/orders/:id/pay - Create a payment for an order
 router.post('/orders/:id/pay', createPayment);

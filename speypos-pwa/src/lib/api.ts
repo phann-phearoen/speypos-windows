@@ -18,6 +18,41 @@ interface ApiResponse<T> {
   status: number | null;
 }
 
+export type SubscriptionAccessState = 'unlinked_trial' | 'active' | 'grace' | 'restricted';
+
+export interface SubscriptionDetails {
+  schema_version: 1;
+  status: 'active' | 'grace' | 'suspended';
+  reason: string | null;
+  message: string | null;
+  plan_code: string;
+  plan_name: string;
+  billing_cycle_id: string;
+  paid_until: string;
+  grace_until: string;
+  cancel_effective_at: string | null;
+  next_check_at: string;
+  server_time: string;
+}
+
+export interface SubscriptionStatus {
+  access_state: SubscriptionAccessState;
+  subscription: SubscriptionDetails | null;
+  store_id: string | null;
+  first_launch_at: string;
+  trial_ends_at: string | null;
+  effective_now: string;
+  clock_rollback_detected: boolean;
+  clock_ahead_detected: boolean;
+  last_checked_at: string | null;
+  last_check_error: string | null;
+}
+
+export interface SubscriptionCheckResult {
+  queued: boolean;
+  completed?: boolean;
+}
+
 interface UploadResponse {
   message: string;
   url: string;
@@ -492,6 +527,12 @@ export const systemApi = {
   getPendingActions: () => request<any>('/system/pending-actions'),
   triggerRetry: () => request<null>('/system/retry-jobs', { method: 'POST' }),
   reboot: () => request<{ message: string }>('/system/reboot', { method: 'POST' }),
+};
+
+export const subscriptionApi = {
+  getStatus: () => request<SubscriptionStatus>('/subscription/status'),
+  checkNow: () =>
+    request<SubscriptionCheckResult>('/subscription/check', { method: 'POST' }),
 };
 
 // Health Check API (for reboot polling - uses raw fetch to avoid global error handling)

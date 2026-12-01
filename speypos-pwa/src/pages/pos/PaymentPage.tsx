@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Delete, Ban } from 'lucide-react';
 import { Header } from '@/components/pos/Header';
 import { ShiftCloseFlowModal } from '@/components/pos/ShiftCloseFlowModal';
 import { useShift } from '@/contexts/ShiftContext';
+import { useSubscription } from '@/contexts/useSubscription';
 import { useConnectionStatus } from '@/hooks/useApi';
 import { useDisplaySession } from '@/hooks/useDisplaySession';
 import { useShiftCloseFlow } from '@/hooks/useShiftCloseFlow';
@@ -14,6 +15,7 @@ import { useTranslation } from '@/lib/i18n';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -41,6 +43,7 @@ export default function PaymentPage() {
 
   const { isConnected } = useConnectionStatus();
   const { currentShift, currentStaff, isLoading: shiftLoading, invalidateCurrentShift } = useShift();
+  const { status: subscriptionStatus, refreshStatus } = useSubscription();
   const shiftCloseFlow = useShiftCloseFlow();
   const { format, normalizeInput, toDisplayValue, symbol, getMinorUnit, generateQuickAmounts } = useCurrency();
   const { t } = useTranslation();
@@ -58,6 +61,7 @@ export default function PaymentPage() {
   const [voidReason, setVoidReason] = useState<VoidReason>('mistake');
   const [voidNote, setVoidNote] = useState('');
   const [voiding, setVoiding] = useState(false);
+  const isSubscriptionRestricted = subscriptionStatus?.access_state === 'restricted';
 
   // If no order data in state, redirect back to order page
   if (!state || !state.orderItems || state.orderItems.length === 0) {
@@ -178,10 +182,28 @@ export default function PaymentPage() {
     return false;
   };
 
+  const handleSubscriptionOrderFailure = (result: { error: string | null; errorCode: string | null }) => {
+    if ((result.errorCode || '').toUpperCase() !== 'SUBSCRIPTION_RESTRICTED') return false;
+
+    void refreshStatus();
+    toast({
+      title: t('toast.error'),
+      description: result.error || t('subscription.restrictedNotice'),
+      variant: 'destructive',
+    });
+    return true;
+  };
+
   const handleConfirmPayment = async () => {
+    if (isSubscriptionRestricted) return;
     setProcessing(true);
 
     const createResult = await orderApi.createOrder(buildOrderPayload());
+
+    if (handleSubscriptionOrderFailure(createResult)) {
+      setProcessing(false);
+      return;
+    }
 
     if (handleLifecycleOrderFailure(createResult)) {
       setProcessing(false);
@@ -236,9 +258,15 @@ export default function PaymentPage() {
   };
 
   const handleVoidOrder = async () => {
+    if (isSubscriptionRestricted) return;
     setVoiding(true);
 
     const createResult = await orderApi.createOrder(buildOrderPayload());
+
+    if (handleSubscriptionOrderFailure(createResult)) {
+      setVoiding(false);
+      return;
+    }
 
     if (handleLifecycleOrderFailure(createResult)) {
       setVoiding(false);
@@ -453,6 +481,11 @@ export default function PaymentPage() {
           </div>
 
           {/* Fixed Footer */}
+          {isSubscriptionRestricted && (
+            <p role="status" className="mb-2 text-sm text-destructive">
+              {t('subscription.restrictedNotice')}
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-border">
             <button
               onClick={() => handleNumpadPress('clear')}
@@ -468,9 +501,9 @@ export default function PaymentPage() {
 
             <button
               onClick={handleConfirmPayment}
-              disabled={!canComplete || processing}
+              disabled={!canComplete || processing || isSubscriptionRestricted}
               className={`pos-btn py-4 rounded-xl font-semibold gap-2 ${
-                canComplete && !processing
+                canComplete && !processing && !isSubscriptionRestricted
                   ? 'bg-success text-success-foreground shadow-md'
                   : 'bg-muted text-muted-foreground cursor-not-allowed'
               }`}
@@ -494,9 +527,15 @@ export default function PaymentPage() {
               <Ban className="w-5 h-5" />
               {t('void.title')}
             </DialogTitle>
+            <DialogDescription className="sr-only">{t('void.description')}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
+            {isSubscriptionRestricted && (
+              <p role="alert" className="text-sm text-destructive">
+                {t('subscription.restrictedNotice')}
+              </p>
+            )}
             {/* Void Reason */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">{t('void.reason')}</Label>
@@ -539,7 +578,7 @@ export default function PaymentPage() {
             <Button
               variant="destructive"
               onClick={handleVoidOrder}
-              disabled={voiding}
+              disabled={voiding || isSubscriptionRestricted}
               className="gap-2"
             >
               {voiding && (

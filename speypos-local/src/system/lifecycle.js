@@ -7,6 +7,7 @@ import { logger } from '../utils/logger.js';
 import { runRecoveryChecks } from './watchdog.js';
 import { processSyncQueue } from '../sync/syncManager.js';
 import { startOutboxWorker, stopOutboxWorker } from '../services/outbox.worker.js';
+import { startSubscriptionWorker, stopSubscriptionWorker } from '../services/subscription.worker.js';
 import { runMaintenance } from '../services/maintenance.service.js';
 
 /**
@@ -52,7 +53,10 @@ export async function initialize() {
   // 8c. Kick off durable outbox processing in the background
   startOutboxWorker();
 
-  // 8d. Run automatic maintenance (monthly data deletion)
+  // 8d. Renew subscription state in the background.
+  startSubscriptionWorker();
+
+  // 8e. Run automatic maintenance (monthly data deletion)
   process.nextTick(runMaintenance);
 
   logger.info('System lifecycle: Initialization complete.');
@@ -67,11 +71,12 @@ export async function shutdown() {
   // 1. Stop HTTP Server (stops accepting new requests)
   await stopServer();
 
-  // 2. Close Database Connection
-  closeDatabase();
-
-  // 3. Stop outbox worker if running
+  // 2. Stop workers before closing their shared database connection.
+  await stopSubscriptionWorker();
   stopOutboxWorker();
+
+  // 3. Close Database Connection
+  closeDatabase();
 
   logger.info('System lifecycle: Shutdown complete.');
 }
