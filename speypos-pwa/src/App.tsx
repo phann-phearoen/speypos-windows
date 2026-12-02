@@ -10,6 +10,7 @@ import { ShiftProvider } from "@/contexts/ShiftContext";
 import { SettingsProvider } from "@/contexts/SettingsContext";
 import { PendingActionsProvider } from "@/contexts/PendingActionsContext";
 import { SetupProvider } from "@/contexts/SetupContext";
+import { ReloadProvider } from "@/contexts/ReloadContext";
 import { SubscriptionProvider } from "@/contexts/SubscriptionProvider";
 import { SubscriptionBanner } from "@/components/SubscriptionBanner";
 import { SubscriptionGraceDialog } from "@/components/SubscriptionGraceDialog";
@@ -64,6 +65,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <SetupProvider>
       <SettingsProvider>
+        <ReloadProvider>
         <SubscriptionProvider>
           <AuthProvider>
             <PendingActionsProvider>
@@ -116,6 +118,7 @@ const App = () => (
             </PendingActionsProvider>
           </AuthProvider>
         </SubscriptionProvider>
+        </ReloadProvider>
       </SettingsProvider>
     </SetupProvider>
   </QueryClientProvider>

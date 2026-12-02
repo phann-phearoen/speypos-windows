@@ -1,16 +1,25 @@
 import { useEffect } from 'react';
 import { useNavigate, Outlet } from 'react-router-dom';
-import { LogOut, Users, Coffee, FolderTree, ArrowLeft, Settings2, ClipboardList, Cog, Store, Layers, Ruler } from 'lucide-react';
+import { LogOut, Users, Coffee, FolderTree, ArrowLeft, Settings2, ClipboardList, Cog, Store, Layers, Ruler, AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
 import { useAuth } from '@/contexts/AuthContext';
 import { NavLink } from '@/components/NavLink';
 import { useTranslation } from '@/lib/i18n';
+import { useReload, type ReloadReason } from '@/contexts/ReloadContext';
+
+const RELOAD_REASON_LABEL_KEYS: Record<ReloadReason, string> = {
+  telegram: 'admin.settings.telegramReporting',
+  cloudSync: 'admin.settings.cloudSync',
+  localization: 'admin.store.localization',
+};
 
 export default function AdminLayout() {
   const navigate = useNavigate();
   const { isAuthenticated, isAdmin, staff, logout } = useAuth();
   const { t } = useTranslation();
+  const { pendingReasons, status: reloadStatus, reload } = useReload();
+  const isReloading = reloadStatus === 'sending' || reloadStatus === 'waiting' || reloadStatus === 'success';
 
   const tabs = [
     ...(isAdmin ? [{ id: 'staff', label: t('admin.tab.staff'), icon: <Users className="w-5 h-5" /> }] : []),
@@ -76,8 +85,8 @@ export default function AdminLayout() {
 
       <div className="flex-1 flex min-h-0">
         {/* Sidebar */}
-        <aside className="w-56 bg-card border-r border-border shrink-0">
-          <nav className="p-3 space-y-1">
+        <aside className="w-56 bg-card border-r border-border shrink-0 flex flex-col">
+          <nav className="p-3 space-y-1 flex-1 min-h-0 overflow-y-auto">
             {tabs.map((tab) => (
               <NavLink
                 key={tab.id}
@@ -90,6 +99,38 @@ export default function AdminLayout() {
               </NavLink>
             ))}
           </nav>
+
+          {(pendingReasons.length > 0 || reloadStatus === 'error') && (
+            <div className="p-3 border-t border-border shrink-0 space-y-2" role="status">
+              <div className="flex items-start gap-2 text-sm text-warning-subtle-foreground bg-warning-subtle border border-warning/50 rounded-lg p-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <p>{reloadStatus === 'error' ? t('admin.store.restartTimeoutDesc') : t('admin.settings.rebootRequired')}</p>
+                  {pendingReasons.length > 0 && (
+                    <ul className="mt-1 list-disc pl-4 text-xs">
+                      {pendingReasons.map((reason) => (
+                        <li key={reason}>{t(RELOAD_REASON_LABEL_KEYS[reason])}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <Button
+                onClick={reloadStatus === 'error' ? () => window.location.reload() : reload}
+                disabled={isReloading}
+                className="w-full gap-2 bg-warning text-warning-foreground hover:bg-warning/90"
+              >
+                {isReloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                {reloadStatus === 'sending'
+                  ? t('admin.store.sendingRestart')
+                  : reloadStatus === 'waiting'
+                  ? t('admin.store.waitingReconnect')
+                  : reloadStatus === 'error'
+                  ? t('admin.store.reloadManually')
+                  : t('admin.settings.reload')}
+              </Button>
+            </div>
+          )}
         </aside>
 
         {/* Main Content */}

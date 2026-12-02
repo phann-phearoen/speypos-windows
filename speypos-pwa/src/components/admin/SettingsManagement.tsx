@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Loader2, Save, Printer, MessageSquare, AlertTriangle, RefreshCw, Cloud, Database } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Loader2, Save, Printer, MessageSquare, Cloud, Database } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,9 +7,9 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
-import { settingsApi, systemApi, healthApi } from '@/lib/api';
+import { settingsApi } from '@/lib/api';
 import { useSettings } from '@/contexts/SettingsContext';
-import { useSetup } from '@/contexts/SetupContext';
+import { useReload } from '@/contexts/ReloadContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from '@/lib/i18n';
 import { SubscriptionSettingsCard } from '@/components/admin/SubscriptionSettingsCard';
@@ -43,7 +43,7 @@ export function SettingsManagement() {
   const { t } = useTranslation();
   const { isAdmin } = useAuth();
   const { refetchSettings } = useSettings();
-  const { setIsRebooting } = useSetup();
+  const { requestReload } = useReload();
   const [loading, setLoading] = useState(true);
   const [savingReceipt, setSavingReceipt] = useState(false);
   const [savingTelegram, setSavingTelegram] = useState(false);
@@ -64,8 +64,6 @@ export function SettingsManagement() {
   const [telegramIntents, setTelegramIntents] = useState<TelegramIntent[]>([]);
   const [originalIntents, setOriginalIntents] = useState<TelegramIntent[]>([]);
   const [intentErrors, setIntentErrors] = useState<Record<string, string>>({});
-  const [needsReboot, setNeedsReboot] = useState(false);
-  const [rebootStatus, setRebootStatus] = useState<'idle' | 'sending' | 'waiting' | 'success' | 'error'>('idle');
 
   useEffect(() => {
     loadSettings();
@@ -273,10 +271,9 @@ export function SettingsManagement() {
           title: t('admin.settings.saved'),
           description: t('admin.settings.telegramUpdated'),
         });
-        // Check if intents changed from original to show reboot banner
         const hasChanges = JSON.stringify(telegramIntents) !== JSON.stringify(originalIntents);
         if (hasChanges) {
-          setNeedsReboot(true);
+          requestReload('telegram');
         }
       }
     } catch (err) {
@@ -323,7 +320,7 @@ export function SettingsManagement() {
       } else {
         await refetchSettings();
         toast({ title: t('admin.settings.saved'), description: t('admin.settings.cloudSyncUpdated') });
-        setNeedsReboot(true);
+        requestReload('cloudSync');
       }
     } catch {
       toast({ title: t('toast.error'), description: t('toast.failedToSave'), variant: 'destructive' });
@@ -331,59 +328,6 @@ export function SettingsManagement() {
       setSavingCloudSync(false);
     }
   };
-
-  // Reboot handler
-  const handleReboot = useCallback(async () => {
-    setIsRebooting(true);
-    setRebootStatus('sending');
-    
-    try {
-      await systemApi.reboot();
-    } catch {
-      // Expected - server shutting down
-    }
-    
-    setRebootStatus('waiting');
-    
-    // Poll for server recovery
-    const pollInterval = 200;
-    const maxAttempts = 300;
-    let attempts = 0;
-    
-    const poll = async () => {
-      attempts++;
-      try {
-        const response = await healthApi.check();
-        if (response.data) {
-          setRebootStatus('success');
-          setNeedsReboot(false);
-          setIsRebooting(false);
-          toast({
-            title: t('admin.store.restartSuccess'),
-            description: t('admin.store.restartSuccessDesc'),
-          });
-          setTimeout(() => window.location.reload(), 1500);
-          return;
-        }
-      } catch {
-        // Server still down
-      }
-      
-      if (attempts < maxAttempts) {
-        setTimeout(poll, pollInterval);
-      } else {
-        setRebootStatus('error');
-        setIsRebooting(false);
-        toast({
-          title: t('admin.store.restartTimeout'),
-          description: t('admin.store.restartTimeoutDesc'),
-          variant: 'destructive',
-        });
-      }
-    };
-    
-    setTimeout(poll, 500);
-  }, [setIsRebooting, t, toast]);
 
   const updateReceiptCopyCount = (variant: string, count: number) => {
     const validCount = Math.max(0, Math.floor(count));
@@ -568,33 +512,6 @@ export function SettingsManagement() {
               </div>
             )}
             
-            {/* Reboot Banner */}
-            {needsReboot && (
-              <div className="mt-4 p-3 bg-warning-subtle border border-warning/50 rounded-lg flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <AlertTriangle className="w-4 h-4 text-warning-subtle-foreground shrink-0" />
-                  <span>{t('admin.settings.rebootRequired')}</span>
-                </div>
-                <Button 
-                  onClick={handleReboot} 
-                  variant="outline"
-                  size="sm"
-                  className="gap-2 shrink-0"
-                  disabled={rebootStatus === 'waiting' || rebootStatus === 'sending'}
-                >
-                  {(rebootStatus === 'waiting' || rebootStatus === 'sending') && (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  )}
-                  {rebootStatus === 'idle' && <RefreshCw className="w-4 h-4" />}
-                  {rebootStatus === 'waiting' 
-                    ? t('admin.store.waitingReconnect')
-                    : rebootStatus === 'sending'
-                    ? t('admin.store.sendingRestart')
-                    : t('admin.settings.reload')
-                  }
-                </Button>
-              </div>
-            )}
           </CardContent>
         </Card>
 

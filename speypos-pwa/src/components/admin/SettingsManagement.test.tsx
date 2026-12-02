@@ -12,14 +12,12 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/lib/api', () => ({
   settingsApi: { getAll: mocks.getAll, upsert: mocks.upsert },
-  systemApi: {},
-  healthApi: {},
 }));
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: mocks.toast }) }));
 vi.mock('@/contexts/SettingsContext', () => ({
   useSettings: () => ({ refetchSettings: mocks.refetchSettings }),
 }));
-vi.mock('@/contexts/SetupContext', () => ({ useSetup: () => ({ setIsRebooting: vi.fn() }) }));
+vi.mock('@/contexts/ReloadContext', () => ({ useReload: () => ({ requestReload: vi.fn() }) }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ isAdmin: mocks.isAdmin }) }));
 vi.mock('@/lib/i18n', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
